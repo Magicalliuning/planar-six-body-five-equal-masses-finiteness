@@ -6,7 +6,7 @@ Certified computational-algebraic research suite addressing finiteness of planar
 
 ## Scope & Honest Completion Status
 
-We do **not** claim an unconditional complete proof of finiteness for all $\mu > 0$ yet. Exact status across all 117 Albouy–Kaloshin / Chang–Chen singular-sequence diagrams:
+We do **not** claim an unconditional complete proof of finiteness for all $\mu > 0$ yet. The following ledger describes the original 117-diagram assessment. The [December 27 update](#december-27-update) revisits three diagrams and retains the qualifications on the other cases.
 
 1. **Theorem 1 — Generic Finiteness (substantially complete):** See [THEOREM1_GENERIC_FINITENESS.md](THEOREM1_GENERIC_FINITENESS.md). Conditional on the cited 77 exclusions outside $E_{40}$ (`CCI`, `CCII`, `CT I`), there is an explicit finite set of positive algebraic masses $S \subset \mathbb{R}_{>0}$ such that the normalized central configurations for $(1, 1, 1, 1, 1, \mu)$ are finite for all $\mu \in \mathbb{R}_{>0} \setminus S$. Strictly covers a codimension-4 mass line not covered by Liu–Liu (`arXiv:2612.21783`).
 2. **Theorem 2 — All $\mu > 0$ (114 / 117 diagrams accounted for; 3 partial):** See [THEOREM2_EXCEPTIONAL_MASSES.md](THEOREM2_EXCEPTIONAL_MASSES.md) for the explicit evidence-tier ledger (Tier A: zero-float characteristic-0 certificates; Tier B: modular/multi-prime/Wang components explicitly flagged; Tier C: cited theorems; Tier D: open).
@@ -45,3 +45,14 @@ shasum -a 256 -c SHA256SUMS.txt
 Original code and documentation are released under the MIT License (see [LICENSE](LICENSE)). Third-party reference papers are cited but not redistributed.
 
 *AI assistance disclosure:* Computational proof scripts and documentation were developed with substantial AI assistance; independent human peer review is not claimed.
+
+## December 27 update
+
+The [2026-12-27 release](closure_20261227/) includes arguments and exact computations for three diagrams. These results have no Lean formalization and leave the overall finiteness question open.
+
+- **`No. 7` (`D_CC`) & `No. 94` (`B4`, `C2`, `C4a`, `C4b`):** `CLOSED` in characteristic 0 (height bounds, holdout primes, exact integer substitutions, division-free integer products, and tamper tests). The full offline package (reported size 1.77 GB) is omitted from Git. Its [4,262-entry file manifest](closure_20261227/j9_no7_no94/SHA256SUMS) has SHA-256 `0ddc4c49f70247a9eaf961ecff05e92cca91f574e48442c1b1e86ec59645a708`.
+- **`No. 88` (`Orbit B ASY`, `Orbit A collinear`, `Orbit A non-collinear`):** Excluded for all fixed $\mu > 0$ in the **positive real pointed-limit** sense (including rank-drop linearizations; real square obstruction is $\tau_4 \ne 0$). The [offline manifest](closure_20261227/j9_no88/SHA256SUMS) records the SHA-256 of `j9_no88_verified.tar.gz` (107,185,802 bytes, omitted from Git) as `84da1876204180eb14529a835279c076537c3d27532cb2a1d3a0e5b379f032f3`. **Honest boundary:** the pure complex non-real ideal for `Orbit A` distinct-spoke configurations is **not** proved empty.
+
+Read the [No. 7 and No. 94 report](closure_20261227/j9_no7_no94/RESULT.md) and [No. 88 report](closure_20261227/j9_no88/RESULT.md) for the precise hypotheses. The embedded `SHA256SUMS` files describe the full offline packages. Historical replay commands need the missing data and their original Linux environment. The published `replay.sh` reads the activated environment from `VIRTUAL_ENV` and accepts an absolute `REPLAY_ROOT` containing the package. The staged third-party dependencies retain their own licenses.
+
+Check the files distributed in this update with `(cd closure_20261227 && shasum -a 256 -c SHA256SUMS.txt)`.

@@ -39,6 +39,14 @@ For each μ > 0, `Six.split_poles` turns an infinite family into a balanced witn
 
 Both cases have the strict physical energy bound, the two force systems and a seven-pair pole. Both exclude diagram 40 under both colours and every permutation. `Six.two_tests` gives a sufficient criterion for the full platform theorem. It remains to show that Δ is bounded in the valuation ring for every such balanced witness, and that every positive-constant-Δ witness would have a cover. These tests could be stronger than physical finiteness, since the algebraic witnesses do not retain every constraint of physical realizability.
 
+## Necessary mass for an isolated double triangle
+
+[TriangleMass](TriangleMass.lean) and [SevenTriangle](SevenTriangle.lean) give a residue-field proof of the mass condition used for diagram 7 in [Chang–Chen](https://arxiv.org/abs/2303.02853) and [Dr.Jo, §6](https://zenodo.org/records/25166170). An isolated double triangle has three distinct uncircled vertices, forces of the common maximal size in both colours on its internal edges, and strictly smaller forces from the remaining vertices.
+
+Choose two vertices of mass one, and write r for the third mass. Let A be the signed inverse distance between the two unit masses and B,C the others. Multiply the two force equations at leading order and use the distance relations. In the residue field the images y,z of rB/A and rC/A satisfy y⁴ = z⁴ = r². The work identity relative to the third vertex gives 1+y+z = 0. Factoring y⁴−z⁴ leaves 16r² = 1 or 1+4r² = 0. The constants embed into this residue field, and r is real positive, so r = 1/4.
+
+`Six.Triangle.island_mass` handles every labelling. `Six.Triangle.split_with_triangle` carries this restriction into the balanced split for all μ. In particular diagram 7 requires μ = 1/4 and the sixth body in the triangle. Exclusion at that mass still requires more than the leading force equations.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -47,7 +55,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

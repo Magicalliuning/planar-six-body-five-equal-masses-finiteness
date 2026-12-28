@@ -41,4 +41,10 @@ b13a653991ebb342327f54815dee23cab7848926763d6036e9cf68d8ee163103  Balance.lean
 'Six.same_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.split_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+e5101e001ecd091c29d463907f3cef825548f3fcd7e3a05fd68604fd167b91b3  TriangleMass.lean
+'Six.Triangle.residual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+9e319c93b8ba676663a43121a83440dafdb7874f6eabcc6e54952560cc71d073  SevenTriangle.lean
+'Six.Triangle.mass_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Triangle.island_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Triangle.split_with_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

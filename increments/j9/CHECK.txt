@@ -32,4 +32,9 @@ de52394dbd554d8be8bf1fab120b39a921d5910d063b077b69b5fdccde9f641b  Reduction.lean
 26960234be83b51ced0d5fb9ce55e0244d92cff5be7d0043b27f0f268f0950d2  ApplyForty.lean
 'Six.not_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.sufficient_after_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+0d917de37626d41d45bd92f82bc30083a0816d2a66f16b7bb9690f160c6546f5  Clique.lean
+'Six.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+9b0d7486930a9a3e71e19c7827017e7cb4742b5c99183dddd1fd99c89309230a  Cover.lean
+'Six.covered_delta_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.fixed_product_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

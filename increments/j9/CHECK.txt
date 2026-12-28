@@ -23,4 +23,13 @@ c9e41d6a36e3203cb5d16a10f86aec0df593afb62c4934f6346ee946cb209ce3  Bridge.lean
 de52394dbd554d8be8bf1fab120b39a921d5910d063b077b69b5fdccde9f641b  Reduction.lean
 'Six.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d856ad323afdd9b9e6da95101b950487a058f5c8a5c888fe73f5806430e295b  Cut.lean
+'Six.Cut.Laws.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+21ef7c5d5b45ee4c702357b0dd8ce8c6f82b373b0a7c5dab7686fdabdc6aac16  Pattern.lean
+'Six.Cut.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+159e552b7a236aa1047bc3bafb2a11ebcc69ebb29c272b1fd8306c7587eab024  Forty.lean
+'Six.Cut.forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+26960234be83b51ced0d5fb9ce55e0244d92cff5be7d0043b27f0f268f0950d2  ApplyForty.lean
+'Six.not_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.sufficient_after_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

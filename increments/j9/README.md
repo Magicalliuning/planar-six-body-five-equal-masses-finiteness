@@ -10,6 +10,16 @@
 * [Energy](Energy.lean) proves the strict real lower bound (5(2+μ))³ < (5+μ)c³ for c = I = U. The pointwise remainder comes from (r−a)²(r+2a) with a³ = 5+μ. Three disjoint differences cannot be nonzero and mutually orthogonal in the plane.
 * [Algebraic](Algebraic.lean) derives two complex force rows, the inverse-distance relations, constant energy and simultaneous valuation conditions from an infinite physical family. [Reduction](Reduction.lean) gives the exact equivalence `Six.exact_reduction` and the one-way test `Six.sufficient`. To finish by this test one must exclude `Six.AlgebraicPole μ` for every μ > 0. The valuation need not have rank one. No transfer of the diagram classification to arbitrary value groups, exclusion of all diagrams, or converse from arbitrary complex data to physical configurations is asserted.
 
+## Diagram 40
+
+[Cut](Cut.lean), [Pattern](Pattern.lean), [Forty](Forty.lean) and [ApplyForty](ApplyForty.lean) implement the corrected diagram of [Dr.Jo, §3](https://zenodo.org/records/25166170). The blue 36 edge is present in [Chang–Chen, figure for diagrams 31–60](https://arxiv.org/pdf/2303.02853#page=73). The last sentence of [Chen–Tong, §4.10](https://arxiv.org/abs/2610.23329) had used its absence. The correction is credited to Dr.Jo.
+
+The Lean labels are 0–5. In the paper's labels the assumptions of `Picture` require a common maximum b > 1 for the w forces, w circles on 2–6 only, maximal w forces on 13, 16, 36 and 25, a strictly smaller z force on 25, and a double triangle on 456. Other missing edges are unrestricted. `Six.Cut.forty` works over any valued field with unit masses in the valuation sense, bounded total potential, the z force equations and the signed inverse-distance equations.
+
+The proof treats the 25 cases together. Write a for the triangle scale. Force balance at body 3 controls the 23 term. At body 2 the 25 term must have z-force modulus a, which makes the inverse distance on 25 larger than one in the valuation. The 24 and 26 inverse distances are then bounded. Testing internal forces against w differences from body 6 bounds the entire triangle potential, leaving 25 as the sole unbounded term. This contradicts bounded total potential.
+
+`Six.after_forty` excludes this pattern after every permutation and both choices of colour. `Six.sufficient_after_forty` leaves the other valued obstructions open. It makes no assumption that the 117 diagrams exhaust arbitrary valuations. A separate [Left to Solve submission for μ > 1](https://github.com/lefttosolve2/open-math-agents/pull/399156) concerns seven-pair products at unit inertia.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -18,7 +28,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

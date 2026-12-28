@@ -37,4 +37,8 @@ de52394dbd554d8be8bf1fab120b39a921d5910d063b077b69b5fdccde9f641b  Reduction.lean
 9b0d7486930a9a3e71e19c7827017e7cb4742b5c99183dddd1fd99c89309230a  Cover.lean
 'Six.covered_delta_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.fixed_product_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+b13a653991ebb342327f54815dee23cab7848926763d6036e9cf68d8ee163103  Balance.lean
+'Six.same_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.split_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

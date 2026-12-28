@@ -28,6 +28,17 @@ The proof treats the 25 cases together. Write a for the triangle scale. Force ba
 
 `Six.fixed_product_branch` shows that if Δ takes only finitely many values at **unit force coefficient**, an infinite physical family yields an obstruction outside all such covers and outside diagram 40. This does not handle a pole of Δ itself. The one-file platform submission uses **unit inertia** for its own product throughout.
 
+## Balanced forces and two remaining tests
+
+[Balance](Balance.lean) proves that the maximum z-force and w-force moduli can be made equal and strictly greater than one in the *same* valued field. If the two maxima are attained at nonzero forces s and t, take r² = t/s in the complex ultrapower and act by (z,w) ↦ (rz,r⁻¹w). Every squared distance is unchanged. This addresses the common-scale hypothesis in the diagram arguments.
+
+For each μ > 0, `Six.split_poles` turns an infinite family into a balanced witness in one of two cases.
+
+1. Δ has a pole.
+2. Δ is a positive real constant in the ultrapower, and the witness cannot have a cover as above.
+
+Both cases have the strict physical energy bound, the two force systems and a seven-pair pole. Both exclude diagram 40 under both colours and every permutation. `Six.two_tests` gives a sufficient criterion for the full platform theorem. It remains to show that Δ is bounded in the valuation ring for every such balanced witness, and that every positive-constant-Δ witness would have a cover. These tests could be stronger than physical finiteness, since the algebraic witnesses do not retain every constraint of physical realizability.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -36,7 +47,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

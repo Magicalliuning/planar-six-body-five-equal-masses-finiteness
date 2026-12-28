@@ -47,6 +47,12 @@ Choose two vertices of mass one, and write r for the third mass. Let A be the si
 
 `Six.Triangle.island_mass` handles every labelling. `Six.Triangle.split_with_triangle` carries this restriction into the balanced split for all μ. In particular diagram 7 requires μ = 1/4 and the sixth body in the triangle. Exclusion at that mass still requires more than the leading force equations.
 
+## Signed crossed torque for the 4+2 diagram
+
+[Torque](Torque.lean) proves exact torque cancellation across every cut. [CrossResidue](CrossResidue.lean) derives the first crossed-torque equations used in [Chen–Tong](https://arxiv.org/abs/2610.23329) for diagram 88. It applies to any cut S where the vertices in S have only w at scale b and the complement has only z there. In a balanced witness one can take a to be any maximal force, so its valuation is b.
+
+In the residue field, with Z,W the reductions of z/a,w/a and C the reductions of the cross-edge entries a uᵢⱼ, both weighted coordinate sums vanish, Cᵢⱼ² Zⱼ Wᵢ = −1 across the cut and ∑ mᵢ mⱼ Cᵢⱼ = 0 over those edges. The proof retains signs and uses no physical interpretation of a complex leading coefficient. `Six.cross_system` is necessary. It does not establish the subsequent four-body exclusions or certify an interval tree.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -55,7 +61,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

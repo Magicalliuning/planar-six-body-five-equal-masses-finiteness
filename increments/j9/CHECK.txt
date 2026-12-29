@@ -444,4 +444,28 @@ ed13d85dc6b943049e0dd6e2253623a35af8244a1e22b4d3d7217c40c9706e79  TripleCell.lea
 'Six.Radial.Cells.four_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.Cells.one_or_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.crossing_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+b1c23999c7e2c90df93c97bb2259e5204ed828c2c8bac8a98035b378657f41a8  DoubleScale.lean
+'Six.Radial.DoubleCell.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+d830165f502e8a72776b44571e3860e848266b8c4483690dd88c0ae5c6ce728c  Fine.lean
+'Six.Radial.Fine.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.scale_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+26772a6f7ecac6b4c4db8e485a07dfaae7dc4b51657762668e550ff5375f4cba  DoubleLink.lean
+'Six.Radial.DoubleRow.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+49b4b44e2ffaad68ce9eb0265147be7a3287c0ee1bcc1843014330aca1c9b88d  DoubleFine.lean
+'Six.Radial.DoubleCell.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ac5cfb75f505faed9eb3701b812c350fd0c7d09730b89ed8f5bd256558097ab3  EighthCancel.lean
+'Six.Radial.eighth_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+0a079b3757940c0601be072d6944a6ac7eb11701ac243c0a19675caf5fa173da  Opposite.lean
+8f0238ce1c839ed1ff7012f3ffaa457f41aee8ee9b6fc517cbbf7185f7e1e25b  OppositeMoments.lean
+'Six.Radial.Opposite.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+c000389e124b422b8e1e6e32dfd01a4b7c6f11f8c45870851b4ec2cc8a487974  SingleCharge.lean
+'Six.Radial.DoubleRow.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+7b896472e492dadccbcd98156fea61100b7c1097100019b5f83d3164c4cdfb94  OppositeEnergy.lean
+'Six.Radial.Opposite.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+8e0094652019f251aa0e57c8c2bc00f7f1a0085ad689287403e4c0590181400d  OppositeLayout.lean
+'Six.Radial.realize_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Cells.equal_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+7c63f55a05a3c4449dc83c9954a264f8b9cd550898669ce7ceffe9dc8cb865be  UnequalCrossing.lean
+'Six.Radial.unequal_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.unequal_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

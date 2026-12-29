@@ -481,4 +481,21 @@ adc44549eca5628032d80256a42dc81b646144a6b0ab4220a0a39b63d4faafa6  BoxThree.lean
 b57250f2ffbcf7e4b6d6acd9fed5e03addc29536ad8f288e090317a1a61b51c1  AxisThree.lean
 'Six.Radial.Window.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.Ends.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+0d0af837448f434550405a901b593db4410e9827fc10c94cf0220681dda17479  AxisErrors.lean
+'Six.Midpoint.Test.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+381dd2af202319061f5d1c8eeefccbc12bc26ec28de0a4ca899ef9d6d66ed2d0  AxisAlgebra.lean
+'Six.Midpoint.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+17f62fcb25143cd724521fb56ecfaf604be9487ad0dcd85ff352d9ce5752c385  AxisRoots.lean
+'Six.Midpoint.Test.forces_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Midpoint.Test.mid_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+35070730748594773a0d8f5a801a6d80b88eaf46cc00a090289f991efabd0124  MidpointOrder.lean
+'Six.Midpoint.Test.product_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Midpoint.no_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+82b426114650db946cd264da266a2bbcefd57464f363da22f8c8a4667896ce62  AxisRows.lean
+'Six.Midpoint.end_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Midpoint.end_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+a3b10db203e882095d802938aead860aba43082573459ed1b72c032ab9c0a3e8  NoThreeBox.lean
+'Six.Midpoint.from_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Midpoint.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Midpoint.scale_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

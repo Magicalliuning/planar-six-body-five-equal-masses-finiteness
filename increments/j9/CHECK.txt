@@ -543,3 +543,15 @@ aaf1a83ae66dc0a27a7eb310aeff942fdb40fe9a8ca5eae3003c97e319eacc61  BoxEnergy.lean
 'Six.Radial.no_non_global_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 c52857ab7449f3599b98f3b82ac79fad813f268f956ffb96ec640022b575645  GlobalBoth.lean
 'Six.Radial.window_global_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+0bf696e25f1d49cba2c6fb82909d551dabad93402bdd8827c7e49f663c0d5279  HeavyTriangle.lean
+'Six.Radial.cyclicPoly_arg_outside_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.cyclicPoly_im_ne_zero_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.cyclicPoly_light_norm_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.transverse_intersection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.transverse_heavy_F_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.transverse_heavy_F_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.transverse_light_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.cyclic_ratio_in_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.noncollinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.triple_z_noncancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.triple_z_forces_prop' depends on axioms: [propext, Classical.choice, Quot.sound]

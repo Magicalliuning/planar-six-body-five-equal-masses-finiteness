@@ -2,7 +2,7 @@
 
 **Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
-The two current routes are [RadiusSplit.lean](RadiusSplit.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
+The two current routes are [StarClosed.lean](StarClosed.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
 ## What the proofs establish
 
@@ -183,7 +183,7 @@ At a place forming ij with two levels separated by a factor D > 1, the valuation
 
 [ThreeFactors](ThreeFactors.lean) multiplies just three such functions. If all three are nonzero and one pair occurs, the product is strictly small at that place. It cannot be bounded at every valuation containing ℂ, since then it would be a nonzero complex constant. A place where it is unbounded must split one of the three pairs without forming any of them. This substitutes a product and the valuative criterion for the part of the global order count needed here.
 
-[BinaryGraph](BinaryGraph.lean) and [Matching](Matching.lean) give `Six.Angle.angular_graph`. With fixed squared radii and no central label, the graph is nonempty. Either it is a matching whose participating pairs are exactly centred in both columns, or μ > 1 and the distinguished label has at least four partners. The proof works with ordinary valuation rings of arbitrary rank. These alternatives are still to be excluded.
+[BinaryGraph](BinaryGraph.lean) and [Matching](Matching.lean) give `Six.Angle.angular_graph`. With fixed squared radii and no central label, the graph is nonempty. Either it is a matching whose participating pairs are exactly centred in both columns, or μ > 1 and the distinguished label has at least four partners. The proof works with ordinary valuation rings of arbitrary rank. The next two sections exclude these alternatives.
 
 ## Exclusion of a matching
 
@@ -195,6 +195,13 @@ At a place forming ij with two levels separated by a factor D > 1, the valuation
 
 `Six.Angle.only_star` therefore leaves only μ > 1 with a star in the fixed-radius case without a central label, assuming the physical sign property proved in `Six.signed_radius_split`. The cases with a central label or a pole of a squared radius are separate.
 
+## No angular pole away from the centre
+
+[StarClosed](StarClosed.lean) proves `Six.Angle.angular_central` and `Six.radial_or_center`. For every fixed μ > 0 an infinite physical family would give either a squared-radius pole or a fixed-radius angular pole with a central label. This closes the star alternative in [Jandhyala §15](https://zenodo.org/records/25688389) by another route, using the equal-core proof above. It does not settle the two remaining cases.
+
+* [Contact](Contact.lean), [ContactLimit](ContactLimit.lean), [FourRegular](FourRegular.lean) and [CircleScale](CircleScale.lean) give a local test for four unit masses on one valuation level with three equal squared radii. An internal pole would force an equal-radius edge with both force components large. Each of the two columns has a distant vertex, and the equal radii guarantee a common distant vertex. Among the four labels only one further vertex can now balance the large forces at both ends. The triangle mass test would make that vertex have mass 1/4. This contradicts its unit mass.
+* For one occurring heavy binary, three other leaves of the star supply the required three equal radii. [FullCover](FullCover.lean) uses bounded internal inverse distances in both levels and a reciprocal rotation to place the pair and the quadruple at equal opposite scales. The complementary force cliques then yield the complex chart directly, with no need to keep the original seven-product pole at this place. The equal-core exclusion requires the special label in the quadruple, which contradicts its location in the binary.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -203,7 +210,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

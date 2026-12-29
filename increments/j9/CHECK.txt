@@ -199,4 +199,16 @@ ba8742b3fc9b77049d66f0732755d965c57210e5f1fcd9133db43e544552b409  PhysicalSigns.
 56d872cd8cdf22224308f5ab14ddd866813c109bb4af11eba680e14ebb3535a7  MatchElimination.lean
 'Six.Angle.no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Angle.only_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+ac289f86e20e58eb0131eb32bc8de9ae2f452cf49770c78f1c88b8981b38caf1  Contact.lean
+bf5a3d6019a9587d81ffec5d2d05376178cb04f74db0e34e50c4d7095c30ee46  ContactLimit.lean
+9b8938bafc3b15a36447cd3aef6fd0347e175add42723abe3e172501e809d1f4  FourRegular.lean
+'Six.Angle.Circle3.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+8215747298385f46351d1a4955e7fc9368309d705b2ca84d1274a98353c27ef0  CircleScale.lean
+'Six.Angle.four_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+41401e140327a3d56bf63c210d4ae5c966b8d0d2cae13fbe20542a75af90b7e7  FullCover.lean
+'Six.Angle.unequal_at_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb2cfa5a451717229b5e594681b0c119354c3961b579e69a86c1416eec34eb00  StarClosed.lean
+'Six.Angle.Setting.no_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Angle.angular_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.radial_or_center' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

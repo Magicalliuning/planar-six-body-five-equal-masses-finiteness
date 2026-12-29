@@ -144,4 +144,22 @@ a096cce99d255243cb80a7a3abb3af2f200a271cce8a0663988f4aabbd4f040f  Hintbc.lean
 b2b39d3659c9e36c0e68fa148f7f83f4809e52fa9285989e806faabac0a6d6e7  RadiusSplit.lean
 'Six.radius_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.sufficient_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+93faaa5f9ddfd2bac1cbfe49eacd82c063836d161a05cc6b303d8e2d50e508fb  Levels.lean
+'Six.Angle.Units.cross_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ae4a08a0ce79f4c06b05df700e9d450c6c152062820ee6fbba7a011d9e9c286  LevelCenter.lean
+'Six.Angle.Units.at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+f31061bf03dc9aa7a30c81cd0986b4424d4fa6552bda01f608efa9e49cc2fd0c  NoInternalPole.lean
+'Six.Angle.Units.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+08db0650764ae0e317bb2c2c3183802bf5dfdc7799f8ad53886d0cd52dc5073b  LocalBlock.lean
+'Six.Angle.Units.residue_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+970f1b9e5b301a3d03d696ea5ca946bc1841265a2913e6bbdecd7c888c589e9b  BlockPoint.lean
+'Six.Angle.off_center_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Angle.Block.virial' depends on axioms: [propext, Classical.choice, Quot.sound]
+3d5a48aaeb423552db5c7bc7d82e4441382e40568c91a50696cc4fc7b39d6dfd  SmallEnergy.lean
+'Six.Angle.Local.small_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+c3d8bb24ea3e129de4c7c3304ef23d70344f8deefa2d8eaf526b8a5cc456ef43  LevelBudget.lean
+'Six.Angle.large_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+d6f1fb6c320c64ba693c6e3d50cca0442151ccd6dd03bda659d09d3d30a15d1e  BinaryPlaces.lean
+'Six.Angle.two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Angle.Binary.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -153,6 +153,16 @@ The certificate consists of six trees in [ab](Hintab.lean), [ac](Hintac.lean), [
 
 `Six.sufficient_radii` retains both exclusions as open obligations. It uses no divisor formula for curves. The earlier reductions, including the equal-core certificate, remain available independently.
 
+## Fixed radii without a central label
+
+The following formalizes the 2+4 reduction in [Jandhyala, §§3, 15–16](https://zenodo.org/records/25688389) by a uniform energy comparison for all μ > 0.
+
+[Levels](Levels.lean) and [LevelCenter](LevelCenter.lean) group labels by the valuation of z. At a noncentral physical point with constant squared radii, the two coordinate valuations on a label are reciprocal. Cross forces are strictly smaller than the corresponding coordinate scale. Summing rows gives centering at leading order on each level, so a singleton is impossible. [NoInternalPole](NoInternalPole.lean) shows that a level with at most three labels has no pole of an internal inverse distance.
+
+[LocalBlock](LocalBlock.lean) and [BlockPoint](BlockPoint.lean) specialize every such small level to complex solutions with the individual squared radii from the same physical point. [SmallEnergy](SmallEnergy.lean) applies the earlier projected-gap estimate to this signed system. With at most three vertices any active stress edge forces a common slope. Its inertia is bounded by 4/3 times the sum of unordered pair weights divided by the cube root of the group mass. [LevelBudget](LevelBudget.lean) shows that these bounds are incompatible with the full six-body lower bound if every level has at most three members.
+
+[BinaryPlaces](BinaryPlaces.lean) proves `Six.Angle.two_four` at **every** valuation of the same complex point, trivial on the complex constants, where two z values have different moduli. There must be one binary and one quadruple. `Six.Angle.Binary.radius` forces (mᵢ+mⱼ)⁴ ‖qᵢ‖⁶ = mⱼ⁶ for the binary. A central body, changing radii and the global exclusions of the possible binaries require further arguments.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -161,7 +171,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

@@ -612,3 +612,13 @@ ad9841e8f875e9963a8aab4ea174997b1c181a714a2790aa81bb8d56fc7ac5d9  LightGtQuarter
 'Six.Radial.cyclicPoly_special_real_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.cyclicPoly_special_transverse_dist_ge_twentieth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.CancellingTriple.triple_z_forces_prop_ne_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+3eb3051a6497a2b546af8201846e2ea715373524c587efa9331bd33c67905eae  MidpointEstimate.lean
+'Six.Midpoint.midpoint_algebra_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Midpoint.midpoint_zNet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+21a23777eefed526c056e046058373e600090ef3aff7df86463810c820616503  SingleCollinearTriple.lean
+'Six.Radial.single_collinear_z_triple_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+4620d6da2fc9ac2403c29eb6fbd03110ae1c3585330abc44c28d3f0af1f0ed0c  LightNeQuarterTriples.lean
+'Six.Radial.light_ne_quarter_no_all_size_three_active_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_ne_quarter_disrupted_forces_large_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+d4225730e8675d3a9f40b3ed6c37fa5c49c0182fc0b91308e6f936198e7f4ddf  LightNeQuarterClosed.lean
+'Six.Radial.light_ne_quarter_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

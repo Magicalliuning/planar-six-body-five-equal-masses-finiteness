@@ -390,14 +390,17 @@ For **μ > 1** (upstream subproblem `R1.H3`):
 * [HeavyProjection](HeavyProjection.lean), [ZeroLargeActive](ZeroLargeActive.lean), [ActiveTriples](ActiveTriples.lean) and [LargeActiveGroup](LargeActiveGroup.lean) eliminate all active-triple configurations (two parallel triples, transverse triples, single triple) and all large active groups (|U| ∈ {4, 5}, at zero or nonzero leading coordinate).
 * [HeavyClosed](HeavyClosed.lean) proves `Six.Radial.heavy_finite : ∀ {μ : ℝ}, 1 < μ → (distanceSet μ).Finite` with standard axioms `[propext, Classical.choice, Quot.sound]` under `-DautoImplicit=false -DwarningAsError=true`.
 
-For **1/4 < μ < 1** (the main part of upstream subproblem `R1.H2`):
+For **0 < μ < 1, μ ≠ 1/4** (all of upstream subproblem `R1.H2` except the single exceptional mass `μ = 1/4`):
 * [LightProjection](LightProjection.lean) establishes the light-mass single- and triple-link real energy inequalities for all 0 < μ < 1.
 * [LightTriangle](LightTriangle.lean) proves universal non-cancellation for all μ > 0, μ ≠ 1/4 (`CancellingTriple.triple_z_noncancel_ne_quarter`), noncollinearity and proportionality for all μ > 1/4, and the uniform distance bound `1/20 ≤ ‖v - 2‖` for all nonreal roots of `cyclicPoly μ μ 1 v = 0`.
 * [LightActiveGroups](LightActiveGroups.lean) and [LightLargeActive](LightLargeActive.lean) eliminate all large active groups (|U| ∈ {4, 5}) for all 0 < μ < 1 (with `LightLargeActive` valid even at μ = 1/4).
 * [LightGtQuarterTriples](LightGtQuarterTriples.lean) and [LightGtQuarterClosed](LightGtQuarterClosed.lean) prove `Six.Radial.light_gt_quarter_finite : ∀ {μ : ℝ}, 1 / 4 < μ → μ < 1 → (distanceSet μ).Finite`.
-* [LightLtQuarterTriangle](LightLtQuarterTriangle.lean) extends the real-root characterization, uniqueness up to inversion, universal transverse intersection bound (`1/20 ≤ ‖vx - 2‖ ∧ 1/20 ≤ ‖vy - 2‖`), and proportionality with pairwise-distinct mass-normalized cyclic ratios to all 0 < μ, μ ≠ 1/4, preparing the remaining 0 < μ < 1/4 collinear-triple closure.
+* [LightLtQuarterTriangle](LightLtQuarterTriangle.lean) extends the real-root characterization, uniqueness up to inversion, universal transverse intersection bound (`1/20 ≤ ‖vx - 2‖ ∧ 1/20 ≤ ‖vy - 2‖`), and proportionality with pairwise-distinct mass-normalized cyclic ratios to all 0 < μ, μ ≠ 1/4.
+* [SingleCollinearTriple](SingleCollinearTriple.lean) eliminates a single collinear active triple for `0 < μ < 1/4` (`Six.Radial.single_collinear_z_triple_impossible`, covering main-class sizes `k ∈ {3, 4, 5}` without Laurent derivatives, using `Six.Cancellation.triangle_obstruction` in the collapsed `k = 5` subcase).
+* [LightNeQuarterTriples](LightNeQuarterTriples.lean) and [LightNeQuarterClosed](LightNeQuarterClosed.lean) combine the collinear and noncollinear active-triple exclusions with `LightLargeActive` and `ZeroLargeActive` to prove `Six.Radial.light_ne_quarter_finite : ∀ {μ : ℝ}, 0 < μ → μ < 1 → μ ≠ 1 / 4 → (distanceSet μ).Finite` with standard axioms `[propext, Classical.choice, Quot.sound]`.
+* [MidpointEstimate](MidpointEstimate.lean) establishes the purely algebraic quantitative midpoint cancellation bound (`Six.Midpoint.midpoint_algebra_estimate` and `Six.Midpoint.midpoint_zNet_bound`, corresponding to Jandhyala §20 Eq. (27)) over arbitrary-rank valuation rings, preparing the `μ = 1/4` closure.
 
-The remaining open parameter ranges in this modular Lean development are `0 < μ < 1/4`, `μ = 1/4`, and `μ = 1`.
+The remaining open parameter points in this modular Lean development are the two isolated values `μ = 1/4` and `μ = 1`.
 
 ## Sources and verification
 

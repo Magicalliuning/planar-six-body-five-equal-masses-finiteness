@@ -73,4 +73,11 @@ ccd1b20bbffa8141d375b722820fce8dca7e6c860731a0cc3f3729886be4b747  Pair.lean
 'Six.no_one_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.noncollinear_88' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.surviving_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+fea96d5bb75c1dca9188a15dcb7fbf69cb5ba28aedd96f2f0b67c6bbc9720383  Stress.lean
+'Six.Chart.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+cfd0a31c5be70431effe13afb864ae44b9e8928d7a1a6c53e7b7421b73bbdb33  RankOne.lean
+'Six.Chart.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+5aff91353d5408f88ae1631b88abcaa3279118c7470c43ef8982e46ce9c8b712  DistanceStress.lean
+'Six.Chart.core_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.rank_one_88' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

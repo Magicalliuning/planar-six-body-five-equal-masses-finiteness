@@ -2,7 +2,7 @@
 
 **Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
-Start with [EqualClosed.lean](EqualClosed.lean) for the latest reduction, [Branches.lean](Branches.lean) for the initial split and [Reduction.lean](Reduction.lean) for the exact equivalence involving physical data.
+The two current routes are [RadiusSplit.lean](RadiusSplit.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
 ## What the proofs establish
 
@@ -142,6 +142,17 @@ The certificate consists of six trees in [ab](Hintab.lean), [ac](Hintac.lean), [
 
 `Six.after_equal_core` connects the exclusion to the original problem. The remaining complex core has masses (μ,1,1,1) with μ > 0 and μ ≠ 1. All non-88 patterns still need the exclusions in the combined reduction.
 
+## A separate reduction by squared radii
+
+[Vamshi Jandhyala, *Finiteness of planar central configurations of six bodies with comparable masses*, Theorem B, 27 December 2026](https://zenodo.org/records/25688389) states the full five-equal-mass result. [The author's source](https://github.com/jvvk/mathematics/tree/six-body-finiteness-v1/six-body-finiteness) describes a preprint without a proof-assistant verification. The strategy of selecting poles of squared radii in §§1 and 3 motivates this development. The full preprint has not been independently verified here.
+
+[RadiusPole](RadiusPole.lean), [RadiusTrace](RadiusTrace.lean) and [RadiusSplit](RadiusSplit.lean) give a Lean alternative to selecting a pole of Δ. The same point over the complex ultrapower retains the force equations and the physical energy. A single original physical configuration realizes the constants among all six squared radii, the signed inverse distances and both columns of angular ratios. The zero coordinates in the two columns coincide.
+
+* If a squared radius varies, choose a valuation at which it has a pole. Give priority to the sixth radius whenever it varies. In this case `Six.radius_no_cover` excludes any two-clique cover in either colour, even with shared vertices. This covers the structures of 88 and 94. The valuation chosen for the radius can differ from the one selected by the seven-product argument.
+* If all squared radii are fixed, some ratio of noncentral coordinates has a pole. The squared radii are exactly those at the selected physical point. In this case no exclusion of 88 or 94 follows just from the preceding lemma.
+
+`Six.sufficient_radii` retains both exclusions as open obligations. It uses no divisor formula for curves. The earlier reductions, including the equal-core certificate, remain available independently.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -150,7 +161,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

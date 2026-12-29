@@ -137,4 +137,11 @@ a096cce99d255243cb80a7a3abb3af2f200a271cce8a0663988f4aabbd4f040f  Hintbc.lean
 'Six.chart_not_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.placement_88' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.after_equal_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c0f2be18c18e0935581a2cb1f2208b4ffc96a3503fb1c3fa79f21a836c43df0  RadiusPole.lean
+'Six.radius_no_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f34365b478b0630aa631e4de91f430d6953e9029205e910f9c55daf19caab86  RadiusTrace.lean
+'Six.radial_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+b2b39d3659c9e36c0e68fa148f7f83f4809e52fa9285989e806faabac0a6d6e7  RadiusSplit.lean
+'Six.radius_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.sufficient_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

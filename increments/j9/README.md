@@ -2,6 +2,8 @@
 
 **Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
+Start with [Branches.lean](Branches.lean) for the combined reduction and [Reduction.lean](Reduction.lean) for the exact equivalence involving physical data.
+
 ## What the proofs establish
 
 * [Scale](Scale.lean) gives mutually inverse maps on labelled squared-distance vectors between inertia one and force coefficient one. They use the virial identity. No angular speed is held fixed across the configurations.
@@ -94,6 +96,32 @@ Consequently some internal edge satisfies |1−pᵢpⱼ| < 12/25 in the first ca
 
 These are necessary conditions for the residual stress problem. The equal-pair identity records the fourth-root phase condition used in the December 27 analysis without picking branches of a square root.
 
+## The physical energy cap and the current reduction
+
+[Energy](Energy.lean), [PlaneGaps](PlaneGaps.lean) and [PhysicalUpper](PhysicalUpper.lean) prove, at unit force coefficient,
+
+$$
+  5(2+\mu) < (5+\mu)^{1/3}c \le \frac{21}{10}\,5(2+\mu).
+$$
+
+The upper bound comes from a planar version of the gap test. After normalizing the force coefficient to the total mass, sort each real coordinate separately and use 41/20 times the cumulative sum of squared gaps. On an edge of length r, write W for the sum of the two coordinate differences times their test differences. Each coordinate spans at most five gaps. Cauchy–Schwarz and the planar comparison of the sums of squares and absolute cubes give
+
+$$
+  \frac{287}{1000}r^3\le W\le\frac{41}{20}r^3,
+  \qquad r^2+(r^{-3}-1)W\le\frac{21}{10}.
+$$
+
+The mass-weighted correction cancels by the two force rows. `Six.Plane.pair_upper` applies to any positive masses satisfying the normalized six-point equations in its statement. No equality of masses enters this cancellation.
+
+[EnergyTransfer](EnergyTransfer.lean) selects the same energy on an actual physical point. In the constant-Δ case the same point realizes Δ as well. [CoreCap](CoreCap.lean) gives |E| < 23 for the exceptional mass in the core. This supplies a direct upper bound inside the range of the main interval certificate. It does not reproduce the separate numerical refinement in [CORE_BOUND.md](../../closure_20261227/j9_no88/verified/CORE_BOUND.md).
+
+[Branches](Branches.lean) contains the current combined reduction. `Six.branch_split` takes a hypothetical infinite family to one of two obligations.
+
+1. **Diagram 88.** Exclude the explicitly defined `Residual88` over ordinary real and complex numbers. The two mass placements, nonzero stress, energy and anchor conditions are all kept. The formal proof does not yet exclude every such chart.
+2. **Other patterns.** Exclude the remaining balanced valuation data in `Residual`. These omit the 4+2 case in both colours. They retain the isolated triangle condition and the strict-pole versus constant-product alternatives. This step includes diagram 94 and the μ = 1/4 obligations.
+
+`Six.sufficient_branches` has the original conclusion conditional on excluding these remaining data. No claim of exhaustiveness of an external list or correctness of an external checker is used.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -102,7 +130,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

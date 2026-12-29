@@ -87,4 +87,17 @@ cfd0a31c5be70431effe13afb864ae44b9e8928d7a1a6c53e7b7421b73bbdb33  RankOne.lean
 c51de42fd84c5f0ed020f8d45f33fac847d65a6b5a9559a664a7fcdb97cdd4f5  Phases.lean
 'Six.Chart.phase_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Chart.equal_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+8a1cdd5f444807f9914c4f9945b7f65cc181f14766cae4bb9dc6ee83cf64fce6  PlaneGaps.lean
+'Six.Plane.test_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Plane.edge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+8f06d1d3f8f7b1aec2c9fce3857d8b0062a702c41bcca988d880659dd3b706f9  PhysicalUpper.lean
+'Six.Plane.pair_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.physical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed65cc95bfc92467ce93e3990124e75b7a567172f3a6679b9ab9b83351a18b7d  EnergyTransfer.lean
+'Six.physical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ba5562b581f86bb9209e68c6745ad6b31f9980c9a81866c18ad8451a716b61d  CoreCap.lean
+'Six.core_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+bc8f728bcb8914a152ed4ee04bc78391b6539e120b277044e733aaa07380ea72  Branches.lean
+'Six.reduce_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.sufficient_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

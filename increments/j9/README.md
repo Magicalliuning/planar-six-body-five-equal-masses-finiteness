@@ -171,6 +171,20 @@ The pointwise tangent 1/r ≥ 3/2 − r²/2 and the variance identity bound the 
 
 [Partners](Partners.lean) uses the binary radius law to show that every possible partner of a given label has the same mass. [EqualDisk](EqualDisk.lean) handles the relabelling at μ = 1. These estimates constrain the graph across valuations. They do not by themselves exclude a moving angular configuration.
 
+## The binary graph without divisor sums
+
+[AngleWeight](AngleWeight.lean), [PeakBinary](PeakBinary.lean) and [WeightRules](WeightRules.lean) prove local estimates related to equation (24) of [Jandhyala §15](https://zenodo.org/records/25688389). For each possible binary ij use
+
+$
+ F_{ij} = (m_i z_i + m_j z_j)(m_i w_i + m_j w_j).
+$
+
+At a place forming ij with two levels separated by a factor D > 1, the valuation of its F is at most D⁻³. Every pair function there has valuation at most D, and any pair on a single level has valuation at most one.
+
+[ThreeFactors](ThreeFactors.lean) multiplies just three such functions. If all three are nonzero and one pair occurs, the product is strictly small at that place. It cannot be bounded at every valuation containing ℂ, since then it would be a nonzero complex constant. A place where it is unbounded must split one of the three pairs without forming any of them. This substitutes a product and the valuative criterion for the part of the global order count needed here.
+
+[BinaryGraph](BinaryGraph.lean) and [Matching](Matching.lean) give `Six.Angle.angular_graph`. With fixed squared radii and no central label, the graph is nonempty. Either it is a matching whose participating pairs are exactly centred in both columns, or μ > 1 and the distinguished label has at least four partners. The proof works with ordinary valuation rings of arbitrary rank. These alternatives are still to be excluded.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -179,7 +193,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

@@ -176,4 +176,15 @@ b33bd9d22398d5a236659acfdad09a84c319539196710ed77d19e8c12d859775  NoCrowding.lea
 'Six.Angle.crowded_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 064a06973fd318408a91fb2285ec63fdf6bd8baff4bbdf44dd9cdf7a1938a7bf  EqualDisk.lean
 'Six.Angle.allTiny_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+e36bdb2caf48b7b2d8160197eadbbefceb64b8664a884d3566625ee678af4306  AngleWeight.lean
+c334e1774ee59cd2246ee40c18472ccc11c57f63b02e9622b1bb0f6c8b8bde4e  PeakBinary.lean
+'Six.Angle.Binary.large_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+091f1550302c907faa913f2d8d5d3667e16a2b8aa87701bd4658e4281948d65e  WeightRules.lean
+'Six.Angle.Binary.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+cc90bae5fa7bb05d53f626e90800a96e719ecafc85b5fcd8a699a5d4e9261995  ThreeFactors.lean
+'Six.Angle.Setting.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+8434425057b9aa2da390c8b7ab1c38f17331fb7b585275ea9659df3f663cd40b  BinaryGraph.lean
+'Six.Angle.Setting.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+ec33944bcb4088d02adf0dba94a7be6662ab61352e0ceee84707dc3d64dc3f02  Matching.lean
+'Six.Angle.angular_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

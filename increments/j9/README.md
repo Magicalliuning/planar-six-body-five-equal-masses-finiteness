@@ -2,7 +2,7 @@
 
 **Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
-The two current routes are [StarClosed.lean](StarClosed.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
+The two current routes are [CenterClosed.lean](CenterClosed.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
 ## What the proofs establish
 
@@ -220,7 +220,18 @@ $$
  (r^3-e)^2=1/16.
 $$
 
-These tests constrain the levels that could contain an outermost body. The argument with a remaining triple and the case of a pole of a squared radius still require proof.
+These tests constrain the levels that could contain an outermost body. The next section treats the remaining triple.
+
+## Excluding every fixed-radius angular pole
+
+[CenterClosed](CenterClosed.lean) proves `Six.no_fixed_angle`, `Six.radial_only` and `Six.sufficient_radial`. For each μ > 0 an infinite set of labelled distance vectors forces a pole of a squared radius. All fixed-radius cases have now been excluded. This is the fixed-radius part of [Jandhyala §§3, 15–16](https://zenodo.org/records/25688389), with a different treatment of the remaining triple.
+
+1. [CenterEnds](CenterEnds.lean) chooses a binary at one of the two extremes. The maximum levels in the two columns are disjoint, each has at least two members, and the centre belongs to neither.
+2. [CenterRest](CenterRest.lean) subtracts a constant multiple of the centre-of-mass equation from the force equation of the central body. This eliminates the binary. At least one of the remaining three coefficients is nonzero by the outermost-radius estimate. [CenterTriangle](CenterTriangle.lean) proves that a pair in this triple has fixed ratios in both columns. At each valuation, two unequal magnitudes at nonzero coefficients would force the third label's squared radius to have magnitude greater than one.
+3. [CenterTail](CenterTail.lean), [CenterOrder](CenterOrder.lean) and [CenterAlignment](CenterAlignment.lean) compare the two weighted sums on this rigid pair with the remaining single label. The product of the two sums is constant. The external force estimate makes it equal to the squared mass times the squared radius of that label. Comparing the resulting exact identities with the extreme binary forces the binary to be exactly centred.
+4. [CenterRigid](CenterRigid.lean) now gives fixed ratios throughout the triple. At its members the force from the exterior binary must vanish in both columns. The separated scales contradict that cancellation.
+
+The remaining radial problem is a genuine obstruction. The arbitrary complex witness in `Six.radial_only` is a necessary condition. No converse to physical realizability is assumed.
 
 ## Sources and verification
 
@@ -230,7 +241,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed OuterRadius CenterData CenterCross Extreme CenterPair CenterMass CenterRadius; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed OuterRadius CenterData CenterCross Extreme CenterPair CenterMass CenterRadius CenterEnds CenterRest CenterTriangle CenterTail CenterOrder CenterAlignment CenterRigid CenterClosed; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

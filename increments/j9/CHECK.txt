@@ -227,4 +227,23 @@ ddf68bee6c425b4d35bafdad65bc85fda431f4cc25b4d650d584ba73b5221298  CenterMass.lea
 e405ee8025f63449d6c8b4f42f1eb4790aeac84efa542ec28db6efec1fb275d3  CenterRadius.lean
 'Six.Center.TopPair.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Center.TopPair.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f34f86fb9d178b407284f0b3d10bfb38626a65961a813ec81c478545f6c37d7  CenterEnds.lean
+'Six.Center.extreme_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+7e7bab6223478e0a2ebff6cd0e4fc942d26b0f9c6f1c207f3e53be0d5c445efd  CenterRest.lean
+'Six.Center.TopPair.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+eedfb85c471fd599bd622b61565f13359a084c7bf8843a29e4d57fbe43fc0a67  CenterTriangle.lean
+'Six.Center.TopPair.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+88251200f2e294ca7790ccd01ff7012793ff40039ae770bd86407c8c546ddc6c  CenterTail.lean
+'Six.Center.TopPair.tail_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+b1a25d66598320b74cfd608c52bdc2b536c2a5e7ca4382975675a82f27907781  CenterOrder.lean
+'Six.Center.Trio.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+f975de4d6db11aaa1c834dffc6b7c776dd30403089938bbe88b0224b8ef006b3  CenterAlignment.lean
+'Six.Center.Trio.full_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+3d54838d47e8bf0dbdc901d6ac1b610f79ca58f7707881005ad3b545fb9c66ed  CenterRigid.lean
+'Six.Center.Duo.zero_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6a08bd08e5159d36a1a5f2f14addb9e39bd8118e6fe904e3da08a167b5d6980  CenterClosed.lean
+'Six.Center.no_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.no_fixed_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.radial_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.sufficient_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -162,4 +162,18 @@ c3d8bb24ea3e129de4c7c3304ef23d70344f8deefa2d8eaf526b8a5cc456ef43  LevelBudget.le
 d6f1fb6c320c64ba693c6e3d50cca0442151ccd6dd03bda659d09d3d30a15d1e  BinaryPlaces.lean
 'Six.Angle.two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Angle.Binary.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+099ef027c8eafcf73ed93e2b6e0d45d1b369eab0899f61587238e545730b7ec6  Disk.lean
+'Six.Disk.disk_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+0044aa1dffa6dd4af739724e0cca846482ee39daf5c297bc379ee719d4f98563  DiskCore.lean
+'Six.Disk.FourIn.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+d38fb3e8236c41203ad1a0b45ff9e73c718ec64a6e58ec6e010bf0bf77642006  DiskBound.lean
+'Six.Disk.FourIn.radius_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+b33bd9d22398d5a236659acfdad09a84c319539196710ed77d19e8c12d859775  NoCrowding.lean
+'Six.Disk.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Disk.small_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+7d0cda361bf2f86099aa579d6ce75defa198f987bdf48d5dd5f1dafbb641b556  Partners.lean
+'Six.Angle.Edge.same_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Angle.crowded_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+064a06973fd318408a91fb2285ec63fdf6bd8baff4bbdf44dd9cdf7a1938a7bf  EqualDisk.lean
+'Six.Angle.allTiny_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

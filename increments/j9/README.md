@@ -163,6 +163,14 @@ The following formalizes the 2+4 reduction in [Jandhyala, §§3, 15–16](https:
 
 [BinaryPlaces](BinaryPlaces.lean) proves `Six.Angle.two_four` at **every** valuation of the same complex point, trivial on the complex constants, where two z values have different moduli. There must be one binary and one quadruple. `Six.Angle.Binary.radius` forces (mᵢ+mⱼ)⁴ ‖qᵢ‖⁶ = mⱼ⁶ for the binary. A central body, changing radii and the global exclusions of the possible binaries require further arguments.
 
+## A disk exclusion at the physical point
+
+[Disk](Disk.lean), [DiskCore](DiskCore.lean), [DiskBound](DiskBound.lean) and [NoCrowding](NoCrowding.lean) adapt the projection onto a disk used in [Jandhyala, §§3,15](https://zenodo.org/records/25688389). Here four ordinary labels may have *different* radii. At unit force coefficient at most three of the five unit labels can lie in the closed disk of radius 63/100 about the mass centre. At μ = 1 the same holds for any choice of four labels.
+
+The pointwise tangent 1/r ≥ 3/2 − r²/2 and the variance identity bound the work on four inner labels from below. If the sixth label is inside as well, retain its eight ordered interactions with the four. In either case the last ordinary radius R would exceed 3 and satisfy 5R > 4+μ. Centering gives a distance of at least R to the sixth body. Every other squared distance from this last ordinary label is at least 5. The force equation therefore gives 5R ≤ 4+μ.
+
+[Partners](Partners.lean) uses the binary radius law to show that every possible partner of a given label has the same mass. [EqualDisk](EqualDisk.lean) handles the relabelling at μ = 1. These estimates constrain the graph across valuations. They do not by themselves exclude a moving angular configuration.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -171,7 +179,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

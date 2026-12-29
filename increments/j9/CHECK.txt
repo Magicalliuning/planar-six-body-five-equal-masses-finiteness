@@ -274,4 +274,29 @@ a895b8e6e7d6a08cd780d8e9cea023ebd9bbc0c0b9e9ab78e70427e47311dbbd  RadiusOne.lean
 'Six.radius_infinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.target_iff_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.target_iff_spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+4fff3d4f35fb0059475056b22dc0c65cf145544eaac09726e54192f229706da2  SignedPull.lean
+'Six.Extension.Switch.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Extension.Switch.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+9673eb949ef8d9bce38b4f4ede77ddf7faa8307153419c657107a624a5611079  PullSwitch.lean
+'Six.Extension.Switch.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+63153714747c9a9f53b91a5d9b82d86dca10d181e08d01128f202de2dd74c3d0  ExtensionGram.lean
+'Six.Extension.Completion.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Extension.Completion.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+3be8e0209b34ea76589e73e660722f8e4df1cf6b7521dc482fb02c3a3dd8a9d7  UniqueExtension.lean
+'Six.Extension.Completion.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ffd0855224ca2ad609907da2eccdb5fd1956eb0209526bbceaab2cc1cd060068  NewtonExtension.lean
+'Six.Extension.unique_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Extension.finite_iff_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+a3563be6a24cbe8320319004dec030965414cd56304d9a66133ab514ae0a7d7a  ExtensionTests.lean
+'Six.Extension.three_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Extension.eliminate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Extension.extraneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b15038d683164860a23717cba608b3c15247a059fc417649e78121ad0f895f9  OneChord.lean
+'Six.six_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.one_chord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+eae043fb9d980820adfd29e3262d2cdd16fdef86205f16d510611e5478018d62  EveryEdge.lean
+'Six.single_edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.polynomial_edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.target_iff_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.target_iff_special' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -299,4 +299,18 @@ eae043fb9d980820adfd29e3262d2cdd16fdef86205f16d510611e5478018d62  EveryEdge.lean
 'Six.polynomial_edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.target_iff_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.target_iff_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+baa7bc10282e76599def69d77e0d486b4b18e48c3761b47cd16ee7db097e8c19  RateCompact.lean
+'Six.slice_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.compact_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+4d90586df5ee3f74d5aa51916c2077b43d4c5a02218b05bea0953284c488bec9  LocalCriteria.lean
+'Six.finite_with_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.local_edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.local_radius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.pinned_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c1c2e2c4c446fb82a636283899c90206070074dd75b84754fa70adee7281442  LimitTest.lean
+'Six.compact_exception_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+bc8f458e04a3ef380a74c547736c934ea215a4810a6b0fa7b6a52272ab735e96  EdgeSequence.lean
+'Six.moving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.edge_sequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.radius_sequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -83,6 +83,17 @@ Each row of the symmetric stress matrix gives an affine dependence. If a nonzero
 
 Consequently some internal edge satisfies |1−pᵢpⱼ| < 12/25 in the first case or < 53/100 in the second. These bounds are smaller than 1/2 and 27/50 used for the initial boxes in [the earlier check](../../closure_20261227/j9_no88/verified/ENERGY.md). If every edge were at or above the indicated bound, its normalized squared-distance term would have modulus at most 49/30 or 23/15 respectively. Summation in the dual energy contradicts the strict threshold. This establishes the anchor condition independently of the interval trees. The leaf computations have not been formalized.
 
+## Exterior pair phases
+
+[Phases](Phases.lean) sets Lᵢ = mₚ Tᵢₚ + m_q Tᵢq for the two outer vertices p and q. The signed ties and the pair's own centre equation give mₚ Tᵢq² = −m_q Tᵢₚ². Thus the two summands of Lᵢ are in quadrature even for unequal exterior masses. In particular
+
+* ∑ mᵢ Lᵢ = 0 over the core.
+* mₚ |Xₚ| |Lᵢ|² |Yᵢ| = mₚ³ + m_q³.
+* mᵢ ≤ ∑_{j ≠ i} mⱼ √(|Yᵢ| / |Yⱼ|) over the core.
+* If both exterior masses are one, Lᵢ⁴ (Xₚ Yᵢ)² = −4.
+
+These are necessary conditions for the residual stress problem. The equal-pair identity records the fourth-root phase condition used in the December 27 analysis without picking branches of a square root.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -91,7 +102,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

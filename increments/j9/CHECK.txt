@@ -84,4 +84,7 @@ cfd0a31c5be70431effe13afb864ae44b9e8928d7a1a6c53e7b7421b73bbdb33  RankOne.lean
 'Six.chart_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 5ae478083f282aa5e54ab6da8f4a8414504b8ce41be6beed5071a01a73aa0b6f  Anchor.lean
 'Six.anchor_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+c51de42fd84c5f0ed020f8d45f33fac847d65a6b5a9559a664a7fcdb97cdd4f5  Phases.lean
+'Six.Chart.phase_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Chart.equal_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -77,6 +77,12 @@ Each row of the symmetric stress matrix gives an affine dependence. If a nonzero
 
 `Six.rank_one_88` gives a simultaneous complex chart and entries pᵢ ≠ 0 on S with 1−M Dᵢⱼ³ = pᵢ pⱼ off the diagonal. The vector (mᵢ pᵢ) annihilates the constant column and both coordinates. Multiplying it by R gives a constant column. The mass-weighted sum of R equals M times that of D. This is the algebraic input of the noncollinear energy estimate in [the prior energy notes, §2](../../closure_20261227/j9_no88/verified/ENERGY.md), before the cube-root scaling. A formal energy bound for these full-support data is still needed.
 
+## An energy threshold and a smaller anchor region
+
+[Threshold](Threshold.lean) and [Anchor](Anchor.lean) constrain the remaining 4+2 chart. Write a³ = M for the core mass and E for the sum of mᵢ mⱼ aDᵢⱼ over unordered core edges, divided by m+1, where m is the exceptional core mass (1 when all four are equal). The strict physical bound, the outer pair equation and rational cube-root comparisons give Re E > 49/10 when μ lies in the core and Re E > 23/5 when μ lies in the pair.
+
+Consequently some internal edge satisfies |1−pᵢpⱼ| < 12/25 in the first case or < 53/100 in the second. These bounds are smaller than 1/2 and 27/50 used for the initial boxes in [the earlier check](../../closure_20261227/j9_no88/verified/ENERGY.md). If every edge were at or above the indicated bound, its normalized squared-distance term would have modulus at most 49/30 or 23/15 respectively. Summation in the dual energy contradicts the strict threshold. This establishes the anchor condition independently of the interval trees. The leaf computations have not been formalized.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -85,7 +91,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

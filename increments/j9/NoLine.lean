@@ -35,7 +35,7 @@ private lemma mass_sums (S : Finset I) (μ : ℝ) :
   · simp_rw [eq',Finset.sum_add_distrib]
     simp
 
-private lemma assignments (S : Finset I) (hS : S.card = 4) (μ : ℝ) :
+lemma mass_assignments_88 (S : Finset I) (hS : S.card = 4) (μ : ℝ) :
     (total S (mass μ) = μ + 3 ∧ weight S (mass μ) = 6 * (μ + 1) ∧
       total Sᶜ (mass μ) = 2 ∧ weight Sᶜ (mass μ) = 2) ∨
     (total S (mass μ) = 4 ∧ weight S (mass μ) = 12 ∧
@@ -66,7 +66,7 @@ private lemma strict_gap (hm : 0 < μ) (hS : S.card = 4) :
       (4/3 * weight S (mass μ)) +
     (2 * total Sᶜ (mass μ) + (5+μ)) / (3 * total Sᶜ (mass μ)) *
       weight Sᶜ (mass μ) < 2 * (5 * (2 + μ)) := by
-  rcases assignments S hS μ with ⟨a,b,c,d⟩|⟨a,b,c,d⟩
+  rcases mass_assignments_88 S hS μ with ⟨a,b,c,d⟩|⟨a,b,c,d⟩
   · rw [a,b,c,d]
     field_simp
     apply sub_pos.mp
@@ -84,7 +84,7 @@ private lemma wt_pos (hm : 0 < μ) (S : Finset I) : 0 ≤ weight S (mass μ) := 
     · exact le_rfl
     exact (mul_pos (mass_pos hm i) (mass_pos hm j)).le
 
-private lemma cube_root {x : ℝ} (p : 0 < x) : ∃ a : ℝ, 0 < a ∧ a ^ 3 = x :=
+lemma positive_cube_root {x : ℝ} (p : 0 < x) : ∃ a : ℝ, 0 < a ∧ a ^ 3 = x :=
   ⟨_,Real.rpow_pos_of_pos p _,Real.rpow_inv_natCast_pow p.le (by decide : 3 ≠ 0)⟩
 
 theorem no_one_slope (hm : 0 < μ) (card : S.card = 4)
@@ -93,11 +93,11 @@ theorem no_one_slope (hm : 0 < μ) (card : S.card = 4)
     ¬ OneSlope S (mass μ) x y D := by
   intro line
   have hp : 0 < total S (mass μ) ∧ 0 < total Sᶜ (mass μ) := by
-    rcases assignments S card μ with ⟨a,_,b,_⟩|⟨a,_,b,_⟩ <;> rw [a,b] <;>
+    rcases mass_assignments_88 S card μ with ⟨a,_,b,_⟩|⟨a,_,b,_⟩ <;> rw [a,b] <;>
       constructor <;> positivity
-  obtain ⟨a,ap,ha⟩ := cube_root hp.1
-  obtain ⟨b,bp,hb⟩ := cube_root hp.2
-  obtain ⟨t,tp,ht⟩ := cube_root (show 0 < 5 + μ by positivity)
+  obtain ⟨a,ap,ha⟩ := positive_cube_root hp.1
+  obtain ⟨b,bp,hb⟩ := positive_cube_root hp.2
+  obtain ⟨t,tp,ht⟩ := positive_cube_root (show 0 < 5 + μ by positivity)
   have gt : 5 * (2 + μ) < t*c := by
     apply (pow_lt_pow_iff_left₀ (by positivity) (by positivity) (by decide : 3 ≠ 0)).mp
     rwa [mul_pow t,ht]

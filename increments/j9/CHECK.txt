@@ -69,7 +69,7 @@ f63ff2c41a8d59372b3701a62728e677462a18dfbbc0dbb55b1a26e57feeef42  Core.lean
 'Six.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 ccd1b20bbffa8141d375b722820fce8dca7e6c860731a0cc3f3729886be4b747  Pair.lean
 'Six.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-9fa4f842bffa37c141cc95d77a31c6e3d2406e774d5ad775cd7f62a95a33e602  NoLine.lean
+8b7f4de291e9a5f810230855b7b78591eb1aee587f6016fae9cee0ae517b6d40  NoLine.lean
 'Six.no_one_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.noncollinear_88' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.surviving_88' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -80,4 +80,8 @@ cfd0a31c5be70431effe13afb864ae44b9e8928d7a1a6c53e7b7421b73bbdb33  RankOne.lean
 5aff91353d5408f88ae1631b88abcaa3279118c7470c43ef8982e46ce9c8b712  DistanceStress.lean
 'Six.Chart.core_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.rank_one_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f7990bff69d980c8460ba9c6ecfacd10e9a4e730cf5d2b541b91d289087a149  Threshold.lean
+'Six.chart_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ae478083f282aa5e54ab6da8f4a8414504b8ce41be6beed5071a01a73aa0b6f  Anchor.lean
+'Six.anchor_88' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

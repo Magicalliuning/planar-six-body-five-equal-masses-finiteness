@@ -342,4 +342,16 @@ a621804f4ac04a352a609f76d6d0463d18966be4c92d599703338e97a65b32a2  Alternating.le
 627ae0382918355dde87fcf086ec8e1d3484c1a2b3aa2f83538e5aec75835a8f  WindowSplit.lean
 'Six.Radial.Window.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.pole_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+d4b8da28d6aa8bc5cbb8a7dfbd7fccedb1d5116575563bf1b38472e40d117dd6  LimitEnergy.lean
+'Six.Radial.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f9cc257260bcdf2c15436b03d656822f8dece3ee280b9aa951f835f261d87fd1  LinkTest.lean
+'Six.Radial.solo_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+eb761bea30852ac6c9009cb2b402bf27c613b399e985f14d18b13d0068d3d6e2  SimpleRow.lean
+'Six.Radial.free_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+5dc37386455121b7002edfd74a29e29ae10823cc2f67091b391003766d5b9088  DetachedPair.lean
+'Six.Radial.Detached.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+75c99325b02e806bf51ed8fdf118d8fe63d4f0cf9458c53cbdc2736fe2a01d3b  ExteriorCost.lean
+'Six.Radial.Detached.exterior_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+bda3cd85699acafae6c2d52e0a329106b44edfc119d6543de907a35983b45788  DetachedEnergy.lean
+'Six.Radial.no_detached' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

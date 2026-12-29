@@ -568,3 +568,47 @@ c52857ab7449f3599b98f3b82ac79fad813f268f956ffb96ec640022b575645  GlobalBoth.lean
 'Six.Radial.single_active_per_z_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.active_cancelling_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.active_size_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+7fbe56f4cf4883186b7794c7e8afae213cd0460160ad65e4a9dd0d414469bbed  HeavyProjection.lean
+'Six.Radial.single_link_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.triple_link_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.heavy_projection_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+9e568c1a307bbff3e3694df00fc16fb520a369d06f2ce0fbd365ff1ac2fbdafb  ZeroLargeActive.lean
+'Six.Radial.zero_large_active_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+4e2bbfb1599e55583a29b130ae0cbe4f2b78db462ecf8f1ae882c130b88737ca  ActiveTriples.lean
+'Six.Radial.no_all_size_three_active_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.disrupted_forces_large_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+4046fac265eaa50dc8be18d35b7f0a99da08fe70b5f38902d5d20fbaaa39f00e  LargeActiveGroup.lean
+'Six.Radial.large_active_group_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+357632abbca15d4fba408aa2b9c14efdcb86c68fef2a79596e607101a90a632f  HeavyClosed.lean
+'Six.Radial.heavy_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+cdf91c98e40469cc18b40ce41b2f8c6c13313a35af959b65a3dd921f12806571  LightProjection.lean
+'Six.Radial.light_single_link_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_triple_link_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_projection_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+7900c59b8e5a7a713383e2d53518d0cb8c0236fb9f81c4f2bea84deb32bcde0e  LightTriangle.lean
+'Six.Radial.dPoly_no_fourth_prop_ne_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.cyclicPoly_special_dist_two_ge_twentieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.triple_z_noncancel_ne_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.noncollinear_triple_gt_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.triple_z_forces_prop_gt_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+9a0c07e41b01323b119bb384c90562cf23c9d0f8b92c769d068d943bd4df0b5e  LightActiveGroups.lean
+'Six.Radial.light_no_strong_cell_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_no_duplicate_in_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_active_ext_w_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_active_internal_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_active_card_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_single_active_per_z_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_active_cancelling_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_active_size_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+a2c18ddcb5a3de59375f32ece391588118850e8f44ab79ef724c7df58792959d  LightLargeActive.lean
+'Six.Radial.light_large_active_group_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+19512df62ca396de0bd23207d27740b9d65d8afa4eefb6582ece836a57e84a1a  LightGtQuarterTriples.lean
+'Six.Radial.light_gt_quarter_no_all_size_three_active_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_gt_quarter_disrupted_forces_large_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ad9841e8f875e9963a8aab4ea174997b1c181a714a2790aa81bb8d56fc7ac5d9  LightGtQuarterClosed.lean
+'Six.Radial.light_gt_quarter_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+57a58ddb6514f20b48fbbc5bbacd443d16387dc39abb34293f7a84c97039f9d8  LightLtQuarterTriangle.lean
+'Six.Radial.cyclicPoly_special_real_root_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.cyclicPoly_special_real_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.cyclicPoly_special_transverse_dist_ge_twentieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.triple_z_forces_prop_ne_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]

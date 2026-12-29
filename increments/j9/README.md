@@ -365,6 +365,22 @@ This gives a direct way to study the separate-scale case in [Jandhyala §§10,19
 
 The four-label and simultaneous-global-maximum alternatives still require analysis.
 
+## Isolated four-label boxes are impossible for all positive masses
+
+[Zone](Zone.lean), [ZonePeak](ZonePeak.lean), [ThreeAgainstOne](ThreeAgainstOne.lean), [FanPotential](FanPotential.lean) and [FanCoefficient](FanCoefficient.lean) analyze a closed four-label region whose external forces are strictly weak. If a crossing edge achieves valuation at least ab, selecting a maximal such crossing yields a three-label cluster with distinct leading w-values inside one z-class and a fourth label r in another z-class with a single nonvanishing inverse-distance link (r, x). Testing the internal potential of the three-label cluster against the short z-gaps shows its potential energy is strictly smaller than one in valuation, while the weighted z-moment fixes the leading cube of u r x.
+
+[SeparatedFour](SeparatedFour.lean) handles any two exterior labels separated from the four-label region in both coordinates, bounding the exterior pair energy by μp⁻¹ (with p³ = 1+μ) if it contains the sixth body and by 1 otherwise. [FanEnergy](FanEnergy.lean) combines the surviving fourth-body edge with the exterior pair and all eight vanishing cross edges via `energy_partition`, proving `Six.Radial.Fan.upper`:
+
+$$c \le m_r m_x n^{-1} + \operatorname{charge}(\mu, p, e_1, e_2)$$
+
+where n³ = (loadMass μ S / loadMass μ {i, j, k}) · mₓ. A uniform algebraic bound with q³ = μ and d³ = 5+μ yields c ≤ 2 + (5/2)q² and 6dc ≤ 53 + 19μ < 60 + 30μ = 6·5(2+μ) < 6dc, ruling out every maximal crossing inside an isolated four-label region for all μ > 0 (`Six.Radial.Fan.impossible` and `Six.Radial.Isolated.no_major`).
+
+[IsolatedFour](IsolatedFour.lean) closes the complementary smaller cross-layer force branch inside an isolated four-label box. Absence of a maximal crossing implies both `Quiet V z w u a b` and `Quiet V w z u b a`, hence `Cells μ V u z w a b`. By `Cells.equal_only`, this forces μ = 1, where all six masses are 1 and the resulting four-corner rectangle plus exterior pair yields c ≤ 5, contradicting 3375 < 6c³. Thus `Six.Radial.no_isolated_four` eliminates isolated four-label boxes for every μ > 0, including μ = 1. Together with `full_isolated` and `Midpoint.scale_alternatives`, `Six.Radial.scale_alternatives_refined` shows that at a pole either both selected scales are global maxima, or the box has size four with two labels exceeding one scale and at least one box label strictly below the global scale.
+
+[OuterPair](OuterPair.lean) initiates the remaining non-global four-label box branch (`Global V z a`, `(box).card = 4`, `(Above V w b).card = 2`). Both exterior labels share a strictly larger w-scale B > b with separation B and small z-coordinates; every edge between an exterior label e and a top-z box label s satisfies V(u s e) < 1, V(force u w e s) < b, and V(force u z e s) < B⁻¹. When only a single box label l has V(z l) < a (`Six.Radial.singleton_low_triple_vanishes`), either all three edges of the outer triple {e₁, e₂, l} satisfy V(u) ≤ 1, or all three share a common inverse-distance valuation d > 1 and the entire internal potential of {e₁, e₂, l} has valuation strictly less than one.
+
+The remaining alternatives are the non-global four-label box (with either 1 or 2 low-z box labels) and simultaneous global maxima (`Global V z a ∧ Global V w b`).
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).

@@ -498,4 +498,31 @@ a3b10db203e882095d802938aead860aba43082573459ed1b72c032ab9c0a3e8  NoThreeBox.lea
 'Six.Midpoint.from_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Midpoint.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Midpoint.scale_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba8b6b02811cdb03118c57126570d1a8eff8bb18a85c0213c1cc53e26047892a  Zone.lean
+'Six.Radial.Zone.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.major_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+aa97409699f51ed61b75616f1bd079b9c3f368db96b6af5743081ab161139b96  ZonePeak.lean
+'Six.Radial.Major.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Major.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+25405758819ae0ed4d41e9451a4bbe89637b4be1c6fbedf1309238bb8d3d7e38  ThreeAgainstOne.lean
+'Six.Radial.Major.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Fan.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+f53b59c82257e27307a2cb53ce4d9a5af5ff7057ba11c3e918eef686ec73c124  FanPotential.lean
+'Six.Radial.Fan.energy_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+1cb952c5121c3ea0e537ac3e5df4d741195cce3e4e4caf08efd454c0c01fb9c5  FanCoefficient.lean
+'Six.Radial.Fan.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+1c4dfad5161b41eae8e20d194b50680fdb1eea0f59fc63b71f785f11c959c0ed  SeparatedFour.lean
+'Six.Radial.Isolated.out_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+96998a00f11599ebf63be32af0d8c3b6fc372fd008474a5a4fd49ede8ba05d48  FanEnergy.lean
+'Six.Radial.Fan.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Fan.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Isolated.no_major' depends on axioms: [propext, Classical.choice, Quot.sound]
+8d22d1c0cb66cec210a064ce8fe5e9e6d31f60ca875226f948194606aa57ceb4  IsolatedFour.lean
+'Six.Radial.no_isolated_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.scale_alternatives_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+14c4aeb7f16e4ef84b63c9fb71fefe875ea6c88d935568735e8728604ccc64c4  OuterPair.lean
+'Six.Radial.outer_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.outer_to_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.singleton_low_triple_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -535,3 +535,11 @@ BUILD_OK
 31d4f69ae6d55f37aa83fd3a7ebe55a93cb396dec9f8e2f3010a340fc0942acc  TwoLowBox.lean
 'Six.Radial.no_two_low_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.scale_alternatives_singleton_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+aaf1a83ae66dc0a27a7eb310aeff942fdb40fe9a8ca5eae3003c97e319eacc61  BoxEnergy.lean
+'Six.Radial.outer_triple_high_z_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.outer_triple_low_z_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.box_energy_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+34ae82e5c688aeacfb63e5fe687c60f2c4f20d3c0963a12e7c6c4d9b4b25498a  NonGlobalFourClosed.lean
+'Six.Radial.no_non_global_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+c52857ab7449f3599b98f3b82ac79fad813f268f956ffb96ec640022b575645  GlobalBoth.lean
+'Six.Radial.window_global_both' depends on axioms: [propext, Classical.choice, Quot.sound]

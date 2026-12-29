@@ -2,7 +2,7 @@
 
 **Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
-Start with [Branches.lean](Branches.lean) for the combined reduction and [Reduction.lean](Reduction.lean) for the exact equivalence involving physical data.
+Start with [EqualClosed.lean](EqualClosed.lean) for the latest reduction, [Branches.lean](Branches.lean) for the initial split and [Reduction.lean](Reduction.lean) for the exact equivalence involving physical data.
 
 ## What the proofs establish
 
@@ -69,7 +69,7 @@ The result covers every split satisfying these hypotheses, including the 4+2 arr
 
 Sort the four projected coordinates and assign to each the cumulative sum of squared gaps, multiplied by 6/5. For projected distance x ≥ 0, the corresponding test difference y lies between 2x²/5 and 6x²/5. If f is the projected signed force, then f x² ≤ 1. The bound x² + y(f−x) ≤ 4/3 follows in the two cases f ≤ x and f ≥ x. This form includes tied projections. A weighted sum cancels the force correction exactly.
 
-`Six.no_one_slope` excludes a common affine slope on the core edges with M dᵢⱼ³ ≠ 1, where M is the core total mass and d denotes the inverse distance before rescaling. The other edges have normalized inverse distance of modulus one. The proof handles both positions of the exceptional mass and all positive values, without interval subdivision. `Six.surviving_88` produces the remaining noncollinear complex chart from the same balanced witness. The general noncollinear chart is still open.
+`Six.no_one_slope` excludes a common affine slope on the core edges with M dᵢⱼ³ ≠ 1, where M is the core total mass and d denotes the inverse distance before rescaling. The other edges have normalized inverse distance of modulus one. The proof handles both positions of the exceptional mass and all positive values, without interval subdivision. `Six.surviving_88` produces the remaining noncollinear complex chart from the same balanced witness. The later noncollinear analysis begins with this chart.
 
 ## Full support of the rank-one stress
 
@@ -77,13 +77,13 @@ Sort the four projected coordinates and assign to each the cumulative sum of squ
 
 Each row of the symmetric stress matrix gives an affine dependence. If a nonzero dependence omitted an index, the other three points would lie on a line. Applying the stress equations to that line's defining affine form would put every edge of nonzero stress on one common slope. The preceding energy bound rules this out. It follows that every two-by-two minor vanishes, all stress entries are nonzero, and one may factor the matrix by choosing a square root of a diagonal entry.
 
-`Six.rank_one_88` gives a simultaneous complex chart and entries pᵢ ≠ 0 on S with 1−M Dᵢⱼ³ = pᵢ pⱼ off the diagonal. The vector (mᵢ pᵢ) annihilates the constant column and both coordinates. Multiplying it by R gives a constant column. The mass-weighted sum of R equals M times that of D. This is the algebraic input of the noncollinear energy estimate in [the prior energy notes, §2](../../closure_20261227/j9_no88/verified/ENERGY.md), before the cube-root scaling. A formal energy bound for these full-support data is still needed.
+`Six.rank_one_88` gives a simultaneous complex chart and entries pᵢ ≠ 0 on S with 1−M Dᵢⱼ³ = pᵢ pⱼ off the diagonal. The vector (mᵢ pᵢ) annihilates the constant column and both coordinates. Multiplying it by R gives a constant column. The mass-weighted sum of R equals M times that of D. This is the algebraic input of the noncollinear energy estimate in [the prior energy notes, §2](../../closure_20261227/j9_no88/verified/ENERGY.md), before the cube-root scaling. The unequal-core case still needs an energy bound.
 
 ## An energy threshold and a smaller anchor region
 
 [Threshold](Threshold.lean) and [Anchor](Anchor.lean) constrain the remaining 4+2 chart. Write a³ = M for the core mass and E for the sum of mᵢ mⱼ aDᵢⱼ over unordered core edges, divided by m+1, where m is the exceptional core mass (1 when all four are equal). The strict physical bound, the outer pair equation and rational cube-root comparisons give Re E > 49/10 when μ lies in the core and Re E > 23/5 when μ lies in the pair.
 
-Consequently some internal edge satisfies |1−pᵢpⱼ| < 12/25 in the first case or < 53/100 in the second. These bounds are smaller than 1/2 and 27/50 used for the initial boxes in [the earlier check](../../closure_20261227/j9_no88/verified/ENERGY.md). If every edge were at or above the indicated bound, its normalized squared-distance term would have modulus at most 49/30 or 23/15 respectively. Summation in the dual energy contradicts the strict threshold. This establishes the anchor condition independently of the interval trees. The leaf computations have not been formalized.
+Consequently some internal edge satisfies |1−pᵢpⱼ| < 12/25 in the first case or < 53/100 in the second. These bounds are smaller than 1/2 and 27/50 used for the initial boxes in [the earlier check](../../closure_20261227/j9_no88/verified/ENERGY.md). If every edge were at or above the indicated bound, its normalized squared-distance term would have modulus at most 49/30 or 23/15 respectively. Summation in the dual energy contradicts the strict threshold. This establishes the anchor condition independently of the interval trees. The equal core is treated by new trees below. The earlier unequal-core interval exclusion is still not formalized.
 
 ## Exterior pair phases
 
@@ -117,7 +117,7 @@ The mass-weighted correction cancels by the two force rows. `Six.Plane.pair_uppe
 
 [Branches](Branches.lean) contains the current combined reduction. `Six.branch_split` takes a hypothetical infinite family to one of two obligations.
 
-1. **Diagram 88.** Exclude the explicitly defined `Residual88` over ordinary real and complex numbers. The two mass placements, nonzero stress, energy and anchor conditions are all kept. The formal proof does not yet exclude every such chart.
+1. **Diagram 88.** Exclude the explicitly defined `Residual88` over ordinary real and complex numbers. This initial split keeps both mass placements. The equal-core placement is excluded in the next stage below.
 2. **Other patterns.** Exclude the remaining balanced valuation data in `Residual`. These omit the 4+2 case in both colours. They retain the isolated triangle condition and the strict-pole versus constant-product alternatives. This step includes diagram 94 and the μ = 1/4 obligations.
 
 `Six.sufficient_branches` has the original conclusion conditional on excluding these remaining data. No claim of exhaustiveness of an external list or correctness of an external checker is used.
@@ -132,7 +132,15 @@ $
 ( r, rp, rpq, p, pq, p^2 q ) / t^3 .
 $
 
-Choose a link J whose normalized inverse distance has cubed modulus below 53/100. Let h be its stress product modulus. Then 1 ≤ r ≤ 1+p+pq, 0 < p,q ≤ 1 and 47/100 ≤ h ≤ 153/100. Once J is chosen these four real parameters fix t. The edge and row moduli satisfy the explicit inequalities in `Six.EqualCore.Bounds`. In particular the two phase alternatives follow by real projection of a complex disk, without choosing positive square roots. `Six.EqualCore.equal_core_box` proves that the high-energy equal-core chart requires such a state. This step supplies a reduction and does not yet rule out every box.
+Choose a link J whose normalized inverse distance has cubed modulus below 53/100. Let h be its stress product modulus. Then 1 ≤ r ≤ 1+p+pq, 0 < p,q ≤ 1 and 47/100 ≤ h ≤ 153/100. Once J is chosen these four real parameters fix t. The edge and row moduli satisfy the explicit inequalities in `Six.EqualCore.Bounds`. In particular the two phase alternatives follow by real projection of a complex disk, without choosing positive square roots. `Six.EqualCore.equal_core_box` proves that the high-energy equal-core chart requires such a state. The certificate below excludes the resulting states.
+
+## Diagram 88 with four equal core masses is excluded
+
+[EqualClosed](EqualClosed.lean) proves `Six.placement_88`. If a balanced witness has a disjoint four-body core and two-body exterior as above, the sixth label must be in the core and μ must differ from one. In particular the entire 88 pattern is excluded at μ = 1. [The prior energy argument](../../closure_20261227/j9_no88/verified/ENERGY.md) and Dr.Jo's §7 address this phenomenon. The four-parameter reduction and integer trees here provide a separate formal check.
+
+The certificate consists of six trees in [ab](Hintab.lean), [ac](Hintac.lean), [ad](Hintad.lean), [bc](Hintbc.lean), [bd](Hintbd.lean) and [cd](Hintcd.lean) order. The respective leaf counts are 1, 33, 182, 65, 249 and 372. They use only closed splits and two phase alternatives. [PositiveRat](PositiveRat.lean) implements exact arithmetic on nonnegative fractions. [Ranges](Ranges.lean) cancels the common monomials before comparisons, so a zero endpoint never requires division by zero. [EdgeCheck](EdgeCheck.lean), [KCheck](KCheck.lean) and [LeafCheck](LeafCheck.lean) prove that the local integer inequalities imply contradictions. [BoxTree](BoxTree.lean) checks coverage by structural induction. The six booleans are proved true by kernel reduction. Two negative examples reject an insufficient estimate and an invalid leaf. The optional [C++ hint finder](EqualHints.cpp) uses floating-point estimates to propose proof terms only. Replay uses the Lean files and requires no C++ compilation.
+
+`Six.after_equal_core` connects the exclusion to the original problem. The remaining complex core has masses (μ,1,1,1) with μ > 0 and μ ≠ 1. All non-88 patterns still need the exclusions in the combined reduction.
 
 ## Sources and verification
 
@@ -142,7 +150,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

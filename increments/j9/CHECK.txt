@@ -111,4 +111,30 @@ daf05f5469e97f82af7b926bbaafdbced51530203c1d3458f721a6df3d6583d4  Magnitude.lean
 'Six.EqualCore.Data.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 b430a3cd9d9bee89303c2e25d293ef1feb2c1217dc75ce808aa45df8a9cecd22  FourBox.lean
 'Six.EqualCore.equal_core_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+469e966c3c9cd158d4b513dc672921ad1ccf1ec97d97e4309fb0c330bf0d4601  PositiveRat.lean
+3984b716e84ce0e9a992ff3e98396ee5966625f51ed1edcfecb0d50bfcf6b4e3  Ranges.lean
+30bccfa0451352658b4d753bd64f139fadc50d9769b2ccfdcaef2bdb94835d8c  EdgeCheck.lean
+bd0cd52010648cc119d919dc94645e987b5ceb2a9c61bd6d75eff4317fcd9736  KCheck.lean
+'Six.EqualCore.Fits.c_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d79828d50dfaa4089911d6803be460361467cd2debeaa0ca5ed17188e2bcff3  LeafCheck.lean
+'Six.EqualCore.Leaf.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+929927391e85a64563bad3824f0227145113adb828bd7ea4b00c573eb96c8782  BoxTree.lean
+'Six.EqualCore.no_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+0af560fa7dc23014bb23305a4f5d709aaa5eb64cebeb02d21ea691d65d074745  Hintab.lean
+'Six.EqualCore.checked_ab' depends on axioms: [propext]
+8cf8a109da50c439a07130c1f5d7c1cd80edea500c433fb627c94a91bcfb79df  Hintac.lean
+'Six.EqualCore.checked_ac' depends on axioms: [propext]
+58e918566ce955859252299bcc44f9a733d04f9ce99b688f7581b51da94c6634  Hintad.lean
+'Six.EqualCore.checked_ad' depends on axioms: [propext]
+a096cce99d255243cb80a7a3abb3af2f200a271cce8a0663988f4aabbd4f040f  Hintbc.lean
+'Six.EqualCore.checked_bc' depends on axioms: [propext]
+0aea73ab2d9d9f83718b919a2c3712c916a7662c0393ad08ed3bc13abeace338  Hintbd.lean
+'Six.EqualCore.checked_bd' depends on axioms: [propext]
+91ca7605385279d6d5d68e290bf43256a4f06a5112e374f2d06c054dd52fce58  Hintcd.lean
+'Six.EqualCore.checked_cd' depends on axioms: [propext]
+83a901b6ca6141dfaabb939000c3695e85b26a6a047e3974236e80706c428a13  EqualClosed.lean
+'Six.EqualCore.no_high_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.chart_not_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.placement_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.after_equal_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

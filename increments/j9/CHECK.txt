@@ -622,3 +622,39 @@ ad9841e8f875e9963a8aab4ea174997b1c181a714a2790aa81bb8d56fc7ac5d9  LightGtQuarter
 'Six.Radial.light_ne_quarter_disrupted_forces_large_active' depends on axioms: [propext, Classical.choice, Quot.sound]
 d4225730e8675d3a9f40b3ed6c37fa5c49c0182fc0b91308e6f936198e7f4ddf  LightNeQuarterClosed.lean
 'Six.Radial.light_ne_quarter_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+7b99387c6f63c04e8d92bef07f9907641b34a217137110df216f9c72fc51d0a2  LightLargeActive.lean
+'Six.Radial.light_large_active_group_impossible_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_large_active_group_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+c8f7b4dae3ff21a93532e35fe7faa1af8fe4872f581d5a58694e394b2ece15f0  LightGtQuarterTriples.lean
+'Six.Radial.light_gt_quarter_no_all_size_three_active_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.light_gt_quarter_disrupted_forces_large_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ad9841e8f875e9963a8aab4ea174997b1c181a714a2790aa81bb8d56fc7ac5d9  LightGtQuarterClosed.lean
+'Six.Radial.light_gt_quarter_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+b5e1b5e378c315f30861d9dd70d1c74ad3ce66090dc16d15305b8bbe15d64859  MidpointTriples.lean
+'Six.Radial.CancellingTriple.quarter_noncancel_or_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.midpoint_k5_real_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ddee59f390f360a2200fc02f4aae2cbbe91ce23465040114bc58b8b58217508d  MidpointSection23A.lean
+'Six.Radial.k5_singular_triple_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.k5_bounded_triple_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.k5_n3_cell_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.k5_n3_vertical_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+a2a2518d0f7c44e8195d4dfbdc40e63d75eb1b117da274860d7017f24f0aa238  MidpointSection23B.lean
+'Six.Radial.midpoint_k5_cell_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.midpoint_k5_vertical_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+7007b5722b59dbca5f79d4698513936eb42f1789b487f0c4349145039411d7a0  MidpointSection24.lean
+'Six.Radial.midpoint_k4_cell_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.midpoint_k4_vertical_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+04208dabeecf63a8e053dce2d702ffdeed3029e280430539fd8bdbd2d9afa712  MidpointSection25.lean
+'Six.Radial.midpoint_k3_vertical_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+d1feebe1472c8d6590e9f0e605bc92cc79c4de11165db90b3a200468e99f6e81  MidpointActive.lean
+'Six.Radial.CancellingTriple.quarter_noncancel_of_not_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.quarter_noncollinear_of_not_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.CancellingTriple.quarter_triple_z_forces_prop_of_not_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.midpoint_no_strong_cell_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.midpoint_active_size_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+e1fcf0213adc1e13e01069cefd6ae57c733bcece6b417c846495f69ffa49e3d5  MidpointDichotomy.lean
+'Six.Radial.quarter_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+55852fe1bfd8b7a8ec01d5d7cb40174443441d8892aa4bf58281b94d0b0fc3ed  LightClosed.lean
+'Six.Radial.light_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+8d0f83dd2be3a8882ec4374f1ca96f18e3e30952fe48c88d360405b1d68059b1  UnequalClosed.lean
+'Six.Radial.unequal_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

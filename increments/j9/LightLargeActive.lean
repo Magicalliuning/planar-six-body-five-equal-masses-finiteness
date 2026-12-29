@@ -512,13 +512,13 @@ private lemma u_lt_one_of_ab (H : Window μ c u z w V a b) {p q : I}
   small_inv H dz dw
 
 set_option maxHeartbeats 1600000 in
-/-- Main theorem: no active group `U` of size `≥ 4` can exist for `0 < μ < 1`. -/
-theorem light_large_active_group_impossible
+/-- Main theorem (general `1 < D`): no active group `U` of size `≥ 4` can exist for `0 < μ < 1`. -/
+theorem light_large_active_group_impossible_of_one_lt
     (hm : 0 < μ) (hlt : μ < 1) (hc : 0 < c)
     (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
     (H : Window μ c u z w V a b)
     (G₁ : Global V z a) (G₂ : Global V w b)
-    {D : V.ValueGroup} (D_ge : a * b ≤ D)
+    {D : V.ValueGroup} (hD_gt1 : 1 < D)
     {U : Finset I} (hU4 : 4 ≤ U.card)
     {r₀ : I} (hr₀ : r₀ ∈ U)
     (hz_close : ∀ p ∈ U, ∀ q ∈ U, V.valuation (z p - z q) ≤ (D ^ 2 * b)⁻¹)
@@ -529,7 +529,6 @@ theorem light_large_active_group_impossible
     False := by
   have hmp : 0 < μ := hm
   have hab_gt1 : 1 < a * b := window_ab_gt1 H
-  have hD_gt1 : 1 < D := hab_gt1.trans_le D_ge
   have hD_pos : 0 < D := zero_lt_one.trans hD_gt1
   have hainv_lt_b : a⁻¹ < b := window_ainv_lt_b H
   have hbinv_lt_a : b⁻¹ < a := window_binv_lt_a H
@@ -3264,6 +3263,25 @@ theorem light_large_active_group_impossible
           exact light_projection_impossible hm hlt hc strict aM bM eM L_mass hms
             ξ uu hmean_ξ hsq_ξ hmet_ξ (fun p q => by fin_cases p <;> fin_cases q <;> rfl) hrow_ξ
 
+/-- Main theorem: no active group `U` of size `≥ 4` can exist for `0 < μ < 1` at scale `a * b ≤ D`. -/
+theorem light_large_active_group_impossible
+    (hm : 0 < μ) (hlt : μ < 1) (hc : 0 < c)
+    (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
+    (H : Window μ c u z w V a b)
+    (G₁ : Global V z a) (G₂ : Global V w b)
+    {D : V.ValueGroup} (D_ge : a * b ≤ D)
+    {U : Finset I} (hU4 : 4 ≤ U.card)
+    {r₀ : I} (hr₀ : r₀ ∈ U)
+    (hz_close : ∀ p ∈ U, ∀ q ∈ U, V.valuation (z p - z q) ≤ (D ^ 2 * b)⁻¹)
+    (hw_sep : ∀ p ∈ U, ∀ q ∈ U, p ≠ q → V.valuation (w p - w q) = b)
+    (hU_top : ∀ p ∈ U, V.valuation (z p) = a)
+    (hU_z_fib : ∀ q ∉ U, V.valuation (z q - z r₀) < a →
+      (D ^ 2 * b)⁻¹ < V.valuation (z q - z r₀)) :
+    False :=
+  light_large_active_group_impossible_of_one_lt hm hlt hc strict H G₁ G₂
+    ((window_ab_gt1 H).trans_le D_ge) hU4 hr₀ hz_close hw_sep hU_top hU_z_fib
+
 end
 end Six.Radial
+#print axioms Six.Radial.light_large_active_group_impossible_of_one_lt
 #print axioms Six.Radial.light_large_active_group_impossible

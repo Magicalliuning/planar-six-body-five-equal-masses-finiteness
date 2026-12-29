@@ -313,4 +313,33 @@ bc8f458e04a3ef380a74c547736c934ea215a4810a6b0fa7b6a52272ab735e96  EdgeSequence.l
 'Six.moving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.edge_sequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.radius_sequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+c47cea876ab6642f22468ef1131c851ad5d4d54b84202fba0108d18c1d4ab774  RadialWindow.lean
+'Six.Radial.window_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+513d3471f5b5d369ca125689697534742023539fd82b11aa13f6c7854458d33f  WindowBalance.lean
+'Six.Radial.Window.centred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Centred.mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+afd16a47bccde501b45228d9cde25f751d85216ceae7f824c7f1c405cb8e90ed  FourCorners.lean
+'Six.Radial.Window.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+85a0c8a8e821536bc51c56c9c0717ab8373f20b44881f34eeaaa823c9cff2a6c  ActiveEdge.lean
+'Six.Radial.Active.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Active.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2768d3324f43fb8d4be6da6c47bd5f0fd0e75d245922d342be36bd9b53eb2964  Blocks.lean
+'Six.Radial.Partition.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+a621804f4ac04a352a609f76d6d0463d18966be4c92d599703338e97a65b32a2  Alternating.lean
+'Six.Radial.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+044729c166c69c2256bcc889153c136ba4ae48d8b4bb5cc5ea4d6bebe52be3f2  NoHexagon.lean
+'Six.Radial.Window.short_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+3b596badd537d832c78fa12272d84dd629a21a6917c5a61bede90fc9bc8fa0e4  TwoLines.lean
+'Six.Radial.Window.rectangle_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+8cf53690ee494f3acafede59047855bb2c01331f48d6029b5147157c865b855f  CellMass.lean
+'Six.Radial.row_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+162441d1ecfb4bdf63aa114986d94537b2080977c8d9d12738ce09d991a43c7f  CellProfile.lean
+'Six.Radial.Window.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+3c13e49301138f5a99d75fc0c96d482087d034c8bd3942674f64ccaa92c17cb7  MassExceptions.lean
+'Six.Radial.Profile.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Profile.ordinary_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+627ae0382918355dde87fcf086ec8e1d3484c1a2b3aa2f83538e5aec75835a8f  WindowSplit.lean
+'Six.Radial.Window.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.pole_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -2,7 +2,7 @@
 
 **Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
-The two current routes are [CenterClosed.lean](CenterClosed.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
+The two current routes are [WindowSplit.lean](WindowSplit.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
 ## What the proofs establish
 
@@ -275,6 +275,19 @@ The exceptional-case tests were motivated in part by checking the scope of [Open
 
 [EdgeSequence](EdgeSequence.lean) proves the exact converse description of failure, `Six.edge_sequence_iff` and `Six.radius_sequence_iff`. For any prescribed edge the data include actual physical configurations converging to a collision-free physical limit at one fixed squared angular speed, with the chosen edge's squared distances pairwise distinct. The sequence can depend on the edge. No single common limit for different edges is asserted.
 
+## A scale chosen at a maximum squared radius
+
+[WindowSplit](WindowSplit.lean) proves `Six.Radial.pole_window`. At a squared-radius pole, choose a label i maximizing the multiplicative valuation of zᵢwᵢ, and take a and b to be the valuations of its own two coordinates. Only ab > 1 and the six individual product bounds are required. The separate column maxima may occur elsewhere. This adapts [Jandhyala §§4, 6, 8](https://zenodo.org/records/25688389) without assuming a point attaining both global maxima.
+
+[RadialWindow](RadialWindow.lean), [WindowBalance](WindowBalance.lean), [FourCorners](FourCorners.lean) and [ActiveEdge](ActiveEdge.lean) give two alternatives.
+
+* A crossing force interrupts one of the leading row sums. Its inverse distance has valuation at least ab. The opposite force exceeds both endpoint coordinates in that column, so both endpoints need additional forces of at least that magnitude.
+* Otherwise, at least four labels attain a and b simultaneously. At that scale, every nonzero row and column has vanishing mass-weighted leading sum.
+
+[Blocks](Blocks.lean), [Alternating](Alternating.lean), [NoHexagon](NoHexagon.lean) and [TwoLines](TwoLines.lean) exclude an alternating six-cycle by a positive determinant and force μ = 1 for a two-by-three grid. For μ ≠ 1 there are two nonzero classes on each side. [CellMass](CellMass.lean) and [CellProfile](CellProfile.lean) show that the four cells are nonempty and the matrix of their total masses has rank one. [MassExceptions](MassExceptions.lean) shows that a quiet maximum involving label 5 requires μ in {1/3, 1/2, 1, 2, 3, 4}. At all other masses the quiet case has exactly four ordinary labels at the selected pair of scales.
+
+These are necessary conditions only. Neither all crossing forces nor all quiet rectangles have been excluded.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -283,7 +296,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed OuterRadius CenterData CenterCross Extreme CenterPair CenterMass CenterRadius CenterEnds CenterRest CenterTriangle CenterTail CenterOrder CenterAlignment CenterRigid CenterClosed Moments HubLayers HubFixed NormalizedTrace FiniteTrace HubSteps RadiusFiber OrdinaryLabel RadiusOne SignedPull PullSwitch ExtensionGram UniqueExtension NewtonExtension ExtensionTests OneChord EveryEdge RateCompact LocalCriteria LimitTest EdgeSequence; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed OuterRadius CenterData CenterCross Extreme CenterPair CenterMass CenterRadius CenterEnds CenterRest CenterTriangle CenterTail CenterOrder CenterAlignment CenterRigid CenterClosed Moments HubLayers HubFixed NormalizedTrace FiniteTrace HubSteps RadiusFiber OrdinaryLabel RadiusOne SignedPull PullSwitch ExtensionGram UniqueExtension NewtonExtension ExtensionTests OneChord EveryEdge RateCompact LocalCriteria LimitTest EdgeSequence RadialWindow WindowBalance FourCorners ActiveEdge Blocks Alternating NoHexagon TwoLines CellMass CellProfile MassExceptions WindowSplit; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

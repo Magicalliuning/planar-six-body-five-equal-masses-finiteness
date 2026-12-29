@@ -100,4 +100,15 @@ ed65cc95bfc92467ce93e3990124e75b7a567172f3a6679b9ab9b83351a18b7d  EnergyTransfer
 bc8f728bcb8914a152ed4ee04bc78391b6539e120b277044e733aaa07380ea72  Branches.lean
 'Six.reduce_88' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.sufficient_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+b0c4bbbfcdb06431e092e3bda7c9235bdc0dee3642742aec13f7d70e8d80a11c  StressEdges.lean
+'Six.Chart.edge_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ca201fabaa2ef9e390ad671078f11a802fb5fffce8221195f4c56745cbae8ca  FourData.lean
+'Six.EqualCore.sort4' depends on axioms: [propext, Classical.choice, Quot.sound]
+c70f0e69cfde4f35d3f8008cd70bdc8ec8e03db3b44bc2b6cd17eb4a7ac16d69  EqualReduction.lean
+'Six.EqualCore.data_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+daf05f5469e97f82af7b926bbaafdbced51530203c1d3458f721a6df3d6583d4  Magnitude.lean
+38d0ba93590d95706c460892185508d0452b52cd55f16a76b4006e3948f21c0f  ScaledBounds.lean
+'Six.EqualCore.Data.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+b430a3cd9d9bee89303c2e25d293ef1feb2c1217dc75ce808aa45df8a9cecd22  FourBox.lean
+'Six.EqualCore.equal_core_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

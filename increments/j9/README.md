@@ -122,6 +122,18 @@ The mass-weighted correction cancels by the two force rows. `Six.Plane.pair_uppe
 
 `Six.sufficient_branches` has the original conclusion conditional on excluding these remaining data. No claim of exhaustiveness of an external list or correctness of an external checker is used.
 
+## Four real parameters for the equal core
+
+[StressEdges](StressEdges.lean), [FourData](FourData.lean) and [EqualReduction](EqualReduction.lean) normalize the signed inverse distances by the cube root of the core mass and order the nonzero stress factors A, B, C, D by decreasing modulus. The complex equations retain a single common constant across all four stress rows.
+
+[Magnitude](Magnitude.lean), [ScaledBounds](ScaledBounds.lean) and [FourBox](FourBox.lean) give a real necessary test for the four-equal-mass core. Write r = |A/B|, p = |C/B|, q = |D/C|, t³ = 1/|B|². In the order ab, ac, ad, bc, bd, cd the six stress product moduli are
+
+$
+( r, rp, rpq, p, pq, p^2 q ) / t^3 .
+$
+
+Choose a link J whose normalized inverse distance has cubed modulus below 53/100. Let h be its stress product modulus. Then 1 ≤ r ≤ 1+p+pq, 0 < p,q ≤ 1 and 47/100 ≤ h ≤ 153/100. Once J is chosen these four real parameters fix t. The edge and row moduli satisfy the explicit inequalities in `Six.EqualCore.Bounds`. In particular the two phase alternatives follow by real projection of a complex disk, without choosing positive square roots. `Six.EqualCore.equal_core_box` proves that the high-energy equal-core chart requires such a state. This step supplies a reduction and does not yet rule out every box.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -130,7 +142,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

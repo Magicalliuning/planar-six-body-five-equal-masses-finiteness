@@ -2,7 +2,7 @@
 
 **Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
-The two current routes are [WindowSplit.lean](WindowSplit.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
+The two current routes are [RadialDominance.lean](RadialDominance.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
 ## What the proofs establish
 
@@ -300,6 +300,21 @@ $$
 
 This contradicts the strict physical lower bound for every μ > 0. For the ordinary four-corner case this leaves configurations where an exterior label shares a row or column. Repeated cells, the equal-mass grid and the large crossing forces remain separate issues.
 
+## Four ordinary corners with one or two attached labels
+
+[RadialDominance](RadialDominance.lean) proves `Six.Radial.dominance` and `Six.Radial.forced_crossing`. For the complex force equations with the strict physical lower energy bound, at any valuation containing the constants with a squared-radius pole, one of two conditions holds.
+
+* An inverse distance has valuation at least that of **every** squared radius.
+* μ belongs to {1/3, 1/2, 1, 2, 3, 4}, and the squared radius of label 5 has maximal valuation.
+
+The stronger local version specifies a crossing edge in the first alternative, or simultaneous leading sums and a maximum at label 5 in the second. In particular the quiet case cannot occur at a pole when the sixth squared radius is constant. The two displayed conditions may overlap. Neither suffices for a physical counterexample.
+
+[LeadingValues](LeadingValues.lean), [TripleWork](TripleWork.lean), [TriplePhases](TriplePhases.lean), [TripleCube](TripleCube.lean) and [TriplePrice](TriplePrice.lean) implement the energy calculation for two opposite ordinary endpoints with an additional label of mass m. The sum of signed internal potentials is small if the endpoint inverse diverges. In the bounded case the attachment ratio has a cube-root phase when both attachments have valuation one. The work identity then bounds the complex sum by 2s² for s³ = m + 3/8. The arguments allow cancellation at the midpoint mass 1/4.
+
+[AxisPair](AxisPair.lean), [PhysicalTriple](PhysicalTriple.lean), [Strips](Strips.lean), [Attach](Attach.lean), [CrossCharge](CrossCharge.lean) and [StripEnergy](StripEnergy.lean) derive this situation from the original rows. The energy counts two triples and nine crossing interactions. At most three crossings contribute. Only one attachment needs to be present to use this decomposition. [RowBudget](RowBudget.lean) and [OrdinaryRectangle](OrdinaryRectangle.lean) exclude this case for every μ > 0. Together with the detached proof this removes the quiet four-label rectangle omitting the special label.
+
+This follows the geometry in [Jandhyala §§8, 14, 16, 20](https://zenodo.org/records/25688389) using one mass-uniform budget. The comparison still leaves the exceptional grids and the disruptive case.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -308,7 +323,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed OuterRadius CenterData CenterCross Extreme CenterPair CenterMass CenterRadius CenterEnds CenterRest CenterTriangle CenterTail CenterOrder CenterAlignment CenterRigid CenterClosed Moments HubLayers HubFixed NormalizedTrace FiniteTrace HubSteps RadiusFiber OrdinaryLabel RadiusOne SignedPull PullSwitch ExtensionGram UniqueExtension NewtonExtension ExtensionTests OneChord EveryEdge RateCompact LocalCriteria LimitTest EdgeSequence RadialWindow WindowBalance FourCorners ActiveEdge Blocks Alternating NoHexagon TwoLines CellMass CellProfile MassExceptions WindowSplit LimitEnergy LinkTest SimpleRow DetachedPair ExteriorCost DetachedEnergy; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed OuterRadius CenterData CenterCross Extreme CenterPair CenterMass CenterRadius CenterEnds CenterRest CenterTriangle CenterTail CenterOrder CenterAlignment CenterRigid CenterClosed Moments HubLayers HubFixed NormalizedTrace FiniteTrace HubSteps RadiusFiber OrdinaryLabel RadiusOne SignedPull PullSwitch ExtensionGram UniqueExtension NewtonExtension ExtensionTests OneChord EveryEdge RateCompact LocalCriteria LimitTest EdgeSequence RadialWindow WindowBalance FourCorners ActiveEdge Blocks Alternating NoHexagon TwoLines CellMass CellProfile MassExceptions WindowSplit LimitEnergy LinkTest SimpleRow DetachedPair ExteriorCost DetachedEnergy LeadingValues TripleWork TriplePhases TripleCube TriplePrice RowBudget AxisPair PhysicalTriple Strips Attach CrossCharge StripEnergy OrdinaryRectangle RadialDominance; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

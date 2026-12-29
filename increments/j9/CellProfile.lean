@@ -20,8 +20,10 @@ structure Profile (μ : ℝ) (S : Finset I) (i : I) (A B C D : Finset I) : Prop 
   sum : S.card = A.card + B.card + C.card + D.card
   rank : loadMass μ A * loadMass μ D = loadMass μ B * loadMass μ C
 
-theorem Window.profile (H : Window μ c u z w V a b)
-    (C : Centred μ V z w a b) (D : Centred μ V w z b a) (ne : μ ≠ 1)
+theorem Window.profile_of_few (H : Window μ c u z w V a b)
+    (C : Centred μ V z w a b) (D : Centred μ V w z b a)
+    (f : Few (corners V z w a b) (group V z w a b))
+    (g : Few (corners V w z b a) (group V w z b a))
     (hi : i ∈ corners V z w a b) :
     ∃ A B C D, Profile μ (corners V z w a b) i A B C D := by
   let S := corners V z w a b
@@ -32,7 +34,6 @@ theorem Window.profile (H : Window μ c u z w V a b)
     unfold S
     rw [← corners_swap]
     exact D.partition H.swap
-  obtain ⟨f,g⟩ := H.rectangle_sides C D ne
   rw [corners_swap V z w] at g
   have r : Transverse S R T := C.transverse H
   have s : Transverse S T R := by
@@ -71,6 +72,13 @@ theorem Window.profile (H : Window μ c u z w V a b)
     exact e.trans ((congrArg₂ (· + ·) x y).trans (Nat.add_assoc ..).symm)
   · exact rank_test H.hv (corner_iff.mp hi).1
       (row_approx H C D g hi hj tj hi) (row_approx H C D g hi hj tj hk)
+
+theorem Window.profile (H : Window μ c u z w V a b)
+    (C : Centred μ V z w a b) (D : Centred μ V w z b a) (ne : μ ≠ 1)
+    (hi : i ∈ corners V z w a b) :
+    ∃ A B C D, Profile μ (corners V z w a b) i A B C D := by
+  obtain ⟨f,g⟩ := H.rectangle_sides C D ne
+  exact H.profile_of_few C D f g hi
 
 end
 end Six.Radial

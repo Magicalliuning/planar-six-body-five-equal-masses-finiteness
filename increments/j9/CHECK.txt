@@ -334,7 +334,7 @@ a621804f4ac04a352a609f76d6d0463d18966be4c92d599703338e97a65b32a2  Alternating.le
 8cf53690ee494f3acafede59047855bb2c01331f48d6029b5147157c865b855f  CellMass.lean
 'Six.Radial.row_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-162441d1ecfb4bdf63aa114986d94537b2080977c8d9d12738ce09d991a43c7f  CellProfile.lean
+2224b5610fffa606bba60ebc017756c3727a66dd00746af132ddb05e127560be  CellProfile.lean
 'Six.Radial.Window.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
 3c13e49301138f5a99d75fc0c96d482087d034c8bd3942674f64ccaa92c17cb7  MassExceptions.lean
 'Six.Radial.Profile.special' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -354,4 +354,38 @@ eb761bea30852ac6c9009cb2b402bf27c613b399e985f14d18b13d0068d3d6e2  SimpleRow.lean
 'Six.Radial.Detached.exterior_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 bda3cd85699acafae6c2d52e0a329106b44edfc119d6543de907a35983b45788  DetachedEnergy.lean
 'Six.Radial.no_detached' depends on axioms: [propext, Classical.choice, Quot.sound]
+a3744b69cb69b6d556e12273824e28a2bf41b85cf7381d198df89923378205aa  LeadingValues.lean
+'Six.Radial.Lead.root2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Lead.root3' depends on axioms: [propext, Classical.choice, Quot.sound]
+19f50bea494b95a0dc81d4f4815583ebef12cb2b81eafbd57d3ac3f9a6eed00f  TripleWork.lean
+'Six.Radial.Tri.Data.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+e65e370b5430f43ac26273db77a1d2708c749ea57868aaa7316d4817f332b3e9  TriplePhases.lean
+'Six.Radial.Tri.Data.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+8521c736a187b1d768d550bc09cf4aa58ac981e0e39b73910564e163dce4854e  TripleCube.lean
+'Six.Radial.Tri.Data.energy_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+481da28c84d82e055ab2cb9b592aea7c08321692ae240da5f2f7073d460c6b70  TriplePrice.lean
+'Six.Radial.Tri.Data.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+cc591def737adc90c118dffc9bbc222431529978cbf0e80b0c0650ca1391992e  RowBudget.lean
+'Six.Radial.double_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+9bab6eeefc964188ff65f95e5d2477bb5942c8a683fd0d789150afeef3a0db83  AxisPair.lean
+'Six.Radial.make_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+cd662e820da30df1a07842ccb5dd6edc5bb8bfd6b2dda31bcb5a2b825ed618b7  PhysicalTriple.lean
+'Six.Radial.Strip.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+b16de643f7c034a4aa71863204e9dc1bd9a4bd706f97d750e9323bf6c7501fdd  Strips.lean
+'Six.Radial.group_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+01bf1efaf271e14ae80c957eb83953aa3153dd37f21295bf64ce4e6dece18566  Attach.lean
+'Six.Radial.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+cba0fd8a36a420afaedd286be90a8142f4b35966373067f9009bfcd5dd770992  CrossCharge.lean
+'Six.Radial.Axis.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Axis.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+a646422f6c6a2257a103fb7641517b906c0cd998ee7864c8441ed3de60f93f90  StripEnergy.lean
+'Six.Radial.Layout.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+539961c0ab17c86be546982e2e04eee7d9ade42dcd8d60b911165eb9bc10b0de  OrdinaryRectangle.lean
+'Six.Radial.no_ordinary_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Cells.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Cells.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+8f042c6a4ca348b7e814404ed25e818f6fb32ccbab212125a48a5801e74d8034  RadialDominance.lean
+'Six.Radial.Cells.special_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.forced_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

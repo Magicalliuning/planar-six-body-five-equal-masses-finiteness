@@ -468,4 +468,17 @@ c000389e124b422b8e1e6e32dfd01a4b7c6f11f8c45870851b4ec2cc8a487974  SingleCharge.l
 7c63f55a05a3c4449dc83c9954a264f8b9cd550898669ce7ceffe9dc8cb865be  UnequalCrossing.lean
 'Six.Radial.unequal_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.unequal_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+5a31439433cb9e475aeed761926da414fb85c1ca07e671ccfd84ba568889b206  BoundingBox.lean
+'Six.Radial.Window.box_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+48ce0d555b823de26e0f7943494f4682ccbe739d8911073309b90431e1b29d3f  ExtremeBox.lean
+'Six.Radial.Window.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Window.balanced_or_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+526aaa83e182c52ff98aa2112a3a34d47e2546e8bb167ef80862aefa905b1c16  BoxCenter.lean
+'Six.Radial.Window.zsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Window.wsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+adc44549eca5628032d80256a42dc81b646144a6b0ab4220a0a39b63d4faafa6  BoxThree.lean
+'Six.Radial.Window.three_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+b57250f2ffbcf7e4b6d6acd9fed5e03addc29536ad8f288e090317a1a61b51c1  AxisThree.lean
+'Six.Radial.Window.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Ends.large' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

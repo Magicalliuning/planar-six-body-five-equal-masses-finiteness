@@ -264,4 +264,14 @@ f0162b20027c38a1f903595da0bec04d5f8ebf9a488892f65cd5d451606c7bd7  NormalizedTrac
 b40dab3a43cc071ef21c3a6a45984445874c1497656e0c3b4674a7b3d1531183  HubSteps.lean
 'Six.chord_values' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.chord_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+d4f32e8680a9ac0a5772a0101b59a02328017776d15bd2260d04aa2f1487c9cc  RadiusFiber.lean
+'Six.FamilyPoint.fixed_of_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.fixed_radii_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+84708865f49bc7387c2fe43f001b1b00943471dc98f23bbc7867fcc6c9e544b1  OrdinaryLabel.lean
+'Six.one_spoke_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+a895b8e6e7d6a08cd780d8e9cea023ebd9bbc0c0b9e9ab78e70427e47311dbbd  RadiusOne.lean
+'Six.one_radius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.radius_infinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.target_iff_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.target_iff_spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

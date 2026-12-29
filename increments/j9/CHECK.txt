@@ -52,4 +52,12 @@ e5101e001ecd091c29d463907f3cef825548f3fcd7e3a05fd68604fd167b91b3  TriangleMass.l
 'Six.cross_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
 40ce9621023883e1a7ee513aaaa4a5f047d447d3643f11a25ab8e03c9a949999  CrossResidue.lean
 'Six.cross_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+6adc239fda12eaabc96ed0815fac85ec8802440b5905c2e7b43744df41d2798c  SplitScale.lean
+'Six.Cover.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Cover.row_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+a970b86737c17fad00e83097341ed7c3a7976d4ceebf0ad4e5897b4f15e6da16  Chart.lean
+'Six.residue_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+6ebe68083e30ae1b95d7e4af1583217678a8a02b46c334c7c1b89a6986df25dd  Specialize.lean
+'Six.chart_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.complex_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

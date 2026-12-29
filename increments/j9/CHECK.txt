@@ -246,4 +246,22 @@ a6a08bd08e5159d36a1a5f2f14addb9e39bd8118e6fe904e3da08a167b5d6980  CenterClosed.l
 'Six.no_fixed_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.radial_only' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.sufficient_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+fe9c19b893b89002e8cc71445a67120461debbd80fbbc8f825c0c6e15023b28b  Moments.lean
+'Six.Equations.virial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Equations.fixed_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Equations.last_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+75b8f2011df4d062c5f062a945e5ff35b18cea02986b02fd8f163d290f95871d  HubLayers.lean
+'Six.Spokes.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+47b86be9747997d4e3994b65609b862d8cdf2fe74c2e5ce0b577f46ddf500120  HubFixed.lean
+'Six.Spokes.all_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+f0162b20027c38a1f903595da0bec04d5f8ebf9a488892f65cd5d451606c7bd7  NormalizedTrace.lean
+'Six.normalized_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+75ca14977eedad6de6198bc580c5135e3923a4842ed894d4cf03b04aa8d9866e  FiniteTrace.lean
+'Six.finite_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.fixed_spokes_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.pinned_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.pinned_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+b40dab3a43cc071ef21c3a6a45984445874c1497656e0c3b4674a7b3d1531183  HubSteps.lean
+'Six.chord_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.chord_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

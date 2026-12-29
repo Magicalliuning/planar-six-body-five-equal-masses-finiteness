@@ -128,9 +128,9 @@ The mass-weighted correction cancels by the two force rows. `Six.Plane.pair_uppe
 
 [Magnitude](Magnitude.lean), [ScaledBounds](ScaledBounds.lean) and [FourBox](FourBox.lean) give a real necessary test for the four-equal-mass core. Write r = |A/B|, p = |C/B|, q = |D/C|, t³ = 1/|B|². In the order ab, ac, ad, bc, bd, cd the six stress product moduli are
 
-$
+$$
 ( r, rp, rpq, p, pq, p^2 q ) / t^3 .
-$
+$$
 
 Choose a link J whose normalized inverse distance has cubed modulus below 53/100. Let h be its stress product modulus. Then 1 ≤ r ≤ 1+p+pq, 0 < p,q ≤ 1 and 47/100 ≤ h ≤ 153/100. Once J is chosen these four real parameters fix t. The edge and row moduli satisfy the explicit inequalities in `Six.EqualCore.Bounds`. In particular the two phase alternatives follow by real projection of a complex disk, without choosing positive square roots. `Six.EqualCore.equal_core_box` proves that the high-energy equal-core chart requires such a state. The certificate below excludes the resulting states.
 
@@ -175,9 +175,9 @@ The pointwise tangent 1/r ≥ 3/2 − r²/2 and the variance identity bound the 
 
 [AngleWeight](AngleWeight.lean), [PeakBinary](PeakBinary.lean) and [WeightRules](WeightRules.lean) prove local estimates related to equation (24) of [Jandhyala §15](https://zenodo.org/records/25688389). For each possible binary ij use
 
-$
+$$
  F_{ij} = (m_i z_i + m_j z_j)(m_i w_i + m_j w_j).
-$
+$$
 
 At a place forming ij with two levels separated by a factor D > 1, the valuation of its F is at most D⁻³. Every pair function there has valuation at most D, and any pair on a single level has valuation at most one.
 
@@ -202,6 +202,26 @@ At a place forming ij with two levels separated by a factor D > 1, the valuation
 * [Contact](Contact.lean), [ContactLimit](ContactLimit.lean), [FourRegular](FourRegular.lean) and [CircleScale](CircleScale.lean) give a local test for four unit masses on one valuation level with three equal squared radii. An internal pole would force an equal-radius edge with both force components large. Each of the two columns has a distant vertex, and the equal radii guarantee a common distant vertex. Among the four labels only one further vertex can now balance the large forces at both ends. The triangle mass test would make that vertex have mass 1/4. This contradicts its unit mass.
 * For one occurring heavy binary, three other leaves of the star supply the required three equal radii. [FullCover](FullCover.lean) uses bounded internal inverse distances in both levels and a reciprocal rotation to place the pair and the quadruple at equal opposite scales. The complementary force cliques then yield the complex chart directly, with no need to keep the original seven-product pole at this place. The equal-core exclusion requires the special label in the quadruple, which contradicts its location in the binary.
 
+## A central label and the outermost radius
+
+For force coefficient one let the mass at the origin be e, and let R be the largest radius. [OuterRadius](OuterRadius.lean) proves
+
+$$
+ 8R^3 \ge 5+\mu+7e,\qquad R^3>e+1/4.
+$$
+
+The proof projects the equation of an outermost body along its radius. Each inward component is nonnegative. Keep the central denominator exactly, bound every other distance by 2R, and use the centre of mass.
+
+[CenterData](CenterData.lean) and [CenterCross](CenterCross.lean) remove the central label from the two complex force equations. They use the original real point to fix the signs of all central inverse distances. A singleton level among the other labels must have radius cubed e.
+
+[Extreme](Extreme.lean), [CenterPair](CenterPair.lean), [CenterMass](CenterMass.lean) and [CenterRadius](CenterRadius.lean) implement the extreme binary test of [Jandhyala §§3, 15](https://zenodo.org/records/25688389). If precisely two labels maximize a column in a valuation, the two constant-weight sums make their radii equal. Summing the force equations also centres the opposite column to leading order, which forces both masses to be one. For their common physical radius r, the work identity with signed inverse distances gives
+
+$$
+ (r^3-e)^2=1/16.
+$$
+
+These tests constrain the levels that could contain an outermost body. The argument with a remaining triple and the case of a pole of a squared radius still require proof.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -210,7 +230,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine Stress RankOne DistanceStress Threshold Anchor Phases PlaneGaps PhysicalUpper EnergyTransfer CoreCap Branches StressEdges FourData EqualReduction Magnitude ScaledBounds FourBox PositiveRat Ranges EdgeCheck KCheck LeafCheck BoxTree Hintab Hintac Hintad Hintbc Hintbd Hintcd EqualClosed RadiusPole RadiusTrace RadiusSplit Levels LevelCenter NoInternalPole LocalBlock BlockPoint SmallEnergy LevelBudget BinaryPlaces Disk DiskCore DiskBound NoCrowding Partners EqualDisk AngleWeight PeakBinary WeightRules ThreeFactors BinaryGraph Matching PhysicalSigns PairMotion OneEdge RatioResidue MatchShape MatchElimination Contact ContactLimit FourRegular CircleScale FullCover StarClosed OuterRadius CenterData CenterCross Extreme CenterPair CenterMass CenterRadius; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

@@ -211,4 +211,20 @@ bb2cfa5a451717229b5e594681b0c119354c3961b579e69a86c1416eec34eb00  StarClosed.lea
 'Six.Angle.Setting.no_star' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Angle.angular_central' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.radial_or_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+cfe3a14b83b8d424109ab5ddde089628e0f0da2d9eb75ba17393511d5215ec66  OuterRadius.lean
+'Six.Center.radius_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Center.large_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+81f776fef4efdd6a84e48fe572075ae53289a0d6e592abfe9fd2f814b4043f8d  CenterData.lean
+'Six.Center.Centered.off_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+20010d98b2db656f43438d7351bc47cac99add975933fa7ed9e56e07c082b74b  CenterCross.lean
+'Six.Center.Centered.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb0b1d05f5a3595e01bc81524720042e82f1996f3387e4ff6a428d8f406b7928  Extreme.lean
+'Six.Center.TopPair.equal_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+623a41c2a5a8bb719609e04a8084b4f416fc0b8f95e7bc0afe85d71759c18c47  CenterPair.lean
+'Six.Center.Duo.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+ddf68bee6c425b4d35bafdad65bc85fda431f4cc25b4d650d584ba73b5221298  CenterMass.lean
+'Six.Center.TopPair.equal_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+e405ee8025f63449d6c8b4f42f1eb4790aeac84efa542ec28db6efec1fb275d3  CenterRadius.lean
+'Six.Center.TopPair.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Center.TopPair.small' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

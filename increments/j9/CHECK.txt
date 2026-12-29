@@ -413,4 +413,19 @@ be0fb3a77e1ccae28bb017095a3d1039bd9f3ddc057d1d6c987cdfe8667e3b20  NoFive.lean
 b10fdb440070892ab0bd8f28dba489fdabe46f9749804b2801cccad93ddd7dad  LargeOrSix.lean
 'Six.Radial.new_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.any_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+4f9375258f44b05b9fc1f54c5a21fd503cb96fb3446aa4a91028161c5cfd1989  CyclicObstruction.lean
+'Six.Cancellation.no_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Cancellation.equal_or_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+19a3a029ee9a7880ccd2140910a3868730e9ab06d7b5681bfe6857453c85d8e3  CyclicTest.lean
+'Six.Cancellation.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+676f25ad59aae096e2686ef35cc1dfd6df1467370a17b9ceed09b4033873869f  ResidueLeading.lean
+'Six.Cancellation.Rep.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+d1090ba2b53d8cedb25a4aa9d4922c937b980cd69bdc30931587ae5453652b3e  CyclicReduction.lean
+'Six.Cancellation.Uniform.inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+f47a74c321857d94f95b944256913e90dd94454dc0ccc73d839a46f3a90daac0  NetFacts.lean
+'Six.Cancellation.Net.no_lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+9863f0f513491d5ab7bc13dbcf084350ce7ac5eab1fe78456f60da5484497e88  TriangleScales.lean
+'Six.Cancellation.ForceNet.no_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+4a8303a90bf92aa68866abff7cab3ec959482af15d551a4561800ca4c9f7589d  TriangleUniversal.lean
+'Six.Cancellation.triangle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

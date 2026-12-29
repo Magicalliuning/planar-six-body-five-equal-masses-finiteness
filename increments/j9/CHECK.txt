@@ -334,7 +334,7 @@ a621804f4ac04a352a609f76d6d0463d18966be4c92d599703338e97a65b32a2  Alternating.le
 8cf53690ee494f3acafede59047855bb2c01331f48d6029b5147157c865b855f  CellMass.lean
 'Six.Radial.row_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-2224b5610fffa606bba60ebc017756c3727a66dd00746af132ddb05e127560be  CellProfile.lean
+d8280041eef79ed6e6962931d154e2003a87c089a703d3d657a031c17954fae4  CellProfile.lean
 'Six.Radial.Window.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
 3c13e49301138f5a99d75fc0c96d482087d034c8bd3942674f64ccaa92c17cb7  MassExceptions.lean
 'Six.Radial.Profile.special' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -428,4 +428,20 @@ f47a74c321857d94f95b944256913e90dd94454dc0ccc73d839a46f3a90daac0  NetFacts.lean
 'Six.Cancellation.ForceNet.no_short' depends on axioms: [propext, Classical.choice, Quot.sound]
 4a8303a90bf92aa68866abff7cab3ec959482af15d551a4561800ca4c9f7589d  TriangleUniversal.lean
 'Six.Cancellation.triangle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+44178b09fa7d6df54e27cbdbf4766dc92c6dab1c7ee1aa96c5de088db13fc479  TripleSide.lean
+'Six.Radial.Side.compete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Side.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+556f82fee537cc6fd329ea0c8ab8b1746cc5774257507c6ba082e3eb53522d4e  SideNets.lean
+'Six.Radial.Side.nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+fafed9305f802e4bb83a58673c1a0d2be7208582dbdea1b6f063179ba018a810  TripleMaximum.lean
+'Six.Radial.Side.external_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+1c8c012e4c476988c1e0b656009bec099e34c9db427e0478d4f04f66aa82dde3  TripleOutside.lean
+'Six.Radial.external_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed13d85dc6b943049e0dd6e2253623a35af8244a1e22b4d3d7217c40c9706e79  TripleCell.lean
+'Six.Radial.no_triple_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.no_triple_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+50a1004e0fd9b51768edcb3b61f00d93a86e2139e9e650bccc81a9bfb8b1a67a  NoTriple.lean
+'Six.Radial.Cells.four_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Cells.one_or_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.crossing_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

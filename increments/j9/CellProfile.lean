@@ -20,12 +20,19 @@ structure Profile (μ : ℝ) (S : Finset I) (i : I) (A B C D : Finset I) : Prop 
   sum : S.card = A.card + B.card + C.card + D.card
   rank : loadMass μ A * loadMass μ D = loadMass μ B * loadMass μ C
 
-theorem Window.profile_of_few (H : Window μ c u z w V a b)
+theorem Window.realized (H : Window μ c u z w V a b)
     (C : Centred μ V z w a b) (D : Centred μ V w z b a)
     (f : Few (corners V z w a b) (group V z w a b))
     (g : Few (corners V w z b a) (group V w z b a))
     (hi : i ∈ corners V z w a b) :
-    ∃ A B C D, Profile μ (corners V z w a b) i A B C D := by
+    ∃ j k, j ∈ corners V z w a b ∧ k ∈ corners V z w a b ∧
+      j ∈ group V z w a b i ∧ j ∉ group V w z b a i ∧
+      k ∈ group V w z b a i ∧ k ∉ group V z w a b i ∧
+      Profile μ (corners V z w a b) i
+        (group V z w a b i ∩ group V w z b a i)
+        (group V z w a b i ∩ group V w z b a j)
+        (group V z w a b k ∩ group V w z b a i)
+        (group V z w a b k ∩ group V w z b a j) := by
   let S := corners V z w a b
   let R := group V z w a b
   let T := group V w z b a
@@ -58,7 +65,7 @@ theorem Window.profile_of_few (H : Window μ c u z w V a b)
     fun h => Finset.disjoint_left.mp (Q.dis hj tj) ti (Finset.mem_inter.mp h).2
   have ci (U : Finset I) : i ∉ R k ∩ U :=
     fun h => Finset.disjoint_left.mp dis ri (Finset.mem_inter.mp h).1
-  refine ⟨R i ∩ T i,R i ∩ T j,R k ∩ T i,R k ∩ T j,
+  refine ⟨j,k,hj,hk,rj,tj,tk,rk,
     ai,bi,ci _,ci _,Finset.card_pos.mpr ⟨j,Finset.mem_inter.mpr ⟨rj,Q.own _ hj⟩⟩,
     Finset.card_pos.mpr ⟨k,Finset.mem_inter.mpr ⟨P.own _ hk,tk⟩⟩,
     Finset.card_pos.mpr ⟨l,Finset.mem_inter.mpr ⟨rl,lj⟩⟩,?_,?_,?_⟩
@@ -72,6 +79,15 @@ theorem Window.profile_of_few (H : Window μ c u z w V a b)
     exact e.trans ((congrArg₂ (· + ·) x y).trans (Nat.add_assoc ..).symm)
   · exact rank_test H.hv (corner_iff.mp hi).1
       (row_approx H C D g hi hj tj hi) (row_approx H C D g hi hj tj hk)
+
+theorem Window.profile_of_few (H : Window μ c u z w V a b)
+    (C : Centred μ V z w a b) (D : Centred μ V w z b a)
+    (f : Few (corners V z w a b) (group V z w a b))
+    (g : Few (corners V w z b a) (group V w z b a))
+    (hi : i ∈ corners V z w a b) :
+    ∃ A B C D, Profile μ (corners V z w a b) i A B C D := by
+  obtain ⟨_,_,_,_,_,_,_,_,h⟩ := H.realized C D f g hi
+  exact ⟨_,_,_,_,h⟩
 
 theorem Window.profile (H : Window μ c u z w V a b)
     (C : Centred μ V z w a b) (D : Centred μ V w z b a) (ne : μ ≠ 1)

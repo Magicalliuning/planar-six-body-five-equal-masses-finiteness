@@ -388,4 +388,29 @@ a646422f6c6a2257a103fb7641517b906c0cd998ee7864c8441ed3de60f93f90  StripEnergy.le
 'Six.Radial.Cells.special_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.forced_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+dad3fac3958c3f6e8cbb5f5506cf3f727e2fd7b2e0bff049d87cb2e4c9a98700  UnequalGaps.lean
+'Six.Radial.big_double_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+90d3cb9e3fde9efa615774635c0787d4cbebfb2369c47b2d6e7b52bb77593973  RepeatedRow.lean
+'Six.Radial.DoubleRow.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+e3b3c2af52498759f0d05e973ba2a6e7bb9e353b95ef915568c92560119a3ceb  FifthCorner.lean
+'Six.Radial.fifth_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.five_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+cd74c483a297ada83cc0433d5e4d9a7dab78ccf7c5fe46fee2e5eec051eefeaf  Duplicate.lean
+'Six.Radial.fifth_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.make_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+0ecadf621a8662b23c5113b0143f89c66a36b99e4c233950cbb7876081447d15  AnotherPole.lean
+'Six.Radial.another_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d86bead5ce0daa89484d05bda593ea93a1b1028b8b8c97d4ecf3d1a13d72c04  FifthPole.lean
+'Six.Radial.fifth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+be0fb3a77e1ccae28bb017095a3d1039bd9f3ddc057d1d6c987cdfe8667e3b20  NoFive.lean
+'Six.Radial.no_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+5fe887f67b284c7051ca81c1b4379f0f5e4c70f2442c6cfd452d1bf7240f03bc  QuietPermutation.lean
+'Six.Radial.Cells.equal_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+5cc7af4f88b089fa81c878f81acb2d7df20377345dd1868c7a98c7f41b7d39e3  SixCorners.lean
+'Six.Radial.Cells.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Cells.full_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.Cells.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+b10fdb440070892ab0bd8f28dba489fdabe46f9749804b2801cccad93ddd7dad  LargeOrSix.lean
+'Six.Radial.new_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.any_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

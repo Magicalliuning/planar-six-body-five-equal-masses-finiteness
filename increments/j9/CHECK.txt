@@ -526,3 +526,12 @@ f53b59c82257e27307a2cb53ce4d9a5af5ff7057ba11c3e918eef686ec73c124  FanPotential.l
 'Six.Radial.outer_to_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.Radial.singleton_low_triple_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK
+8e3876b89998ffd3a97e6c0020076cea6a23214b24030afd9920df828cb38a01  TripleMass.lean
+'Six.Radial.triple_mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.outer_triple_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+1ebbac54e025c924df87dd7f752de3b01f98309e6771a6247bd7e791aa8358ff  OuterTriple.lean
+'Six.Radial.heavy_inertia_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.outer_triple_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+31d4f69ae6d55f37aa83fd3a7ebe55a93cb396dec9f8e2f3010a340fc0942acc  TwoLowBox.lean
+'Six.Radial.no_two_low_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.scale_alternatives_singleton_low' depends on axioms: [propext, Classical.choice, Quot.sound]

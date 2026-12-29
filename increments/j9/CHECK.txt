@@ -187,4 +187,16 @@ cc90bae5fa7bb05d53f626e90800a96e719ecafc85b5fcd8a699a5d4e9261995  ThreeFactors.l
 'Six.Angle.Setting.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 ec33944bcb4088d02adf0dba94a7be6662ab61352e0ceee84707dc3d64dc3f02  Matching.lean
 'Six.Angle.angular_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba8742b3fc9b77049d66f0732755d965c57210e5f1fcd9133db43e544552b409  PhysicalSigns.lean
+'Six.signed_radius_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+1487d64ed5f97015f26a665419fbba9748015e9c67cc2b7158adebf047fba03a  PairMotion.lean
+'Six.Angle.two_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+6c62ca0768b01b635f9237c9e5bc859c7f9c5786c91c651079de63986e08368f  OneEdge.lean
+'Six.Angle.Setting.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+1b43f24df56cea7a2f8caf1818796a0981d27e10f0e7987ab27efabb956f8a04  RatioResidue.lean
+'Six.Angle.ratio_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+8090d0621ac26ff768e8821f0bf22f588940ebe7e3f27a2581568f8f91377abd  MatchShape.lean
+56d872cd8cdf22224308f5ab14ddd866813c109bb4af11eba680e14ebb3535a7  MatchElimination.lean
+'Six.Angle.no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Angle.only_star' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

@@ -60,4 +60,17 @@ a970b86737c17fad00e83097341ed7c3a7976d4ceebf0ad4e5897b4f15e6da16  Chart.lean
 6ebe68083e30ae1b95d7e4af1583217678a8a02b46c334c7c1b89a6986df25dd  Specialize.lean
 'Six.chart_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Six.complex_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+0d3a67e0043fc887fd63807de5f30c527aed9ec6a8f8f18a279a99335771fb01  Gap.lean
+'Six.Gap.test_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Gap.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+7f261582e2bc3ac6634c15a93a2be72b981a10ce85e84c9a9b7adacf61edfdbe  ScalarWork.lean
+'Six.Gap.scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f63ff2c41a8d59372b3701a62728e677462a18dfbbc0dbb55b1a26e57feeef42  Core.lean
+'Six.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ccd1b20bbffa8141d375b722820fce8dca7e6c860731a0cc3f3729886be4b747  Pair.lean
+'Six.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+9fa4f842bffa37c141cc95d77a31c6e3d2406e774d5ad775cd7f62a95a33e602  NoLine.lean
+'Six.no_one_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.noncollinear_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.surviving_88' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD_OK

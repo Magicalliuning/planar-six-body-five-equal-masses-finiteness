@@ -61,6 +61,14 @@ In the residue field, with Z,W the reductions of z/a,w/a and C the reductions of
 
 The result covers every split satisfying these hypotheses, including the 4+2 arrangement of diagram 88. It does not extend to overlapping cliques such as 94. It supplies the complex input for further exclusions. It does not establish that the chart is empty or that its complex points lift to physical curves.
 
+## A uniform exclusion for collinear four-body cores
+
+[Gap](Gap.lean), [ScalarWork](ScalarWork.lean), [Core](Core.lean), [Pair](Pair.lean) and [NoLine](NoLine.lean) give a direct proof for the 4+2 pattern of diagram 88. The starting point is [Peng's gap argument, §8](../../closure_20261227/j9_no88/verified/ENERGY.md). Here a factor of 6/5 lets us use a uniform edge bound of 4/3. The calculation uses the real part of the core energy, which suffices because c is real.
+
+Sort the four projected coordinates and assign to each the cumulative sum of squared gaps, multiplied by 6/5. For projected distance x ≥ 0, the corresponding test difference y lies between 2x²/5 and 6x²/5. If f is the projected signed force, then f x² ≤ 1. The bound x² + y(f−x) ≤ 4/3 follows in the two cases f ≤ x and f ≥ x. This form includes tied projections. A weighted sum cancels the force correction exactly.
+
+`Six.no_one_slope` excludes a common affine slope on the core edges with M dᵢⱼ³ ≠ 1, where M is the core total mass and d denotes the inverse distance before rescaling. The other edges have normalized inverse distance of modulus one. The proof handles both positions of the exceptional mass and all positive values, without interval subdivision. `Six.surviving_88` produces the remaining noncollinear complex chart from the same balanced witness. The general noncollinear chart is still open.
+
 ## Sources and verification
 
 [Statement.lean](Statement.lean) retains the definitions from [OMA statement, PR #347857 by @raidwaleed](https://github.com/lefttosolve2/open-math-agents/blob/a22746d7cba922b44ec60dc61dd6c4e57474505f/statements/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.lean) with its theorem stub removed. The target is restated verbatim as a proposition. The seven-edge construction and global valuation selection are motivated by [Chen–Tong](https://arxiv.org/abs/2610.23329) and [Dr.Jo, §1](https://zenodo.org/records/25166170). This work does not verify the latter paper in full. [Speed.lean](Speed.lean) adapts @jobiweiss's [PR #397903](https://github.com/lefttosolve2/open-math-agents/pull/397903) at `af4a12e6554caa42884aa2d518ad7f362dc090db` under Apache-2.0. Its angular-speed result was recompiled from source. Only the energy and algebraic branches use that result. Liuning Peng's research project, with Lean development and checks assisted by OpenAI Codex (GPT-6).
@@ -69,7 +77,7 @@ Use Lean 4.33.1 and the Mathlib revision in [lakefile.toml](lakefile.toml), take
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize; do
+for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut Pattern Forty ApplyForty Clique Cover Balance TriangleMass SevenTriangle Torque CrossResidue SplitScale Chart Specialize Gap ScalarWork Core Pair NoLine; do
   lean -j1 -o "$m.olean" "$m.lean" || exit 1
 done
 ```

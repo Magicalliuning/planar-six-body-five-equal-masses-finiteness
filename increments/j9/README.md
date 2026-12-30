@@ -4,6 +4,12 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Equal masses and the two quiet layouts
+
+[EqualRepeatedRow](EqualRepeatedRow.lean) excludes the six-corner layout with two three-label z-fibres, a two-label w-fibre meeting each z-fibre once and a four-label w-fibre meeting each twice. The assumptions include a window at μ = 1, the strict energy inequality, the quiet-cell conditions and attainment of both leading scales by every label. After accounting for both choices of the linked label in each column, the three remaining scale regimes all give contradictions. This formalizes the repeated-row obstruction of [Jandhyala, §9](https://zenodo.org/records/25688389).
+
+[EqualGrid](EqualGrid.lean) handles the two-by-three grid and the parallel active triples. It is included here as a dependency, byte-for-byte identical to the [previously released file](https://github.com/Magicalliuning/math-research-supplements/blob/2df6d199303c41ca83cfacdd235ed31b952c8c67/increments/2026-12-30/six-body/EqualGrid.lean). The [incremental verification](CHECK-layouts.txt) distinguishes the new repeated-row build from the archived grid check. Both use project dependencies already present in this repository. Reproduce the two modules with `lake env python3 replay.py --check CHECK-layouts.txt EqualGrid EqualRepeatedRow`. This check alone does not classify all cells or prove the equal-mass theorem. Work by Liuning Peng's project with earlier Gemini drafts and OpenAI Codex (GPT-6) repairs and verification.
+
 ## Two of the three heavy-mass steps
 
 [HeavyStep1](HeavyStep1.lean) gives the crossing window from a hypothetical infinite family at μ > 1. [HeavyStep2](HeavyStep2.lean) turns a single large crossing into a separated group of at least four labels. These are precisely H1 and H2 of the [merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/406332), written locally as [HeavySplit](HeavySplit.lean) with the parent import adapted and an axiom query added. Neither theorem assumes H3. The reductions follow V. Jandhyala's valuation strategy and the normalization discussed by Dr.Jo. This integration is part of Liuning Peng's project, with OpenAI Codex (GPT-6) and prior Gemini assistance.

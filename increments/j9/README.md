@@ -9,8 +9,10 @@ The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squa
 [Tejasvi Singh Tomar, Theorem 1.1, version 2](https://zenodo.org/records/25727992) treats arbitrary positive masses. The [software release](https://zenodo.org/records/25725906) gives a much larger formal proof, with [author-reported checks](https://github.com/tejasvi/smale6-six-bodies/blob/v1.2/VERIFICATION.md). This project imports only the small [statement file](https://github.com/tejasvi/smale6-six-bodies/blob/855cc4286b2002baa9efb84415df8aaaf9e528a7/statement/C133N6/StatementV1.lean), preserved byte for byte as [TomarStatement.lean](TomarStatement.lean) under Apache 2.0. No theorem from the large proof, table of computed cases, or assembly record is used or certified here.
 
 * [TomarToPlatform](TomarToPlatform.lean) shows that the stated all-mass theorem would imply the exact platform target. The labelled sum of squared distances weighted by the two masses fixes scale.
+* [NormalizeComplex](NormalizeComplex.lean) derives a positive multiplier by testing force balance against the positions. Antisymmetry forces the prescribed centre to be the mass centre. The inverse square root of the inertia then provides the required normalization.
+* [SimilarDistances](SimilarDistances.lean) proves the squared-distance test for complex similarities for any number of labels, including constant and collinear tuples. Distances to two references permit two choices per point. A mutual distance forces consistency between the choices away from the reference line.
 
-The comparison proofs are by Liuning Peng's project with OpenAI Codex (GPT-6) assistance. Replay the ten files with `lake env python3 replay.py --check CHECK-tomar.txt TomarToPlatform`. The implication is conditional on the public all-mass statement. The check of its precise scope is independent of any acceptance of the full proof.
+The normalization and distance test are checked separately from the cited full theorem. Replay `lake env python3 replay.py --check CHECK-gauge.txt NormalizeComplex SimilarDistances` for [the twelve-module check](CHECK-gauge.txt), or `lake env python3 replay.py --check CHECK-tomar.txt TomarToPlatform` for just the implication. These comparison proofs are by Liuning Peng's project with OpenAI Codex (GPT-6) assistance.
 
 ## The midpoint polynomial
 

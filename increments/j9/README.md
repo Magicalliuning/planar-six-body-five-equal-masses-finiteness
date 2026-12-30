@@ -4,6 +4,20 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## The midpoint polynomial
+
+[MidpointEliminant](MidpointEliminant.lean) treats the three leading inverse distances x, y, u from the bounded-link case in [V. Jandhyala, §§23 and 26](https://zenodo.org/records/25688389). Only the following three equations enter the calculation.
+
+* x + y + a u = A
+* x³ + y³ + b u³ = B
+* u²(x² + y²) = 2x²y²
+
+Put s = A − a u, t = B − b u³ and d = s³ − t. The identity d = 3sxy eliminates x and y without dividing by s, x, y or u. It gives u²(9s⁴ − 6sd) − 2d² = 0. This polynomial has degree at most six. If 4 + |a| < |A| and |B| + |b| ≤ 16, its roots have modulus greater than one. Indeed |u| ≤ 1 would give |s| > 4, |t| ≤ 16 and |d| > 3|s|², making the first term strictly smaller in modulus than 2d². By factoring over ℂ, the same list of at most six complex roots suffices in every extension field. The other two coordinates do not need to be lifted to ℂ.
+
+[QuarterExceptions](QuarterExceptions.lean) uses A = c > 6, B = 17/21 and a = b = 1/4. Every candidate h = (u⁻² − c)·4/21 then satisfies |c + 21h/4| < 1 and has strictly negative real part. The list is an upper bound on the exceptional values. It does not assert that every candidate occurs. No real configuration can have a squared radius on this list.
+
+This calculation concerns the three-link obstruction alone. Its connection to a global window requires separate arguments in the valuation ring. Replay the two files with `lake env python3 replay.py --check CHECK-midpoint.txt QuarterExceptions` after the Mathlib setup below. The checked Lean files and [axiom reports](CHECK-midpoint.txt) come from Liuning Peng's research project, with OpenAI Codex (GPT-6) assistance.
+
 ## Four implications at equal masses
 
 [EqualSplit](EqualSplit.lean) proves that four explicit lemmas over the complex ultrapower suffice for the exact equal-mass statement. An embedding of ℕ into the normalized distance set gives a global valuation window under H1. H2 supplies an edge crossing at least one top scale whose inverse distance reaches the product of the scales. H3 forces a separated set of at least four labels, possibly after interchanging columns. H4 excludes such a set. The Lean proof also interchanges the two distance factors when passing to the opposite orientation. This is a reduction. The file supplies no proofs of its four hypotheses.

@@ -1,0 +1,12 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+967e4e1f4fd3937566095af3b1035141e54c5970bcb9b117e0a606dfffbf7eb3  MidpointEliminant.lean
+'Six.Eliminant.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Eliminant.root_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Eliminant.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Eliminant.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Eliminant.finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ce45079512a99f2e4332280d33a0dc77e89f68d13dba63caddc61e255cd78c4b  QuarterExceptions.lean
+'Six.Eliminant.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Eliminant.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Eliminant.left_half_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Eliminant.avoids_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]

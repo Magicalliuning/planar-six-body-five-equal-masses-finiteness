@@ -4,6 +4,14 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Linear orbits, residues and separation by height
+
+[LinearClasses](LinearClasses.lean) proves the exact equivalence of finite labelled distance data and finite real invertible-linear orbit covers, for any restriction on the physical configurations at each positive mass. The forward construction allows collinearity. [LinearReduction](LinearReduction.lean) exposes the reverse pointwise rigidity argument of [@jobiweiss, #394841](https://github.com/lefttosolve2/open-math-agents/pull/394841), with a stub-free statement import and explicit conclusion.
+
+[QuarterResidue](QuarterResidue.lean) lifts only the middle inverse distance and gives the exceptional-radius test from the three link equations. [SideLevel](SideLevel.lean) proves a local block criterion for levels that can occur when just one column vanishes at a centre. [BinaryAllowance](BinaryAllowance.lean) uses an energy inequality to find a noncentral label that cannot belong to any binary block. These results keep physical positivity separate from algebraic residue calculations.
+
+[HeavyHighSplit](HeavyHighSplit.lean) and [LightHighSplit](LightHighSplit.lean) separate the large-group obstruction into a low group with no further small-scale hypothesis and a group at full z-height. The parent splits are adapted from [#406332](https://github.com/lefttosolve2/open-math-agents/pull/406332) and [#407061](https://github.com/lefttosolve2/open-math-agents/pull/407061). The two new implications do not by themselves discharge their child hypotheses. These proofs use the valuation approach of [Jandhyala](https://zenodo.org/records/25688389), with formalization by Liuning Peng's project and OpenAI Codex (GPT-6) assistance. Replay the [144 modules and 208 axiom checks](CHECK-progress.txt) with `lake env python3 replay.py --check CHECK-progress.txt HeavyHighSplit LightHighSplit LinearClasses QuarterResidue SideLevel`.
+
 ## Separating the physical energy data
 
 [OuterTriple](OuterTriple.lean) and [NonGlobalFourClosed](NonGlobalFourClosed.lean) now derive the four-label exclusion from a physical unit-force configuration, its energy bounds and the stated sixth-radius alternative. They require no trace of constant angular ratios and no sign condition on inverse distances. In particular, the argument applies before deciding whether a centre label keeps both complex columns zero. The original theorems are retained as corollaries. This refines the proof of the non-global case in the approach of [Jandhyala](https://zenodo.org/records/25688389) with earlier Gemini work and OpenAI Codex (GPT-6) assistance.

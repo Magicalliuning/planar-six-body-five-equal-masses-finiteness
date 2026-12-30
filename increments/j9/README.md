@@ -4,6 +4,14 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Comparison with the similarity formulation
+
+[Tejasvi Singh Tomar, Theorem 1.1, version 2](https://zenodo.org/records/25727992) treats arbitrary positive masses. The [software release](https://zenodo.org/records/25725906) gives a much larger formal proof, with [author-reported checks](https://github.com/tejasvi/smale6-six-bodies/blob/v1.2/VERIFICATION.md). This project imports only the small [statement file](https://github.com/tejasvi/smale6-six-bodies/blob/855cc4286b2002baa9efb84415df8aaaf9e528a7/statement/C133N6/StatementV1.lean), preserved byte for byte as [TomarStatement.lean](TomarStatement.lean) under Apache 2.0. No theorem from the large proof, table of computed cases, or assembly record is used or certified here.
+
+* [TomarToPlatform](TomarToPlatform.lean) shows that the stated all-mass theorem would imply the exact platform target. The labelled sum of squared distances weighted by the two masses fixes scale.
+
+The comparison proofs are by Liuning Peng's project with OpenAI Codex (GPT-6) assistance. Replay the ten files with `lake env python3 replay.py --check CHECK-tomar.txt TomarToPlatform`. The implication is conditional on the public all-mass statement. The check of its precise scope is independent of any acceptance of the full proof.
+
 ## The midpoint polynomial
 
 [MidpointEliminant](MidpointEliminant.lean) treats the three leading inverse distances x, y, u from the bounded-link case in [V. Jandhyala, §§23 and 26](https://zenodo.org/records/25688389). Only the following three equations enter the calculation.

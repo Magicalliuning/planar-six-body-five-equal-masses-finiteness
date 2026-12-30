@@ -10,9 +10,10 @@ The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squa
 
 * [TomarToPlatform](TomarToPlatform.lean) shows that the stated all-mass theorem would imply the exact platform target. The labelled sum of squared distances weighted by the two masses fixes scale.
 * [NormalizeComplex](NormalizeComplex.lean) derives a positive multiplier by testing force balance against the positions. Antisymmetry forces the prescribed centre to be the mass centre. The inverse square root of the inertia then provides the required normalization.
-* [SimilarDistances](SimilarDistances.lean) proves the squared-distance test for complex similarities for any number of labels, including constant and collinear tuples. Distances to two references permit two choices per point. A mutual distance forces consistency between the choices away from the reference line.
+* [SimilarDistances](SimilarDistances.lean) proves the squared-distance test for complex similarities for any number of labels, including constant and collinear tuples. Distances to two references permit two choices per point. A mutual distance forces consistency between the choices away from the reference line. [SimilarityChecks](SimilarityChecks.lean) exhibits the failure of independent reflection at a single point.
+* [Representatives](Representatives.lean) proves a bijective correspondence at the level of classes, with one actual representative per labelled distance vector. [ArbitraryFive](ArbitraryFive.lean) handles an arbitrary exceptional label and overall mass scaling. `Six.Format.exact_iff` proves equivalence to the five-equal-mass restriction, including the all-equal case.
 
-The normalization and distance test are checked separately from the cited full theorem. Replay `lake env python3 replay.py --check CHECK-gauge.txt NormalizeComplex SimilarDistances` for [the twelve-module check](CHECK-gauge.txt), or `lake env python3 replay.py --check CHECK-tomar.txt TomarToPlatform` for just the implication. These comparison proofs are by Liuning Peng's project with OpenAI Codex (GPT-6) assistance.
+The comparison is a statement-level result in its own right. Replay with `lake env python3 replay.py --check CHECK-format.txt ArbitraryFive SimilarityChecks`. The comparison proofs are by Liuning Peng's project with OpenAI Codex (GPT-6) assistance.
 
 ## The midpoint polynomial
 

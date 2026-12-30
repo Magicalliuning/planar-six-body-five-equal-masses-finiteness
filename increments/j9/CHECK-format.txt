@@ -1,0 +1,48 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+6fc44dd81e90acdd1fa9f26e5e4e3e1decd3f6681168dd58253f446b816ff178  TomarStatement.lean
+'C133N6.mainTheorem6_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C133N6.generic_of_mainTheorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+376187c0865fc5579d91da7780928f8ccdfb98d706e89ed3c13ca693dd616f1c  Statement.lean
+b248e176e56f4c1481c4c4cba0ce9b5cadef04c0db549984fedc86f561c29671  Scale.lean
+'Six.normalize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.inertia_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.force_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+409495dfbae9abb108c8df1f53f200462836bd52439003e35555e7de2e3c3969  Seven.lean
+'Six.seven_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.count_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+db1a68ba43672317a22ec98ece69d98b567fce4b6e1f42c619db86f5723691fe  Pole.lean
+'Six.infinite_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.finite_constantR' depends on axioms: [propext, Classical.choice, Quot.sound]
+d298d4689d6fd5fe2eec8ca71dc3013afd63167a5575f3172a8c152c8662778d  Speed.lean
+'Six.Jobiweiss.finiteSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+c9e41d6a36e3203cb5d16a10f86aec0df593afb62c4934f6346ee946cb209ce3  Bridge.lean
+'Six.energy_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.pole_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+0e7b87828ec9e30765bcb9461a3eaf20d88d917eaa31d32c521c9e37ed5520a6  Energy.lean
+'Six.energy_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+954ee5bcd2b882caea9e9cf257bd73c738f70d4aa8dfbb191e9fbc332d3cfe7c  Algebraic.lean
+'Six.algebraic_of_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+d8d0df0e56881d056ceef975fab8212dff8ee54eeb65dda14c5663007601d66c  TomarToPlatform.lean
+'Six.Format.encode_isCC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.read_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.of_Tomar_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+bf4371e3e6b27ca55052d42e1a5012c8352838f6fd3b29120169e8e7131d67cb  NormalizeComplex.lean
+'Six.Format.move_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+2d11e4d656e8a0358d90bd8f6d98366420011a8cfcda50ba82ab589bea809030  SimilarDistances.lean
+'Six.Format.sync_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.similar_of_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.similar_iff_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+b3a36a4875da72364f294ccddc81b4a0927589ac518d05519d445dd73f1c071f  Representatives.lean
+'Six.Format.encode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.unique_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.five_equal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+8d702e77db97607477e0225215aa69079f1d33cc3a57d072b4c6ef423165e45b  ArbitraryFive.lean
+'Six.Format.cc_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.fin_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+97aa8550734be96c2360f8574e04ec400b31ee75f5292d901f930778a2c4903d  SimilarityChecks.lean
+'Six.Format.Checks.two_references' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.Checks.different_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Format.Checks.collapsed' depends on axioms: [propext, Classical.choice, Quot.sound]

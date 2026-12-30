@@ -4,6 +4,25 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Two of the three heavy-mass steps
+
+[HeavyStep1](HeavyStep1.lean) gives the crossing window from a hypothetical infinite family at μ > 1. [HeavyStep2](HeavyStep2.lean) turns a single large crossing into a separated group of at least four labels. These are precisely H1 and H2 of the [merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/406332), written locally as [HeavySplit](HeavySplit.lean) with the parent import adapted and an axiom query added. Neither theorem assumes H3. The reductions follow V. Jandhyala's valuation strategy and the normalization discussed by Dr.Jo. This integration is part of Liuning Peng's project, with OpenAI Codex (GPT-6) and prior Gemini assistance.
+
+This was an incremental Lean 4.33.1 check. The [input manifest and axiom reports](CHECK-heavy-pair.txt) pin the 203 original dependencies to `0d3b941861dd13d8ffee8fa8f4d0815cd5383cdf`. Every one was matched by source hash to the archive with existing successful build records. FirstSplit, HeavySplit and both step proofs were compiled from source. A fresh replay of the complete dependency chain and verification of the standalone submission format are separate checks. There is no claim here that either step has been accepted by Left to Solve.
+
+To reproduce this exact snapshot, run the following from the repository root in a clone containing the cited commit.
+
+```bash
+work=$(mktemp -d)
+git archive 0d3b941861dd13d8ffee8fa8f4d0815cd5383cdf increments/j9 | tar -x -C "$work"
+cp increments/j9/{FirstSplit,HeavySplit,HeavyStep1,HeavyStep2}.lean "$work/increments/j9/"
+cp increments/j9/{replay.py,CHECK-heavy-pair.txt} "$work/increments/j9/"
+cd "$work/increments/j9"
+lake update
+lake exe cache get
+lake env python3 replay.py --check CHECK-heavy-pair.txt HeavyStep1 HeavyStep2
+```
+
 ## Comparison with the similarity formulation
 
 [Tejasvi Singh Tomar, Theorem 1.1, version 2](https://zenodo.org/records/25727992) treats arbitrary positive masses. The [software release](https://zenodo.org/records/25725906) gives a much larger formal proof, with [author-reported checks](https://github.com/tejasvi/smale6-six-bodies/blob/v1.2/VERIFICATION.md). This project imports only the small [statement file](https://github.com/tejasvi/smale6-six-bodies/blob/855cc4286b2002baa9efb84415df8aaaf9e528a7/statement/C133N6/StatementV1.lean), preserved byte for byte as [TomarStatement.lean](TomarStatement.lean) under Apache 2.0. No theorem from the large proof, table of computed cases, or assembly record is used or certified here.

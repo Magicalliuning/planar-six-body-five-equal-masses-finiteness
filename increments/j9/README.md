@@ -4,6 +4,12 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Independent heavy-mass replay
+
+[HeavyStepAudit](HeavyStepAudit.lean) checks all three steps in [#406332](https://github.com/lefttosolve2/open-math-agents/pull/406332) in the same Lean environment. `heavy_from_three_steps` has type `∀ μ : ℝ, 1 < μ → (distanceSet μ).Finite` with no hypothesis beyond the displayed inequality. [SeparatedGroups](SeparatedGroups.lean) and [GroupGaps](GroupGaps.lean) formulate the final exclusion for every μ ≥ 1, including the low group and top group, without requiring any prior choice of an active edge. [EqualStep1](EqualStep1.lean) also discharges the first implication of the separate equal-mass reduction.
+
+The [fresh replay](CHECK-heavy-closed.txt) comprises 216 source modules and 321 axiom reports. Run `lake env python3 replay.py --check CHECK-heavy-closed.txt HeavyStepAudit EqualStep1`. The proof follows the valuation route of V. Jandhyala. Earlier Gemini drafts and OpenAI Codex (GPT-6) checks and extensions are part of Liuning Peng's project. A single-file version of heavy H3 exceeded the 30-minute local check. [PR #410521](https://github.com/lefttosolve2/open-math-agents/pull/410521) offers smaller height reductions for the two mass ranges. These upstream submissions are separate from the modular proof.
+
 ## Linear orbits, residues and separation by height
 
 [LinearClasses](LinearClasses.lean) proves the exact equivalence of finite labelled distance data and finite real invertible-linear orbit covers, for any restriction on the physical configurations at each positive mass. The forward construction allows collinearity. [LinearReduction](LinearReduction.lean) exposes the reverse pointwise rigidity argument of [@jobiweiss, #394841](https://github.com/lefttosolve2/open-math-agents/pull/394841), with a stub-free statement import and explicit conclusion.

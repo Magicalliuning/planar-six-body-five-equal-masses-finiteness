@@ -1,8 +1,16 @@
 # Six bodies with five equal masses · a valuation reduction in Lean
 
-**Partial result, 29 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
+**Partial result, 30 December 2026.** The [platform question](https://lefttosolve.com/physics/p/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047) is still unresolved by this work. The parameter μ is fixed and positive, with no exception for μ = 1. Collinear configurations and all labels are retained.
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
+
+## Boundary at μ = 1
+
+[HeavyProjection](HeavyProjection.lean) and [LargeActiveGroup](LargeActiveGroup.lean) now include equality in the hypothesis 1 ≤ μ. In particular, `Six.Radial.large_active_group_impossible_ge_one` excludes a group of at least four labels **at the top z level** under the global window, strict energy, close z-gap, separated w-gap and exterior gap conditions of the theorem. The other orientation follows by exchanging the columns. The original strict-mass specialization is retained.
+
+[ActiveTriples](ActiveTriples.lean) separates out the two parallel triples that share all three opposite fibres. Its non-strict theorem needs an exclusion of this pattern in both orientations. This file alone does not settle the equal-mass case. The three modules implement arguments motivated by [V. Jandhyala, Parts I and II](https://zenodo.org/records/25688389). This is a formalization contribution by Liuning Peng's project with Gemini and OpenAI Codex (GPT-6) assistance.
+
+[The nine archived axiom reports](CHECK-boundary.txt) were checked against the exact three source hashes. These are author-side Lean module checks from 29 December. They do not certify a new full replay or platform acceptance. After installing the pinned Mathlib dependencies below, run `lake env python3 replay.py HeavyProjection ActiveTriples LargeActiveGroup` for a fresh, serial replay of their 199-module dependency closure. The older cumulative CHECK.txt has a short GlobalBoth hash, repeated entries, and a stale MidpointTriples declaration name. Treat it as historical. The heavy-mass reduction [#406332](https://github.com/lefttosolve2/open-math-agents/pull/406332) merged on 30 December. Its three subgoals require separate proofs.
 
 ## What the proofs establish
 
@@ -410,7 +418,7 @@ For the exceptional midpoint mass **μ = 1/4** (Jandhyala Part IV §§20–26) a
 * [LightClosed](LightClosed.lean) combines `LightNeQuarterClosed` and `MidpointDichotomy` to prove `Six.Radial.light_finite : ∀ {μ : ℝ}, 0 < μ → μ < 1 → (distanceSet μ).Finite` (closing all of upstream `R1.H2`).
 * [UnequalClosed](UnequalClosed.lean) combines `HeavyClosed` (`1 < μ`, upstream `R1.H3`) and `LightClosed` (`0 < μ < 1`, upstream `R1.H2`) to prove `Six.Radial.unequal_finite : ∀ {μ : ℝ}, 0 < μ → μ ≠ 1 → (distanceSet μ).Finite`, all verified under Lean 4.33.1 with `-DautoImplicit=false -DwarningAsError=true` and standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
-The sole remaining open parameter point of the full problem `∀ μ > 0, (distanceSet μ).Finite` is the equal-mass case `μ = 1` (upstream `R1.H1`). Upstream PR `#406332` (`R1.H3.R3`) is open with CI green (pending platform merge); independent replay and further upstream proof PRs are in progress.
+The sole remaining open parameter point of the full problem `∀ μ > 0, (distanceSet μ).Finite` is the equal-mass case `μ = 1` (upstream `R1.H1`). The heavy-mass reduction merged on 30 December. Acceptance of its three steps is separate.
 
 ## Sources and verification
 
@@ -425,4 +433,4 @@ for m in Statement Scale Seven Pole Speed Bridge Energy Algebraic Reduction Cut 
 done
 ```
 
-[CHECK.txt](CHECK.txt) gives the checked source hashes and axiom reports. This is an author-side check, independent of platform acceptance.
+[CHECK.txt](CHECK.txt) records earlier author-side runs. See the dated sections above for corrections, superseding reports and scope.

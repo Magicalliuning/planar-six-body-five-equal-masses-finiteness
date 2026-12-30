@@ -189,7 +189,7 @@ private lemma realK_pos_unit (hv : underC V) {r : ℝ} (hr : r ≠ 0) :
 /-- Helper: single-link energy contradiction (`5^(1/3) * μ^(2/3) < c`) when
 `S = univ.erase F` has `V(sectionEnergy S S) < 1`, all `p ∈ S \ {q}` have `V(u F p) < 1`,
 and `F` has `V(z p - z_rep) < a` on `S`. -/
-private lemma single_link_impossible (hm : 1 < μ) (hc : 0 < c)
+private lemma single_link_impossible (hm : 1 ≤ μ) (hc : 0 < c)
     (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
     (H : Window μ c u z w V a b)
     {F q r₀ : I} (qF : q ≠ F)
@@ -198,7 +198,7 @@ private lemma single_link_impossible (hm : 1 < μ) (hc : 0 < c)
     (hr₀ : V.valuation (z r₀) = a)
     (hother : ∀ p ∈ Finset.univ.erase F, p ≠ q → V.valuation (u F p) < 1) :
     False := by
-  have hmp : 0 < μ := zero_lt_one.trans hm
+  have hmp : 0 < μ := zero_lt_one.trans_le hm
   let S : Finset I := Finset.univ.erase F
   have hqS : q ∈ S := Finset.mem_erase.mpr ⟨qF, Finset.mem_univ q⟩
   have hsumS : ∑ p ∈ S, mass μ p = 5 + μ - mass μ F := mass_sum_erase F
@@ -206,7 +206,7 @@ private lemma single_link_impossible (hm : 1 < μ) (hc : 0 < c)
     have : mass μ F ≤ μ := by
       by_cases h5 : F = 5
       · rw [h5, Disk.last_mass]
-      · rw [ordinary μ h5]; exact hm.le
+      · rw [ordinary μ h5]; exact hm
     linarith
   have hM_pos : 0 < 5 + μ := by linarith
   -- Centering: `m F * z F + (5 + μ - m F) * z r₀ < a`
@@ -389,7 +389,7 @@ private lemma pair_estimate (hv : underC V) (hm : 0 < μ) {x y : I} {d : ℂ}
       abs_of_pos (mul_pos (mass_pos hm x) (mass_pos hm y))]
 
 /-- Helper: `triple_link_general_bound` for `4c-i` (allows `E₁ ≠ E₂`). -/
-private lemma triple_link_gen_bound {mB mC mE₁ mE₂ L : ℝ} (hm : 1 < μ) (hc : 0 < c)
+private lemma triple_link_gen_bound {mB mC mE₁ mE₂ L : ℝ} (hm : 1 ≤ μ) (hc : 0 < c)
     (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
     (hcases : (mB = μ ∧ mC = 1 ∧ mE₁ = 1 ∧ mE₂ = 1 ∧ L = 4) ∨
               (mB = 1 ∧ mC = μ ∧ mE₁ = 1 ∧ mE₂ = 1 ∧ L = 4) ∨
@@ -399,11 +399,11 @@ private lemma triple_link_gen_bound {mB mC mE₁ mE₂ L : ℝ} (hm : 1 < μ) (h
     (h2 : x₂ ^ 3 ≤ L / ((5 + μ) * mE₂))
     (h3 : x₃ ^ 3 ≤ 1 / (mB + mC)) :
     mB * mE₁ * x₁ + mC * mE₂ * x₂ + mB * mC * x₃ < c := by
-  have hmp : 0 < μ := zero_lt_one.trans hm
+  have hmp : 0 < μ := zero_lt_one.trans_le hm
   obtain ⟨t, tp, ht⟩ := positive_cube_root hmp
   obtain ⟨r, rp, hr⟩ := positive_cube_root (by norm_num : (0 : ℝ) < 4)
-  have ht2_gt1 : 1 < t ^ 2 := by
-    have ht1 : 1 < t := (pow_lt_pow_iff_left₀ zero_le_one tp.le (by decide : 3 ≠ 0)).mp
+  have ht2_gt1 : 1 ≤ t ^ 2 := by
+    have ht1 : 1 ≤ t := (pow_le_pow_iff_left₀ zero_le_one tp.le (by decide : 3 ≠ 0)).mp
       (by rw [one_pow, ht]; exact hm)
     nlinarith
   have hMpos : 0 < 5 + μ := by linarith
@@ -516,9 +516,9 @@ private lemma u_lt_one_of_ab (H : Window μ c u z w V a b) {p q : I}
   small_inv H dz dw
 
 set_option maxHeartbeats 1600000 in
-/-- Main theorem: no active group `U` of size `≥ 4` can exist for `1 < μ`. -/
-theorem large_active_group_impossible
-    (hm : 1 < μ) (hc : 0 < c)
+/-- Main theorem: no active group `U` of size `≥ 4` can exist for `1 ≤ μ`. -/
+theorem large_active_group_impossible_ge_one
+    (hm : 1 ≤ μ) (hc : 0 < c)
     (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
     (H : Window μ c u z w V a b)
     (G₁ : Global V z a) (G₂ : Global V w b)
@@ -531,7 +531,7 @@ theorem large_active_group_impossible
     (hU_z_fib : ∀ q ∉ U, V.valuation (z q - z r₀) < a →
       (D ^ 2 * b)⁻¹ < V.valuation (z q - z r₀)) :
     False := by
-  have hmp : 0 < μ := zero_lt_one.trans hm
+  have hmp : 0 < μ := zero_lt_one.trans_le hm
   have hab_gt1 : 1 < a * b := window_ab_gt1 H
   have hD_gt1 : 1 < D := hab_gt1.trans_le D_ge
   have hD_pos : 0 < D := zero_lt_one.trans hD_gt1
@@ -3268,6 +3268,24 @@ theorem large_active_group_impossible
           exact heavy_projection_impossible hm hc strict aM bM eM L_mass hms
             ξ uu hmean_ξ hsq_ξ hmet_ξ (fun p q => by fin_cases p <;> fin_cases q <;> rfl) hrow_ξ
 
+/-- Backwards-compatible specialization of `large_active_group_impossible_ge_one` for `1 < μ`. -/
+theorem large_active_group_impossible
+    (hm : 1 < μ) (hc : 0 < c)
+    (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
+    (H : Window μ c u z w V a b)
+    (G₁ : Global V z a) (G₂ : Global V w b)
+    {D : V.ValueGroup} (D_ge : a * b ≤ D)
+    {U : Finset I} (hU4 : 4 ≤ U.card)
+    {r₀ : I} (hr₀ : r₀ ∈ U)
+    (hz_close : ∀ p ∈ U, ∀ q ∈ U, V.valuation (z p - z q) ≤ (D ^ 2 * b)⁻¹)
+    (hw_sep : ∀ p ∈ U, ∀ q ∈ U, p ≠ q → V.valuation (w p - w q) = b)
+    (hU_top : ∀ p ∈ U, V.valuation (z p) = a)
+    (hU_z_fib : ∀ q ∉ U, V.valuation (z q - z r₀) < a →
+      (D ^ 2 * b)⁻¹ < V.valuation (z q - z r₀)) :
+    False :=
+  large_active_group_impossible_ge_one hm.le hc strict H G₁ G₂ D_ge hU4 hr₀ hz_close hw_sep hU_top hU_z_fib
+
 end
 end Six.Radial
+#print axioms Six.Radial.large_active_group_impossible_ge_one
 #print axioms Six.Radial.large_active_group_impossible

@@ -969,7 +969,7 @@ private lemma parallel_three_fibres_impossible (H : Window μ c u z w V a b)
 
 private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
     (hlow : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
-    (M : Major V u z w a b d Finset.univ i₁ j₁) (hm : 1 < μ)
+    (M : Major V u z w a b d Finset.univ i₁ j₁) (hm : 1 ≤ μ)
     (gz : Global V z a) (gw : Global V w b) (hdab : d = a * b)
     {U₁ U₂ : Finset I}
     (hU₁ : ActiveGroup V z w b (delta d b) U₁)
@@ -1000,7 +1000,7 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
           V.valuation (w x - w sx) < b → V.valuation (w y - w sy) < b → sx ≠ sy := by
         intro x y sx sy hx hy xy h1 h2 e; subst sy
         rw [V.valuation.map_sub_swap (w y) (w sx)] at h2
-        exact (V.valuation.map_add_lt h1 h2).ne (by rw [sub_add_sub_cancel]; exact no_duplicate_in_active M H hm.le gz gw hU₂ hx hy xy)
+        exact (V.valuation.map_add_lt h1 h2).ne (by rw [sub_add_sub_cancel]; exact no_duplicate_in_active M H hm gz gw hU₂ hx hy xy)
       have hU1_eq : U₁ = {t₁, t₂, t₃} := (Finset.eq_of_subset_of_card_le
         (by intro l hl; simp only [Finset.mem_insert, Finset.mem_singleton] at hl
             rcases hl with rfl | rfl | rfl <;> assumption)
@@ -1039,13 +1039,13 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
     rw [hcardA] at hr; simp only [Finset.mem_insert, Finset.mem_singleton] at hr
     rcases hr with rfl | rfl | rfl
     · exact hne rfl
-    · exact z_active_at_most_one_unmatched H M hm.le gz gw hA hcardA h12 h13 h23 hr1_sep hsep
-    · exact z_active_at_most_one_unmatched H M hm.le gz gw hA (triple_swap_23 hcardA) h13 h12 h23.symm hr1_sep hsep
+    · exact z_active_at_most_one_unmatched H M hm gz gw hA hcardA h12 h13 h23 hr1_sep hsep
+    · exact z_active_at_most_one_unmatched H M hm gz gw hA (triple_swap_23 hcardA) h13 h12 h23.symm hr1_sep hsep
   obtain ⟨s₂, hs₂B, hw2⟩ := hmatch_rk r₂ (by rw [hcardA]; simp) h12.symm
   obtain ⟨s₃, hs₃B, hw3⟩ := hmatch_rk r₃ (by rw [hcardA]; simp) h13.symm
   have hs23 : s₂ ≠ s₃ := fun e => by
     subst s₃; rw [V.valuation.map_sub_swap (w r₃) (w s₂)] at hw3
-    exact (V.valuation.map_add_lt hw2 hw3).ne (by rw [sub_add_sub_cancel]; exact no_duplicate_in_active M H hm.le gz gw hA (by rw [hcardA]; simp) (by rw [hcardA]; simp) h23)
+    exact (V.valuation.map_add_lt hw2 hw3).ne (by rw [sub_add_sub_cancel]; exact no_duplicate_in_active M H hm gz gw hA (by rw [hcardA]; simp) (by rw [hcardA]; simp) h23)
   have hex_s1 : ∃ s₁ ∈ B, s₁ ≠ s₂ ∧ s₁ ≠ s₃ := by
     by_contra! hall
     have hsub : B ⊆ {s₂, s₃} := fun l hl => by
@@ -1087,9 +1087,9 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
   have hAB_zsep : ∀ r ∈ A, ∀ s ∈ B, V.valuation (z r - z s) = a := fun r hr s hs => by
     by_contra hne
     have hlt := (V.valuation.map_sub_le (gz r) (gz s)).lt_of_ne hne
-    have heq := single_active_per_z_fibre M H hm.le gz gw hA hB hr hs hlt
+    have heq := single_active_per_z_fibre M H hm gz gw hA hB hr hs hlt
     exact Finset.disjoint_left.mp hdisj hr (heq ▸ hr)
-  have ⟨hdu1, _, hzr1_a⟩ := z_active_unmatched_eq H M hm.le gz gw hA hcardA h12 h13 h23 hr1_sep
+  have ⟨hdu1, _, hzr1_a⟩ := z_active_unmatched_eq H M hm gz gw hA hcardA h12 h13 h23 hr1_sep
   have ha_eq : d / b = a := by rw [hdab, mul_div_cancel_right₀ _ H.bp.ne']
   rw [ha_eq] at hdu1
   have hδa : delta d b < a := delta_lt_a H M.large
@@ -1127,10 +1127,10 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
       ∃ vk : ℂ, ‖vk‖ ≤ 6 ∧
         V.valuation (CancellingTriple.zNet μ u z rk r₁ ro - constC vk * z r₁) < a := by
     intro rk ro hArot hkr1 hkro hr1o hk5 h15 ho5
-    have hT := active_cancelling_triple M H hm.le gz gw hA hArot hkr1 hkro hr1o
+    have hT := active_cancelling_triple M H hm gz gw hA hArot hkr1 hkro hr1o
     obtain ⟨gi, gj, _, pi, pj, _, lam, vk, _, _, hgi, hgj, _, hpi, hpj, _,
-      _, _, _, _, _, _, hlamn, hprop_i, hprop_j, _, _, _, _, hlead, _, _⟩ := hT.triple_z_forces_prop hm.le
-    obtain ⟨_, v₀, _, hLv₀, _, _, _, _, _, hnorm⟩ := hT.noncollinear_triple hm.le
+      _, _, _, _, _, _, hlamn, hprop_i, hprop_j, _, _, _, _, hlead, _, _⟩ := hT.triple_z_forces_prop hm
+    obtain ⟨_, v₀, _, hLv₀, _, _, _, _, _, hnorm⟩ := hT.noncollinear_triple hm
     have hvk_eq : vk = v₀ := by
       obtain ⟨_, v₁, _, _, _, hLv₁, _, _, _, _⟩ := hT.residue_lifts
       have hv10 : v₁ = v₀ := hLv₁.unique hLv₀ H.hv
@@ -1142,7 +1142,7 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
       have hden_v : V.valuation ((⟨m μ r₁, H.hv _⟩ * gj : V) : K) = 1 := by
         rw [show ((⟨m μ r₁, H.hv _⟩ * gj : V) : K) = m μ r₁ * (gj : K) from rfl,
           map_mul, mval H.hv H.hm, one_mul, hgj, V.valuation.map_div,
-          (hT.triple_z_noncancel hm.le).2.1, map_mul, map_pow,
+          (hT.triple_z_noncancel hm).2.1, map_mul, map_pow,
           hT.scales.2.2.2.1, hT.scales.2.2.2.2.2.2.2.1,
           div_self (mul_pos (pow_pos hT.scales.1 3) hT.scales.2.2.1).ne']
       have hmem : (m μ rk * CancellingTriple.zNet μ u z rk r₁ ro) /
@@ -1192,7 +1192,7 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
       rw [← real_mass]; unfold mass
       simp [show r₁.val < 5 by have := r₁.isLt; have : r₁.val ≠ 5 := fun e => h15 (Fin.ext e); omega]
     have hval_n1 : V.valuation (CancellingTriple.zNet μ u z r₁ ro rk) = a := by
-      have := (z_active_zNet_val H M hm.le gz gw hA (triple_swap_12 hArot) hr1o hkr1.symm hkro.symm).1
+      have := (z_active_zNet_val H M hm gz gw hA (triple_swap_12 hArot) hr1o hkr1.symm hkro.symm).1
       rwa [ha_eq] at this
     have hn1_ne : CancellingTriple.zNet μ u z r₁ ro rk ≠ 0 :=
       V.valuation.pos_iff.mp (H.ap.trans_eq hval_n1.symm)
@@ -1301,7 +1301,7 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
           rw [V.valuation.map_sub_swap (w rk) (w sk)] at hwsk
           have hskl := V.valuation.map_add_lt hwsk hlt
           rw [sub_add_sub_cancel] at hskl
-          exact hskl.ne (no_duplicate_in_active M H hm.le gz gw hB hskB hlB (Finset.mem_erase.mp hl).1.symm)
+          exact hskl.ne (no_duplicate_in_active M H hm gz gw hB hskB hlB (Finset.mem_erase.mp hl).1.symm)
         have hl_nA : l ∉ A := fun h => Finset.disjoint_left.mp hdisj h hlB
         rw [← ha_eq]; exact z_active_ext_z_lt H M hA (by rw [hArot]; simp) hl_nA hwl
     have hcube : V.valuation (m μ sk * u rk sk ^ 3 - constC ((1 - vk) / (D : ℂ))) < 1 := by
@@ -1347,11 +1347,11 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
       rcases hr with h | h | h
       · rw [h]; exact hr1_sep s (fun hm => Finset.disjoint_left.mp hdisj hm hs)
       · have hsne : s ≠ s₂ := fun e => hn2 ⟨h, e⟩
-        have hss : V.valuation (w s₂ - w s) = b := no_duplicate_in_active M H hm.le gz gw hB hs₂B hs hsne.symm
+        have hss : V.valuation (w s₂ - w s) = b := no_duplicate_in_active M H hm gz gw hB hs₂B hs hsne.symm
         rw [h, show w r₂ - w s = (w r₂ - w s₂) + (w s₂ - w s) by ring,
           V.valuation.map_add_eq_of_lt_right (hw2.trans_eq hss.symm), hss]
       · have hsne : s ≠ s₃ := fun e => hn3 ⟨h, e⟩
-        have hss : V.valuation (w s₃ - w s) = b := no_duplicate_in_active M H hm.le gz gw hB hs₃B hs hsne.symm
+        have hss : V.valuation (w s₃ - w s) = b := no_duplicate_in_active M H hm gz gw hB hs₃B hs hsne.symm
         rw [h, show w r₃ - w s = (w r₃ - w s₃) + (w s₃ - w s) by ring,
           V.valuation.map_add_eq_of_lt_right (hw3.trans_eq hss.symm), hss]
     exact small_inv_of_sep H hzr hwr
@@ -1412,7 +1412,7 @@ private lemma parallel_two_fibres_impossible (H : Window μ c u z w V a b)
 /-! ### Part 4: Single `z`-triple, no `w`-triple -/
 
 private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
-    (M : Major V u z w a b d Finset.univ i₁ j₁) (hm : 1 < μ)
+    (M : Major V u z w a b d Finset.univ i₁ j₁) (hm : 1 ≤ μ)
     (gz : Global V z a) (gw : Global V w b) (hdab : d = a * b)
     {U₁ : Finset I} (hU₁ : ActiveGroup V z w b (delta d b) U₁) (hc1 : U₁.card = 3)
     (hno_z2 : ∀ U, ActiveGroup V z w b (delta d b) U → U = U₁)
@@ -1425,7 +1425,7 @@ private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
     have hact : ActiveGroup V z w b (delta d b) Ux :=
       ⟨⟨x, rfl⟩, x, self_mem_zGroup x, y, mem_zGroup.mpr (by rwa [V.valuation.map_sub_swap]), hxy⟩
     exact hx (hno_z2 Ux hact ▸ self_mem_zGroup x)
-  have ⟨hA_match, hA_out⟩ := w_fibre_z_sum_eq H M hm.le gz gw hdab hU₁ hno_out
+  have ⟨hA_match, hA_out⟩ := w_fibre_z_sum_eq H M hm gz gw hdab hU₁ hno_out
   have hda_eq : d / a = b := by rw [hdab, mul_div_cancel_left₀ _ H.ap.ne']
   have hno_w_pair : ∀ x y : I, V.valuation (z x - z y) = a → V.valuation (force u w x y) < b := by
     intro x y hxy
@@ -1471,12 +1471,12 @@ private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
   have hZ0_le5 : Z₀.card ≤ 5 := z_fibre_card_le_five' H r₁
   have hZ0c_le3 : Z₀ᶜ.card ≤ 3 :=
     (Finset.card_le_card (Finset.compl_subset_compl.mpr hU1_Z0)).trans_eq (card_three_split hc1)
-  have hT := active_cancelling_triple M H hm.le gz gw hU₁ hcard1 h12 h13 h23
+  have hT := active_cancelling_triple M H hm gz gw hU₁ hcard1 h12 h13 h23
   have ha_eq : d / b = a := by rw [hdab, mul_div_cancel_right₀ _ H.bp.ne']
   have hA1 := hA_match hcard1 h12 h13 h23
   have hA2 := hA_match (triple_swap_12 hcard1) h23 h12.symm h13.symm
   have hA3 := hA_match (triple_swap_13 hcard1) h13.symm h23.symm h12
-  have hnet_vals := z_active_zNet_val H M hm.le gz gw hU₁ hcard1 h12 h13 h23
+  have hnet_vals := z_active_zNet_val H M hm gz gw hU₁ hcard1 h12 h13 h23
   rw [ha_eq] at hnet_vals
   -- Helper: no two distinct w-fibres of U₁ can both have real ratio A_{W_α} / z_t!
   have hno_two_real : ∀ (x y o : I) (hxU : U₁ = {x, y, o}) (hxy : x ≠ y) (hxo : x ≠ o) (hyo : y ≠ o)
@@ -1486,13 +1486,13 @@ private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
       V.valuation ((∑ l ∈ Finset.univ.filter (fun l => V.valuation (w l - w y) < b), m μ l * z l) -
         realK cy * z t) < a → False := by
     intro x y o hxU hxy hxo hyo t ht cx cy hcx hcy
-    have hTx := active_cancelling_triple M H hm.le gz gw hU₁ hxU hxy hxo hyo
+    have hTx := active_cancelling_triple M H hm gz gw hU₁ hxU hxy hxo hyo
     obtain ⟨_, _, _, _, _, _, _, rxy, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-      _, _, _, hrim, _, _, hlead, _, _⟩ := hTx.triple_z_forces_prop hm.le
+      _, _, _, hrim, _, _, hlead, _, _⟩ := hTx.triple_z_forces_prop hm
     have hAx := hA_match hxU hxy hxo hyo
     have hAy := hA_match (triple_swap_12 hxU) hyo hxy.symm hxo.symm
-    have hnx := (z_active_zNet_val H M hm.le gz gw hU₁ hxU hxy hxo hyo).1
-    have hny := (z_active_zNet_val H M hm.le gz gw hU₁ hxU hxy hxo hyo).2.1
+    have hnx := (z_active_zNet_val H M hm gz gw hU₁ hxU hxy hxo hyo).1
+    have hny := (z_active_zNet_val H M hm gz gw hU₁ hxU hxy hxo hyo).2.1
     rw [ha_eq] at hnx hny
     have hnx_cl : V.valuation (m μ x * CancellingTriple.zNet μ u z x y o - realK cx * z t) < a := by
       have : m μ x * CancellingTriple.zNet μ u z x y o - realK cx * z t =
@@ -1695,13 +1695,13 @@ private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
           · exact ⟨r₁, r₂, r₃, hcard1, h12, h13, h23, h1, h2⟩
           · have h3 : V.valuation (w r₃) = b := (gw r₃).antisymm (le_of_not_gt fun hlt =>
               (V.valuation.map_sub_lt ((gw r₂).lt_of_ne h2) hlt).ne
-                (no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h23))
+                (no_duplicate_in_active M H hm gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h23))
             exact ⟨r₁, r₃, r₂, triple_swap_23 hcard1, h13, h12, h23.symm, h1, h3⟩
         · have h1lt := (gw r₁).lt_of_ne h1
           have h2 : V.valuation (w r₂) = b := (gw r₂).antisymm (le_of_not_gt fun hlt =>
-            (V.valuation.map_sub_lt h1lt hlt).ne (no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h12))
+            (V.valuation.map_sub_lt h1lt hlt).ne (no_duplicate_in_active M H hm gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h12))
           have h3 : V.valuation (w r₃) = b := (gw r₃).antisymm (le_of_not_gt fun hlt =>
-            (V.valuation.map_sub_lt h1lt hlt).ne (no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h13))
+            (V.valuation.map_sub_lt h1lt hlt).ne (no_duplicate_in_active M H hm gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h13))
           exact ⟨r₂, r₃, r₁, triple_swap_12 hcard1, h23, h12.symm, h13.symm, h2, h3⟩
       obtain ⟨x, y, o, hxU, hxy, hxo, hyo, hwx, hwy⟩ := hpair_b
       have hzr1a := hzr1_eq x (by rw [hxU]; simp) hwx
@@ -1768,20 +1768,20 @@ private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
         by_cases h1 : V.valuation (w r₁) = b
         · by_cases h2 : V.valuation (w r₂) = b
           · have ⟨u1, u2⟩ := hpair_unm r₁ r₂ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h1 h2
-            exact z_active_at_most_one_unmatched H M hm.le gz gw hU₁ hcard1 h12 h13 h23 u1 u2
+            exact z_active_at_most_one_unmatched H M hm gz gw hU₁ hcard1 h12 h13 h23 u1 u2
           · have h3 : V.valuation (w r₃) = b := (gw r₃).antisymm (le_of_not_gt fun hlt =>
               (V.valuation.map_sub_lt ((gw r₂).lt_of_ne h2) hlt).ne
-                (no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h23))
+                (no_duplicate_in_active M H hm gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h23))
             have ⟨u1, u3⟩ := hpair_unm r₁ r₃ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h1 h3
-            exact z_active_at_most_one_unmatched H M hm.le gz gw hU₁ (triple_swap_23 hcard1) h13 h12 h23.symm u1 u3
+            exact z_active_at_most_one_unmatched H M hm gz gw hU₁ (triple_swap_23 hcard1) h13 h12 h23.symm u1 u3
         · have h2 : V.valuation (w r₂) = b := (gw r₂).antisymm (le_of_not_gt fun hlt =>
             (V.valuation.map_sub_lt ((gw r₁).lt_of_ne h1) hlt).ne
-              (no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h12))
+              (no_duplicate_in_active M H hm gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h12))
           have h3 : V.valuation (w r₃) = b := (gw r₃).antisymm (le_of_not_gt fun hlt =>
             (V.valuation.map_sub_lt ((gw r₁).lt_of_ne h1) hlt).ne
-              (no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h13))
+              (no_duplicate_in_active M H hm gz gw hU₁ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h13))
           have ⟨u2, u3⟩ := hpair_unm r₂ r₃ (by rw [hcard1]; simp) (by rw [hcard1]; simp) h2 h3
-          exact z_active_at_most_one_unmatched H M hm.le gz gw hU₁ (triple_swap_12 hcard1) h23 h12.symm h13.symm u2 u3
+          exact z_active_at_most_one_unmatched H M hm gz gw hU₁ (triple_swap_12 hcard1) h23 h12.symm h13.symm u2 u3
       have hwq_eq : V.valuation (w q) = b := by
         have hmt_w : V.valuation (m μ t' * w t') = b := by rw [map_mul, mval H.hv H.hm, one_mul, hwt'_eq]
         have := V.valuation.map_sub_eq_of_lt_right (x := m μ t' * w t' + m μ q * w q) (y := m μ t' * w t')
@@ -1864,8 +1864,8 @@ private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
         (by rw [Finset.card_insert_of_notMem (by simp [hst_ne, hsq_ne]),
               Finset.card_pair htq_ne, hc1])).symm
       -- Cyclic ratio of CancellingTriple rs rt rq equals real -(m_q / m_t + 1), contradicting im ≠ 0!
-      have hTperm := active_cancelling_triple M H hm.le gz gw hU₁ hU1_perm hst_ne hsq_ne htq_ne
-      obtain ⟨_, v₀, _, hLv, _, hvim, _, _, _, _⟩ := hTperm.noncollinear_triple hm.le
+      have hTperm := active_cancelling_triple M H hm gz gw hU₁ hU1_perm hst_ne hsq_ne htq_ne
+      obtain ⟨_, v₀, _, hLv, _, hvim, _, _, _, _⟩ := hTperm.noncollinear_triple hm
       have hwrs_lt : V.valuation (w rs) < b := by
         rw [V.valuation.map_sub_swap] at hwrs
         simpa only [sub_add_cancel] using V.valuation.map_add_lt hwrs hws'_lt
@@ -1895,7 +1895,7 @@ private lemma single_z_triple_impossible (H : Window μ c u z w V a b)
           hwt_rel
       let rc : ℝ := -(mass μ q / mass μ t' + 1)
       have hdiv_cl : V.valuation ((w rt - w rq) / (w rq - w rs) - constC (rc : ℂ)) < 1 := by
-        have hwrqrs : V.valuation (w rq - w rs) = b := no_duplicate_in_active M H hm.le gz gw hU₁ hrqU hrsU hsq_ne.symm
+        have hwrqrs : V.valuation (w rq - w rs) = b := no_duplicate_in_active M H hm gz gw hU₁ hrqU hrsU hsq_ne.symm
         have hrew : (w rt - w rq) / (w rq - w rs) - constC (rc : ℂ) =
             ((w rt - w rq) - realK rc * w q - realK rc * ((w rq - w rs) - w q)) / (w rq - w rs) := by
           have hne : w rq - w rs ≠ 0 := V.valuation.pos_iff.mp (H.bp.trans_eq hwrqrs.symm)
@@ -2162,7 +2162,7 @@ private lemma zNet_ratio_lead {μ' c' : ℝ} {z' w' : Point} {c₁ c₂ c₃ : I
 
 private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
     (hlow : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
-    (M : Major V u z w a b d Finset.univ i₁ j₁) (hm : 1 < μ)
+    (M : Major V u z w a b d Finset.univ i₁ j₁) (hm : 1 ≤ μ)
     (gz : Global V z a) (gw : Global V w b) (hdab : d = a * b)
     {U₁ U₂ : Finset I}
     (hU₁ : ActiveGroup V z w b (delta d b) U₁)
@@ -2176,13 +2176,13 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
   have hU2_zsep : ∀ p ∈ U₂, ∀ q ∈ U₂, p ≠ q → V.valuation (z p - z q) = a := by
     intro p hp q hq pq
     obtain ⟨x, hx, y, hy, hxy⟩ := hU₂.2
-    exact no_duplicate_in_active (hM'_of x hx y hy hxy) H.swap hm.le gw gz hU₂ hp hq pq
+    exact no_duplicate_in_active (hM'_of x hx y hy hxy) H.swap hm gw gz hU₂ hp hq pq
   -- (U₁ ∩ U₂).card ≤ 1!
   have hinter_le1 : (U₁ ∩ U₂).card ≤ 1 := by
     refine Finset.card_le_one.mpr fun p hp q hq => ?_
     by_contra pq
     have hw_eq : V.valuation (w p - w q) = b :=
-      no_duplicate_in_active M H hm.le gz gw hU₁ (Finset.mem_inter.mp hp).1 (Finset.mem_inter.mp hq).1 pq
+      no_duplicate_in_active M H hm gz gw hU₁ (Finset.mem_inter.mp hp).1 (Finset.mem_inter.mp hq).1 pq
     have hw_lt : V.valuation (w p - w q) < b :=
       (hU₂.close (Finset.mem_inter.mp hp).2 (Finset.mem_inter.mp hq).2).trans_lt hδwa
     exact hw_lt.ne hw_eq
@@ -2203,7 +2203,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
       rw [V.valuation.map_sub_swap] at h2
       have hlt := V.valuation.map_add_lt h1 h2
       rw [sub_add_sub_cancel] at hlt
-      have h1' := no_duplicate_in_active M H hm.le gz gw hU₁ hx hy xy; exact hlt.ne h1'
+      have h1' := no_duplicate_in_active M H hm gz gw hU₁ hx hy xy; exact hlt.ne h1'
     have hunm_of : ∀ r ∈ U₁, V.valuation (w r - w s₀) = b → ∀ l ∉ U₁, V.valuation (w r - w l) = b := by
       intro r _ hwr l hl
       have hl2 : l ∈ U₂ := hU1c_eq ▸ Finset.mem_compl.mpr hl
@@ -2215,16 +2215,16 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
         (le_of_not_gt fun hlt => hmatch_at_most_one r₁ (by rw [hcard1]; simp) r₂ (by rw [hcard1]; simp) h12 h1 hlt)
       have h3 : V.valuation (w r₃ - w s₀) = b := (V.valuation.map_sub_le (gw r₃) (gw s₀)).antisymm
         (le_of_not_gt fun hlt => hmatch_at_most_one r₁ (by rw [hcard1]; simp) r₃ (by rw [hcard1]; simp) h13 h1 hlt)
-      exact z_active_at_most_one_unmatched H M hm.le gz gw hU₁ (triple_swap_12 hcard1) h23 h12.symm h13.symm
+      exact z_active_at_most_one_unmatched H M hm gz gw hU₁ (triple_swap_12 hcard1) h23 h12.symm h13.symm
         (hunm_of r₂ (by rw [hcard1]; simp) h2) (hunm_of r₃ (by rw [hcard1]; simp) h3)
     · have h1b := (V.valuation.map_sub_le (gw r₁) (gw s₀)).antisymm (le_of_not_gt h1)
       by_cases h2 : V.valuation (w r₂ - w s₀) < b
       · have h3 : V.valuation (w r₃ - w s₀) = b := (V.valuation.map_sub_le (gw r₃) (gw s₀)).antisymm
           (le_of_not_gt fun hlt => hmatch_at_most_one r₂ (by rw [hcard1]; simp) r₃ (by rw [hcard1]; simp) h23 h2 hlt)
-        exact z_active_at_most_one_unmatched H M hm.le gz gw hU₁ (triple_swap_23 hcard1) h13 h12 h23.symm
+        exact z_active_at_most_one_unmatched H M hm gz gw hU₁ (triple_swap_23 hcard1) h13 h12 h23.symm
           (hunm_of r₁ (by rw [hcard1]; simp) h1b) (hunm_of r₃ (by rw [hcard1]; simp) h3)
       · have h2b := (V.valuation.map_sub_le (gw r₂) (gw s₀)).antisymm (le_of_not_gt h2)
-        exact z_active_at_most_one_unmatched H M hm.le gz gw hU₁ hcard1 h12 h13 h23
+        exact z_active_at_most_one_unmatched H M hm gz gw hU₁ hcard1 h12 h13 h23
           (hunm_of r₁ (by rw [hcard1]; simp) h1b) (hunm_of r₂ (by rw [hcard1]; simp) h2b)
   -- Hence U₁ ∩ U₂ = {o}, U₁ = {o, x₁, x₂}, U₂ = {o, y₁, y₂}, and unique F ∉ U₁ ∪ U₂!
   have hinter1 : (U₁ ∩ U₂).card = 1 := le_antisymm hinter_le1 hinter_pos
@@ -2289,7 +2289,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
       have hxU : x ∈ U₁ := by rw [hU1_eq]; simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢; exact Or.inr hx
       have hyU : y ∈ U₂ := by rw [hU2_eq]; simp only [Finset.mem_insert, Finset.mem_singleton] at hy ⊢; exact Or.inr hy
       have hxo : x ≠ o := by simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl; exact hox1.symm; exact hox2.symm
-      have hxo_w := no_duplicate_in_active M H hm.le gz gw hU₁ hxU ho1 hxo
+      have hxo_w := no_duplicate_in_active M H hm gz gw hU₁ hxU ho1 hxo
       have hyo_w : V.valuation (w y - w o) < b := (hU₂.close hyU ho2).trans_lt hδwa
       rw [show w x - w y = (w x - w o) - (w y - w o) by ring,
         V.valuation.map_sub_eq_of_lt_left (hyo_w.trans_eq hxo_w.symm), hxo_w]
@@ -2297,7 +2297,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
     · have h2 : V.valuation (w x₂ - w f₀) = b := by
         by_contra hne; have hlt := (V.valuation.map_sub_le (gw x₂) (gw f₀)).lt_of_ne hne
         have hlt' := V.valuation.map_add_lt hlt h1; rw [sub_add_sub_cancel] at hlt'
-        have h1' := no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hU1_eq]; simp) (by rw [hU1_eq]; simp) hx12.symm; exact hlt'.ne h1'
+        have h1' := no_duplicate_in_active M H hm gz gw hU₁ (by rw [hU1_eq]; simp) (by rw [hU1_eq]; simp) hx12.symm; exact hlt'.ne h1'
       refine ⟨x₂, x₁, hox2, hox1, hx12.symm, triple_swap_23 hU1_eq, h1, fun l hl => ?_⟩
       have : l ∈ ({y₁, y₂, f₀} : Finset I) := hU1c_eq ▸ Finset.mem_compl.mpr hl
       simp only [Finset.mem_insert, Finset.mem_singleton] at this
@@ -2317,7 +2317,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
         · rw [h]; exact h1b
       · have h2b : V.valuation (w x₂ - w f₀) = b := (V.valuation.map_sub_le (gw x₂) (gw f₀)).antisymm
           (le_of_not_gt fun h => h2 (by rwa [V.valuation.map_sub_swap]))
-        exact (z_active_at_most_one_unmatched H M hm.le gz gw hU₁ (triple_swap_12 hU1_eq) hx12 hox1.symm hox2.symm
+        exact (z_active_at_most_one_unmatched H M hm gz gw hU₁ (triple_swap_12 hU1_eq) hx12 hox1.symm hox2.symm
           (fun l hl => by
             have : l ∈ ({y₁, y₂, f₀} : Finset I) := hU1c_eq ▸ Finset.mem_compl.mpr hl
             simp only [Finset.mem_insert, Finset.mem_singleton] at this
@@ -2368,7 +2368,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
         · rw [h]; exact h1a
       · have h2a : V.valuation (z y₂ - z f₀) = a := (V.valuation.map_sub_le (gz y₂) (gz f₀)).antisymm
           (le_of_not_gt fun h => h2 (by rwa [V.valuation.map_sub_swap]))
-        exact (z_active_at_most_one_unmatched H.swap M' hm.le gw gz hU₂ (triple_swap_12 hU2_eq) hy12 hoy1.symm hoy2.symm
+        exact (z_active_at_most_one_unmatched H.swap M' hm gw gz hU₂ (triple_swap_12 hU2_eq) hy12 hoy1.symm hoy2.symm
           (fun l hl => by
             have : l ∈ ({x₁, x₂, f₀} : Finset I) := hU2c_eq ▸ Finset.mem_compl.mpr hl
             simp only [Finset.mem_insert, Finset.mem_singleton] at this
@@ -2419,13 +2419,13 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
     hM'_of o ho2 i' (by rw [hU2_oij]; simp) (hU2_zsep o ho2 i' (by rw [hU2_oij]; simp) hoi')
   -- C = z o has V = a, E = w o has V = b (from unmatched i ∈ U₁ and i' ∈ U₂)!
   have hzi_a : V.valuation (z i) = a :=
-    (z_active_unmatched_eq H M hm.le gz gw hU₁ (triple_swap_12 hU1_oij) hij hoi.symm hoj.symm hi_unm).2.2
+    (z_active_unmatched_eq H M hm gz gw hU₁ (triple_swap_12 hU1_oij) hij hoi.symm hoj.symm hi_unm).2.2
   have hzo_a : V.valuation (z o) = a := by
     have := V.valuation.map_add_eq_of_lt_right (x := z o - z i) (y := z i)
       (by rw [hzi_a]; exact (hU₁.close ho1 (by rw [hU1_oij]; simp)).trans_lt hδzb)
     rwa [sub_add_cancel, hzi_a] at this
   have hwip_b : V.valuation (w i') = b :=
-    (z_active_unmatched_eq H.swap hM' hm.le gw gz hU₂ (triple_swap_12 hU2_oij) hij' hoi'.symm hoj'.symm hip_unm).2.2
+    (z_active_unmatched_eq H.swap hM' hm gw gz hU₂ (triple_swap_12 hU2_oij) hij' hoi'.symm hoj'.symm hip_unm).2.2
   have hwo_b : V.valuation (w o) = b := by
     have := V.valuation.map_add_eq_of_lt_right (x := w o - w i') (y := w i')
       (by rw [hwip_b]; exact (hU₂.close ho2 (by rw [hU2_oij]; simp)).trans_lt hδwa)
@@ -2437,7 +2437,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
     rw [show z r - z s = (z r - z o) + (z o - z s) by ring,
       V.valuation.map_add_eq_of_lt_right (hro_z.trans_eq hso_z.symm), hso_z]
   have hw_U1_U2 : ∀ r ∈ U₁, r ≠ o → ∀ s ∈ U₂, V.valuation (w r - w s) = b := fun r hr hro s hs => by
-    have hro_w := no_duplicate_in_active M H hm.le gz gw hU₁ hr ho1 hro
+    have hro_w := no_duplicate_in_active M H hm gz gw hU₁ hr ho1 hro
     have hso_w : V.valuation (w s - w o) < b := (hU₂.close hs ho2).trans_lt hδwa
     rw [show w r - w s = (w r - w o) - (w s - w o) by ring,
       V.valuation.map_sub_eq_of_lt_left (hso_w.trans_eq hro_w.symm), hro_w]
@@ -2450,7 +2450,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
     rw [show z f₀ - z r = (z f₀ - z o) - (z r - z o) by ring,
       V.valuation.map_sub_eq_of_lt_left (hro.trans_eq h1.symm), h1]
   have hw_f_U2 : ∀ s ∈ U₂, V.valuation (w f₀ - w s) = b := fun s hs => by
-    have hjo := no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hU1_oij]; simp) ho1 hoj.symm
+    have hjo := no_duplicate_in_active M H hm gz gw hU₁ (by rw [hU1_oij]; simp) ho1 hoj.symm
     have hso : V.valuation (w s - w o) < b := (hU₂.close hs ho2).trans_lt hδwa
     have h1 : V.valuation (w f₀ - w o) = b := by
       rw [show w f₀ - w o = (w f₀ - w j) + (w j - w o) by ring,
@@ -2462,7 +2462,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
     rw [show z f₀ - z i' = (z f₀ - z j') + (z j' - z i') by ring,
       V.valuation.map_add_eq_of_lt_right (hzfjp.trans_eq h.symm), h]
   have hw_f_i : V.valuation (w f₀ - w i) = b := by
-    have h := no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij.symm
+    have h := no_duplicate_in_active M H hm gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij.symm
     rw [show w f₀ - w i = (w f₀ - w j) + (w j - w i) by ring,
       V.valuation.map_add_eq_of_lt_right (hwfj.trans_eq h.symm), h]
   -- No pair in U₁ᶜ = {i', j', f₀} lies in a z-ActiveGroup (and symmetrically for U₂ᶜ)!
@@ -2494,7 +2494,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
           · exact hnot.1 h
           · exact hnot.2 h
       have hle2 : Uf.card ≤ 2 := (Finset.card_le_card hsub).trans_eq (Finset.card_pair hne_f_jp.symm)
-      have hge3 := active_card_ge_three M H hm.le gz gw hact
+      have hge3 := active_card_ge_three M H hm gz gw hact
       omega
     intro x hx y hy hxy
     have hx' : x ∈ ({i', j', f₀} : Finset I) := hU1c_oij ▸ Finset.mem_compl.mpr hx
@@ -2535,11 +2535,11 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
         · have h1 : l ∈ ({i, j, f₀} : Finset I) := hU2c_oij ▸ Finset.mem_compl.mpr h2
           simp only [Finset.mem_insert, Finset.mem_singleton] at h1
           rcases h1 with h | h | h
-          · rw [h] at hlw; exact hlw.ne (no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij)
+          · rw [h] at hlw; exact hlw.ne (no_duplicate_in_active M H hm gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij)
           · exact hnot.1 h
           · exact hnot.2 h
       have hle2 : Uf.card ≤ 2 := (Finset.card_le_card hsub).trans_eq (Finset.card_pair hne_f_j.symm)
-      have hge3 := active_card_ge_three hM' H.swap hm.le gw gz hact
+      have hge3 := active_card_ge_three hM' H.swap hm gw gz hact
       omega
     intro x hx y hy hxy
     have hx' : x ∈ ({i, j, f₀} : Finset I) := hU2c_oij ▸ Finset.mem_compl.mpr hx
@@ -2547,25 +2547,25 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx' hy'
     rcases hx' with h1 | h1 | h1 <;> rcases hy' with h2 | h2 | h2 <;> rw [h1, h2] at hxy ⊢
     · simp at hxy; exact (H.ap.ne hxy).elim
-    · rw [no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij]; exact hδwa
+    · rw [no_duplicate_in_active M H hm gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij]; exact hδwa
     · rw [V.valuation.map_sub_swap, hw_f_i]; exact hδwa
-    · rw [no_duplicate_in_active M H hm.le gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij.symm]; exact hδwa
+    · rw [no_duplicate_in_active M H hm gz gw hU₁ (by rw [hU1_oij]; simp) (by rw [hU1_oij]; simp) hij.symm]; exact hδwa
     · simp at hxy; exact (H.ap.ne hxy).elim
     · exact hkill_fj (.inl ⟨rfl, rfl⟩) hxy
     · rw [hw_f_i]; exact hδwa
     · exact hkill_fj (.inr ⟨rfl, rfl⟩) hxy
     · simp at hxy; exact (H.ap.ne hxy).elim
   -- Extract δ_x = X/C - 1 and δ_y = Y/E - 1 in ℂ via v_x, v_y from noncollinear_triple!
-  have hTx := active_cancelling_triple M H hm.le gz gw hU₁
+  have hTx := active_cancelling_triple M H hm gz gw hU₁
     (by rw [hU1_oij]; ext l; simp [or_comm, or_left_comm]) hij.symm hoj.symm hoi.symm
-  have hTy := active_cancelling_triple hM' H.swap hm.le gw gz hU₂
+  have hTy := active_cancelling_triple hM' H.swap hm gw gz hU₂
     (by rw [hU2_oij]; ext l; simp [or_comm, or_left_comm]) hij'.symm hoj'.symm hoi'.symm
-  obtain ⟨_, vx, _, hLx, _, _, _, _, harg_x, hnorm_x⟩ := hTx.noncollinear_triple hm.le
-  obtain ⟨_, vy, _, hLy, _, _, _, _, harg_y, hnorm_y⟩ := hTy.noncollinear_triple hm.le
+  obtain ⟨_, vx, _, hLx, _, _, _, _, harg_x, hnorm_x⟩ := hTx.noncollinear_triple hm
+  obtain ⟨_, vy, _, hLy, _, _, _, _, harg_y, hnorm_y⟩ := hTy.noncollinear_triple hm
   have hlead_x : Lead V ((m μ j * CancellingTriple.zNet μ u z j i o) /
-      (m μ i * CancellingTriple.zNet μ u z i o j)) vx := zNet_ratio_lead hTx hLx hm.le
+      (m μ i * CancellingTriple.zNet μ u z i o j)) vx := zNet_ratio_lead hTx hLx hm
   have hlead_y : Lead V ((m μ j' * CancellingTriple.zNet μ u w j' i' o) /
-      (m μ i' * CancellingTriple.zNet μ u w i' o j')) vy := zNet_ratio_lead hTy hLy hm.le
+      (m μ i' * CancellingTriple.zNet μ u w i' o j')) vy := zNet_ratio_lead hTy hLy hm
   let δx : ℂ := ((mass μ i : ℂ) * vx - (mass μ j : ℂ)) / (mass μ f₀ : ℂ) - 1
   let δy : ℂ := ((mass μ i' : ℂ) * vy - (mass μ j' : ℂ)) / (mass μ f₀ : ℂ) - 1
   have hmf_pos : 0 < mass μ f₀ := mass_pos_of_pos H.hm f₀
@@ -2581,15 +2581,15 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
   -- Show z f₀ / z o ≈ 1 + δx and w f₀ / w o ≈ 1 + δy!
   have ha_eq : d / b = a := by rw [hdab, mul_div_cancel_right₀ _ H.bp.ne']
   have hb_eq : d / a = b := by rw [hdab, mul_div_cancel_left₀ _ H.ap.ne']
-  have ⟨hAx_match, _⟩ := w_fibre_z_sum_eq H M hm.le gz gw hdab hU₁ hno_out_x
-  have ⟨hAy_match, _⟩ := w_fibre_z_sum_eq H.swap hM' hm.le gw gz (hdab.trans (mul_comm a b)) hU₂ hno_out_y
+  have ⟨hAx_match, _⟩ := w_fibre_z_sum_eq H M hm gz gw hdab hU₁ hno_out_x
+  have ⟨hAy_match, _⟩ := w_fibre_z_sum_eq H.swap hM' hm gw gz (hdab.trans (mul_comm a b)) hU₂ hno_out_y
   have hfx_cl : V.valuation (z f₀ - constC (1 + δx) * z o) < a := by
     have hWj_eq : (Finset.univ.filter fun l => V.valuation (w l - w j) < b) = {j, f₀} :=
       Finset.Subset.antisymm (by
         intro l hl; have hlw := (Finset.mem_filter.mp hl).2
         by_contra hnot; simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hnot
         by_cases h1 : l ∈ U₁
-        · exact hlw.ne (no_duplicate_in_active M H hm.le gz gw hU₁ h1 (by rw [hU1_oij]; simp) (fun e => hnot.1 e))
+        · exact hlw.ne (no_duplicate_in_active M H hm gz gw hU₁ h1 (by rw [hU1_oij]; simp) (fun e => hnot.1 e))
         · have h2 : l ∈ ({i', j', f₀} : Finset I) := hU1c_oij ▸ Finset.mem_compl.mpr h1
           simp only [Finset.mem_insert, Finset.mem_singleton] at h2
           rcases h2 with h | h | h
@@ -2607,7 +2607,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
         fun l hl => by
           by_contra hne
           by_cases h1 : l ∈ U₁
-          · exact (Finset.mem_filter.mp hl).2.ne (no_duplicate_in_active M H hm.le gz gw hU₁ h1 (by rw [hU1_oij]; simp) hne)
+          · exact (Finset.mem_filter.mp hl).2.ne (no_duplicate_in_active M H hm gz gw hU₁ h1 (by rw [hU1_oij]; simp) hne)
           · have := hi_unm l h1; rw [V.valuation.map_sub_swap] at this
             exact (Finset.mem_filter.mp hl).2.ne this⟩
     have hAj := hAx_match (by rw [hU1_oij]; ext l; simp [or_comm, or_left_comm]) hij.symm hoj.symm hoi.symm
@@ -2619,7 +2619,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
       have hnet_cl : V.valuation (m μ j * CancellingTriple.zNet μ u z j i o -
           constC vx * (m μ i * CancellingTriple.zNet μ u z i o j)) < a := by
         have hden_val : V.valuation (m μ i * CancellingTriple.zNet μ u z i o j) = a := by
-          have := (z_active_zNet_val H M hm.le gz gw hU₁ (triple_swap_12 hU1_oij) hij hoi.symm hoj.symm).1
+          have := (z_active_zNet_val H M hm gz gw hU₁ (triple_swap_12 hU1_oij) hij hoi.symm hoj.symm).1
           rw [ha_eq] at this
           rw [map_mul, mval H.hv H.hm, one_mul, show CancellingTriple.zNet μ u z i o j = CancellingTriple.zNet μ u z i j o by unfold CancellingTriple.zNet; ring, this]
         have hden_ne : m μ i * CancellingTriple.zNet μ u z i o j ≠ 0 := V.valuation.pos_iff.mp (H.ap.trans_eq hden_val.symm)
@@ -2691,7 +2691,7 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
       have hnet_cl : V.valuation (m μ j' * CancellingTriple.zNet μ u w j' i' o -
           constC vy * (m μ i' * CancellingTriple.zNet μ u w i' o j')) < b := by
         have hden_val : V.valuation (m μ i' * CancellingTriple.zNet μ u w i' o j') = b := by
-          have := (z_active_zNet_val H.swap hM' hm.le gw gz hU₂ (triple_swap_12 hU2_oij) hij' hoi'.symm hoj'.symm).1
+          have := (z_active_zNet_val H.swap hM' hm gw gz hU₂ (triple_swap_12 hU2_oij) hij' hoi'.symm hoj'.symm).1
           rw [hb_eq] at this
           rw [map_mul, mval H.hv H.hm, one_mul,
             show CancellingTriple.zNet μ u w i' o j' = CancellingTriple.zNet μ u w i' j' o by unfold CancellingTriple.zNet; ring, this]
@@ -3090,14 +3090,18 @@ private lemma transverse_triples_impossible (H : Window μ c u z w V a b)
 
 /-! ### Part 6: Top-level assembly theorems -/
 
-/-- No configuration with `1 < μ` and `(5*(2+μ))^3 < (5+μ)*c^3` can have all active
-groups (in both `z` and `w` orientations) of size 3. -/
-theorem no_all_size_three_active_groups (H : Window μ c u z w V a b)
-    (hlow : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3) (hm : 1 < μ)
+/-- General size-3 active-group exclusion for `1 ≤ μ`, parameterized by a handler `hpar3`
+ruling out two parallel size-3 active `z`-groups sharing all 3 `w`-fibres. -/
+theorem no_all_size_three_active_groups_ge_one (H : Window μ c u z w V a b)
+    (hlow : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3) (hm : 1 ≤ μ)
     (gz : Global V z a) (gw : Global V w b)
     (M : Major V u z w a b d Finset.univ i₁ j₁)
     (hsz : ∀ U, ActiveGroup V z w b (delta d b) U → U.card = 3)
-    (hsw : ∀ U, ActiveGroup V w z a (delta d a) U → U.card = 3) : False := by
+    (hsw : ∀ U, ActiveGroup V w z a (delta d a) U → U.card = 3)
+    (hpar3 : ∀ {U₁ U₂ : Finset I},
+      ActiveGroup V z w b (delta d b) U₁ → ActiveGroup V z w b (delta d b) U₂ →
+      Disjoint U₁ U₂ → U₁ ∪ U₂ = Finset.univ → U₁.card = 3 → U₂.card = 3 →
+      (∀ r ∈ U₁, ∃ s ∈ U₂, V.valuation (w r - w s) < b) → False) : False := by
   let U₁ := zGroup V z (delta d b) i₁
   have hU₁ : ActiveGroup V z w b (delta d b) U₁ := M.active_group_exists H
   have hc1 : U₁.card = 3 := hsz U₁ hU₁
@@ -3105,8 +3109,8 @@ theorem no_all_size_three_active_groups (H : Window μ c u z w V a b)
   have hdab : d = a * b := by
     rcases M.large.eq_or_lt with heq | hgt
     · exact heq.symm
-    · obtain ⟨U₂, hU₂, hdisj, huniv, hmatch⟩ := two_z_triples_of_d_gt H M hm.le gz gw hgt hU₁ hsz
-      exact (parallel_three_fibres_impossible H M hm gz gw hU₁ hU₂ hdisj huniv hc1 (hsz U₂ hU₂) hmatch).elim
+    · obtain ⟨U₂, hU₂, hdisj, huniv, hmatch⟩ := two_z_triples_of_d_gt H M hm gz gw hgt hU₁ hsz
+      exact (hpar3 hU₁ hU₂ hdisj huniv hc1 (hsz U₂ hU₂) hmatch).elim
   by_cases hz2 : ∃ U₂, ActiveGroup V z w b (delta d b) U₂ ∧ U₂ ≠ U₁
   · obtain ⟨U₂, hU₂, hne⟩ := hz2
     have hdisj : Disjoint U₁ U₂ := Finset.disjoint_left.mpr fun t ht1 ht2 =>
@@ -3115,7 +3119,7 @@ theorem no_all_size_three_active_groups (H : Window μ c u z w V a b)
     have huniv : U₁ ∪ U₂ = Finset.univ := Finset.eq_univ_of_card (U₁ ∪ U₂) (by
       rw [Finset.card_union_of_disjoint hdisj, hc1, hc2, fintype_card_I'])
     by_cases h3 : ∀ r ∈ U₁, ∃ s ∈ U₂, V.valuation (w r - w s) < b
-    · exact parallel_three_fibres_impossible H M hm gz gw hU₁ hU₂ hdisj huniv hc1 hc2 h3
+    · exact hpar3 hU₁ hU₂ hdisj huniv hc1 hc2 h3
     · exact parallel_two_fibres_impossible H hlow M hm gz gw hdab hU₁ hU₂ hdisj huniv hc1 hc2 h3
   · push Not at hz2
     by_cases hw : ∃ U₂, ActiveGroup V w z a (delta d a) U₂
@@ -3123,6 +3127,51 @@ theorem no_all_size_three_active_groups (H : Window μ c u z w V a b)
       exact transverse_triples_impossible H hlow M hm gz gw hdab hU₁ hU₂ hc1 (hsw U₂ hU₂)
     · push Not at hw
       exact single_z_triple_impossible H M hm gz gw hdab hU₁ hc1 hz2 hw
+
+/-- No configuration with `1 < μ` and `(5*(2+μ))^3 < (5+μ)*c^3` can have all active
+groups (in both `z` and `w` orientations) of size 3. -/
+theorem no_all_size_three_active_groups (H : Window μ c u z w V a b)
+    (hlow : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3) (hm : 1 < μ)
+    (gz : Global V z a) (gw : Global V w b)
+    (M : Major V u z w a b d Finset.univ i₁ j₁)
+    (hsz : ∀ U, ActiveGroup V z w b (delta d b) U → U.card = 3)
+    (hsw : ∀ U, ActiveGroup V w z a (delta d a) U → U.card = 3) : False :=
+  no_all_size_three_active_groups_ge_one H hlow hm.le gz gw M hsz hsw
+    (fun hU₁ hU₂ hdisj huniv hc1 hc2 h3 =>
+      parallel_three_fibres_impossible H M hm gz gw hU₁ hU₂ hdisj huniv hc1 hc2 h3)
+
+/-- General disrupted-forces-large-active for `1 ≤ μ`, parameterized by parallel-three-fibres
+exclusion in both `(z, w)` and `(w, z)` orientations. -/
+theorem disrupted_forces_large_active_ge_one (H : Window μ c u z w V a b)
+    (hlow : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3) (hm : 1 ≤ μ)
+    (gz : Global V z a) (gw : Global V w b)
+    (D : Disrupted V u z w a b ∨ Disrupted V u w z b a)
+    (hpar3_z : ∀ {d : V.ValueGroup} {i₁ j₁ : I} (_M : Major V u z w a b d Finset.univ i₁ j₁)
+      {U₁ U₂ : Finset I},
+      ActiveGroup V z w b (delta d b) U₁ → ActiveGroup V z w b (delta d b) U₂ →
+      Disjoint U₁ U₂ → U₁ ∪ U₂ = Finset.univ → U₁.card = 3 → U₂.card = 3 →
+      (∀ r ∈ U₁, ∃ s ∈ U₂, V.valuation (w r - w s) < b) → False)
+    (hpar3_w : ∀ {d : V.ValueGroup} {i₁ j₁ : I} (_M : Major V u w z b a d Finset.univ i₁ j₁)
+      {U₁ U₂ : Finset I},
+      ActiveGroup V w z a (delta d a) U₁ → ActiveGroup V w z a (delta d a) U₂ →
+      Disjoint U₁ U₂ → U₁ ∪ U₂ = Finset.univ → U₁.card = 3 → U₂.card = 3 →
+      (∀ r ∈ U₁, ∃ s ∈ U₂, V.valuation (z r - z s) < a) → False) :
+    ∃ d : V.ValueGroup,
+      (∃ i₁ j₁, Major V u z w a b d Finset.univ i₁ j₁ ∨
+                Major V u w z b a d Finset.univ i₁ j₁) ∧
+      ((∃ U, ActiveGroup V z w b (delta d b) U ∧ 4 ≤ U.card) ∨
+       (∃ U, ActiveGroup V w z a (delta d a) U ∧ 4 ≤ U.card)) := by
+  obtain ⟨i₁, j₁, d, hM⟩ := global_major_exists H gz gw D
+  refine ⟨d, ⟨i₁, j₁, hM⟩, ?_⟩
+  rcases hM with M | M
+  · rcases active_size_split M H hm gz gw with h1 | h2 | ⟨hsz, hsw⟩
+    · exact .inl h1
+    · exact .inr h2
+    · exact (no_all_size_three_active_groups_ge_one H hlow hm gz gw M hsz hsw (hpar3_z M)).elim
+  · rcases active_size_split M H.swap hm gw gz with h1 | h2 | ⟨hsw, hsz⟩
+    · exact .inr h1
+    · exact .inl h2
+    · exact (no_all_size_three_active_groups_ge_one H.swap hlow hm gw gz M hsw hsz (hpar3_w M)).elim
 
 /-- Given a global window with a disruptive crossing and `1 < μ`, there exists an
 active group of cardinality `≥ 4` (either in `(z, w)` or `(w, z)` orientation). -/
@@ -3134,20 +3183,14 @@ theorem disrupted_forces_large_active (H : Window μ c u z w V a b)
       (∃ i₁ j₁, Major V u z w a b d Finset.univ i₁ j₁ ∨
                 Major V u w z b a d Finset.univ i₁ j₁) ∧
       ((∃ U, ActiveGroup V z w b (delta d b) U ∧ 4 ≤ U.card) ∨
-       (∃ U, ActiveGroup V w z a (delta d a) U ∧ 4 ≤ U.card)) := by
-  obtain ⟨i₁, j₁, d, hM⟩ := global_major_exists H gz gw D
-  refine ⟨d, ⟨i₁, j₁, hM⟩, ?_⟩
-  rcases hM with M | M
-  · rcases active_size_split M H hm.le gz gw with h1 | h2 | ⟨hsz, hsw⟩
-    · exact .inl h1
-    · exact .inr h2
-    · exact (no_all_size_three_active_groups H hlow hm gz gw M hsz hsw).elim
-  · rcases active_size_split M H.swap hm.le gw gz with h1 | h2 | ⟨hsw, hsz⟩
-    · exact .inr h1
-    · exact .inl h2
-    · exact (no_all_size_three_active_groups H.swap hlow hm gw gz M hsw hsz).elim
+       (∃ U, ActiveGroup V w z a (delta d a) U ∧ 4 ≤ U.card)) :=
+  disrupted_forces_large_active_ge_one H hlow hm.le gz gw D
+    (fun M _ _ hU₁ hU₂ hd hu c1 c2 h3 => parallel_three_fibres_impossible H M hm gz gw hU₁ hU₂ hd hu c1 c2 h3)
+    (fun M _ _ hU₁ hU₂ hd hu c1 c2 h3 => parallel_three_fibres_impossible H.swap M hm gw gz hU₁ hU₂ hd hu c1 c2 h3)
 
 end
 end Six.Radial
+#print axioms Six.Radial.no_all_size_three_active_groups_ge_one
+#print axioms Six.Radial.disrupted_forces_large_active_ge_one
 #print axioms Six.Radial.no_all_size_three_active_groups
 #print axioms Six.Radial.disrupted_forces_large_active

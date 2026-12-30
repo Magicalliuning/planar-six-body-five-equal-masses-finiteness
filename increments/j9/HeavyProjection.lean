@@ -40,13 +40,13 @@ lemma cbrt_gap_bound {μ c t r : ℝ} (hm : 0 < μ) (hc : 0 < c)
     exact hle.trans (cube_47_gap hm hc strict)
   exact (pow_lt_pow_iff_left₀ (by positivity) hc.le (by decide : 3 ≠ 0)).mp hcube
 
-lemma single_link_real_bound {μ c m₁ m₂ : ℝ} (hm : 1 < μ) (hc : 0 < c)
+lemma single_link_real_bound {μ c m₁ m₂ : ℝ} (hm : 1 ≤ μ) (hc : 0 < c)
     (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
     (h1 : m₁ = μ ∧ m₂ = 1 ∨ m₁ = 1 ∧ m₂ = μ ∨ m₁ = 1 ∧ m₂ = 1)
     {x : ℝ} (hx : 0 ≤ x)
     (hx_cube : x ^ 3 ≤ (5 + μ - m₁) / ((5 + μ) * m₂)) :
     m₁ * m₂ * x < c := by
-  have hmp : 0 < μ := zero_lt_one.trans hm
+  have hmp : 0 < μ := zero_lt_one.trans_le hm
   obtain ⟨t, tp, ht⟩ := positive_cube_root hmp
   obtain ⟨r, rp, hr⟩ := positive_cube_root (by norm_num : (0 : ℝ) < 4)
   have hbound : (m₁ * m₂ * x) ^ 3 ≤ 47 * μ ^ 2 := by
@@ -84,7 +84,7 @@ lemma single_link_real_bound {μ c m₁ m₂ : ℝ} (hm : 1 < μ) (hc : 0 < c)
     rcases h1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> positivity
   exact (pow_lt_pow_iff_left₀ hnn hc.le (by decide : 3 ≠ 0)).mp hlt
 
-lemma triple_link_real_bound {μ c mB mC mE L : ℝ} (hm : 1 < μ) (hc : 0 < c)
+lemma triple_link_real_bound {μ c mB mC mE L : ℝ} (hm : 1 ≤ μ) (hc : 0 < c)
     (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
     (_hL : mB + mC + L = 5 + μ)
     (hcases : (mB = μ ∧ mC = 1 ∧ mE = 1 ∧ L = 4) ∨
@@ -96,11 +96,11 @@ lemma triple_link_real_bound {μ c mB mC mE L : ℝ} (hm : 1 < μ) (hc : 0 < c)
     (h2 : x₂ ^ 3 ≤ L / ((5 + μ) * mE))
     (h3 : x₃ ^ 3 ≤ 1 / (mB + mC)) :
     mB * mE * x₁ + mC * mE * x₂ + mB * mC * x₃ < c := by
-  have hmp : 0 < μ := zero_lt_one.trans hm
+  have hmp : 0 < μ := zero_lt_one.trans_le hm
   obtain ⟨t, tp, ht⟩ := positive_cube_root hmp
   obtain ⟨r, rp, hr⟩ := positive_cube_root (by norm_num : (0 : ℝ) < 4)
-  have ht2_gt1 : 1 < t ^ 2 := by
-    have ht1 : 1 < t := (pow_lt_pow_iff_left₀ zero_le_one tp.le (by decide : 3 ≠ 0)).mp
+  have ht2_gt1 : 1 ≤ t ^ 2 := by
+    have ht1 : 1 ≤ t := (pow_le_pow_iff_left₀ zero_le_one tp.le (by decide : 3 ≠ 0)).mp
       (by rw [one_pow, ht]; exact hm)
     nlinarith
   have hMpos : 0 < 5 + μ := by linarith
@@ -192,7 +192,7 @@ lemma triple_link_real_bound {μ c mB mC mE L : ℝ} (hm : 1 < μ) (hc : 0 < c)
       nlinarith
   exact hsum_le.trans_lt (cbrt_gap_bound hmp hc strict tp ht rp hr)
 
-private lemma proj_poly_aux (s v : ℝ) (hs : 0 < s) (hv : 0 ≤ v)
+private lemma proj_poly_aux (s v : ℝ) (hs : 0 ≤ s) (hv : 0 ≤ v)
     (a b c di dj dk : ℝ)
     (hdata : (a = 1 + s ∧ b = 1 ∧ c = 4 ∧ di = 1 + s ∧ dj = 1 ∧ dk = 1) ∨
              (a = 1 + s ∧ b = 4 ∧ c = 1 ∧ di = 1 + s ∧ dj = 1 ∧ dk = 1) ∨
@@ -215,7 +215,7 @@ private lemma proj_poly_aux (s v : ℝ) (hs : 0 < s) (hv : 0 ≤ v)
     (ring_nf; positivity)
 
 private lemma proj_poly_pos {a b c di dj dk μ h : ℝ}
-    (hm : 1 < μ) (h0 : 0 ≤ h) (h1 : h ≤ 1)
+    (hm : 1 ≤ μ) (h0 : 0 ≤ h) (h1 : h ≤ 1)
     (hdata : (a = μ ∧ b = 1 ∧ c = 4 ∧ di = μ ∧ dj = 1 ∧ dk = 1) ∨
              (a = μ ∧ b = 4 ∧ c = 1 ∧ di = μ ∧ dj = 1 ∧ dk = 1) ∨
              (a = 1 ∧ b = μ ∧ c = 4 ∧ di = 1 ∧ dj = μ ∧ dk = 1) ∨
@@ -229,7 +229,7 @@ private lemma proj_poly_pos {a b c di dj dk μ h : ℝ}
       (di * (dj * (1 + h) ^ 2 + dk)) ^ 2 <
     (5 * (2 + μ)) ^ 3 * (1 + h) ^ 4 * (a * (b + c * (1 + h))) ^ 2 := by
   let s := μ - 1
-  have hs : 0 < s := sub_pos.mpr hm
+  have hs : 0 ≤ s := sub_nonneg.mpr hm
   have hμ : μ = 1 + s := by ring
   by_cases hh : h = 1
   · subst h
@@ -290,7 +290,7 @@ set_option maxHeartbeats 400000 in
 weights `(w₁, w₂, w₃)` summing to `5 + μ`, force coefficients `dᵢ * dⱼ`,
 zero weighted mean, weighted square sum `c > 0`, and antisymmetric inverse-square
 force rows cannot satisfy `(5 * (2 + μ))^3 < (5 + μ) * c^3`. -/
-theorem heavy_projection_impossible {μ c : ℝ} (hm : 1 < μ) (hc : 0 < c)
+theorem heavy_projection_impossible {μ c : ℝ} (hm : 1 ≤ μ) (hc : 0 < c)
     (strict : (5 * (2 + μ)) ^ 3 < (5 + μ) * c ^ 3)
     (mB mC mE L : ℝ)
     (hdata : (mB = μ ∧ mC = 1 ∧ mE = 1 ∧ L = 4) ∨
@@ -328,11 +328,12 @@ theorem heavy_projection_impossible {μ c : ℝ} (hm : 1 < μ) (hc : 0 < c)
     simp only [d, d']
     split_ifs with h
     · rcases hdata with ⟨h1, h2, h3, _⟩ | ⟨h1, h2, h3, _⟩ |
-          ⟨h1, h2, _, _⟩ | ⟨h1, h2, _, _⟩
+          ⟨h1, h2, h3, _⟩ | ⟨h1, h2, h3, _⟩
       · fin_cases p <;> simp [h1, h2, h3]
       · fin_cases p <;> simp [h1, h2, h3]
-      · exfalso; rcases h with h | h <;> linarith
-      · exfalso; rcases h with h | h <;> linarith
+      · have hμ1 : μ = 1 := by rcases h with h | h <;> linarith
+        fin_cases p <;> simp [h1, h2, h3, hμ1]
+      · fin_cases p <;> simp [h1, h2, h3]
     · rcases hdata with ⟨h1, _, _, _⟩ | ⟨_, h2, _, _⟩ |
           ⟨h1, h2, h3, _⟩ | ⟨h1, h2, h3, _⟩
       · exact (h (.inl h1)).elim
@@ -583,16 +584,20 @@ theorem heavy_projection_impossible {μ c : ℝ} (hm : 1 < μ) (hc : 0 < c)
       (w i = 1 ∧ w j = μ + 3 ∧ w k = 1 ∧ d' i = 1 ∧ d' j = μ ∧ d' k = 1) ∨
       (w i = μ + 3 ∧ w j = 1 ∧ w k = 1 ∧ d' i = μ ∧ d' j = 1 ∧ d' k = 1) := by
     have hperm := fin3_perm ij ik jk
-    have hne : μ ≠ 1 := hm.ne'
     have hrow_eq : (w 0 = μ ∧ w 1 = 1 ∧ w 2 = 4 ∧ d' 0 = μ ∧ d' 1 = 1 ∧ d' 2 = 1) ∨
                    (w 0 = 1 ∧ w 1 = μ ∧ w 2 = 4 ∧ d' 0 = 1 ∧ d' 1 = μ ∧ d' 2 = 1) ∨
                    (w 0 = 1 ∧ w 1 = 1 ∧ w 2 = μ + 3 ∧ d' 0 = 1 ∧ d' 1 = 1 ∧ d' 2 = μ) := by
-      rcases hdata with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ |
-          ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-      · left; simp [w, d', h1, h2, h4]
-      · right; left; simp [w, d', h1, h2, h4]
-      · right; right; simp [w, d', h1, h2, h4, hne.symm]
-      · right; right; simp [w, d', h1, h2, h4, hne.symm]
+      by_cases hμ1 : μ = 1
+      · left
+        rcases hdata with ⟨h1, h2, _, h4⟩ | ⟨h1, h2, _, h4⟩ |
+            ⟨h1, h2, _, h4⟩ | ⟨h1, h2, _, h4⟩ <;>
+          simp [w, d', h1, h2, h4, hμ1] <;> norm_num
+      · rcases hdata with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ |
+            ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+        · left; simp [w, d', h1, h2, h4]
+        · right; left; simp [w, d', h1, h2, h4]
+        · right; right; simp [w, d', h1, h2, h4, Ne.symm hμ1]
+        · right; right; simp [w, d', h1, h2, h4, Ne.symm hμ1]
     rcases hrow_eq with ⟨w0, w1, w2, d0, d1, d2⟩ | ⟨w0, w1, w2, d0, d1, d2⟩ |
         ⟨w0, w1, w2, d0, d1, d2⟩ <;>
       rcases hperm with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |

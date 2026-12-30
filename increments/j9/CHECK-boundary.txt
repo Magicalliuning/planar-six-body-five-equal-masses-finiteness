@@ -1,0 +1,13 @@
+Lean 4.33.1. Archived author-side module checks.
+89977e7105785c11c50562c999cd640d6b50d682fcf18c76434f752e2e588a4d  HeavyProjection.lean
+'Six.Radial.single_link_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.triple_link_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.heavy_projection_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed47607280a3d132cfac4e4cc73e7ba33b3dbfc30431433c343cb55b96366976  LargeActiveGroup.lean
+'Six.Radial.large_active_group_impossible_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.large_active_group_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+253c2344cee1a1d6116d482af54e3c0b1dcdd665b90c64b5e709289fafc9a4f0  ActiveTriples.lean
+'Six.Radial.no_all_size_three_active_groups_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.disrupted_forces_large_active_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.no_all_size_three_active_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Radial.disrupted_forces_large_active' depends on axioms: [propext, Classical.choice, Quot.sound]

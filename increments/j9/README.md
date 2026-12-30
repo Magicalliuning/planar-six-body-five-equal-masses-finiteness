@@ -4,6 +4,12 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Four implications at equal masses
+
+[EqualSplit](EqualSplit.lean) proves that four explicit lemmas over the complex ultrapower suffice for the exact equal-mass statement. An embedding of ℕ into the normalized distance set gives a global valuation window under H1. H2 supplies an edge crossing at least one top scale whose inverse distance reaches the product of the scales. H3 forces a separated set of at least four labels, possibly after interchanging columns. H4 excludes such a set. The Lean proof also interchanges the two distance factors when passing to the opposite orientation. This is a reduction. The file supplies no proofs of its four hypotheses.
+
+The mathematical case μ = 1 was already covered by [Moczurad and Zgliczyński, Theorem 1](https://arxiv.org/abs/1812.07279), [journal version](https://doi.org/10.1007/s10569-019-9920-6). This route follows [Jandhyala's Part I](https://zenodo.org/records/25688389). [FirstSplit](FirstSplit.lean) adapts [@derek1403's original reduction](https://github.com/lefttosolve2/open-math-agents/blob/c356b5298e83fe4858de130861ec2203b9edcb2b/reductions/can-six-bodies-with-five-equal-masses-rotate-rigidly-in-infi-p-0047.R1.lean) under Apache 2.0, with narrow imports and the conclusion written out to avoid importing a placeholder. The equal-mass hypothesis is unchanged. This standalone package carries no claim of upstream acceptance. Use `lake env python3 replay.py --check CHECK-equal-split.txt EqualSplit` to replay the [three checked files](CHECK-equal-split.txt).
+
 ## Boundary at μ = 1
 
 [HeavyProjection](HeavyProjection.lean) and [LargeActiveGroup](LargeActiveGroup.lean) now include equality in the hypothesis 1 ≤ μ. In particular, `Six.Radial.large_active_group_impossible_ge_one` excludes a group of at least four labels **at the top z level** under the global window, strict energy, close z-gap, separated w-gap and exterior gap conditions of the theorem. The other orientation follows by exchanging the columns. The original strict-mass specialization is retained.

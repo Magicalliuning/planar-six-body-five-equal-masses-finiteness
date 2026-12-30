@@ -1,0 +1,5 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+376187c0865fc5579d91da7780928f8ccdfb98d706e89ed3c13ca693dd616f1c  Statement.lean
+df0ba76fe83c051c490d8852174f92206c8c41e8e151a713b15530798589aa55  FirstSplit.lean
+1b6b1e186bd43ab7fd0a892455e1f621fcb5d99d3cd17a748cc13a0377516e51  EqualSplit.lean
+'OMA.R_can_six_bodies_with_five_equal_masses_rotate_rigidly_in_infi_p_0047_R1_H1_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]

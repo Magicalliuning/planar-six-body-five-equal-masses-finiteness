@@ -1,0 +1,123 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+376187c0865fc5579d91da7780928f8ccdfb98d706e89ed3c13ca693dd616f1c  Statement.lean
+b248e176e56f4c1481c4c4cba0ce9b5cadef04c0db549984fedc86f561c29671  Scale.lean
+'Six.normalize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.inertia_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.force_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+409495dfbae9abb108c8df1f53f200462836bd52439003e35555e7de2e3c3969  Seven.lean
+'Six.seven_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.count_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+db1a68ba43672317a22ec98ece69d98b567fce4b6e1f42c619db86f5723691fe  Pole.lean
+'Six.infinite_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.finite_constantR' depends on axioms: [propext, Classical.choice, Quot.sound]
+d298d4689d6fd5fe2eec8ca71dc3013afd63167a5575f3172a8c152c8662778d  Speed.lean
+'Six.Jobiweiss.finiteSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+c9e41d6a36e3203cb5d16a10f86aec0df593afb62c4934f6346ee946cb209ce3  Bridge.lean
+'Six.energy_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.pole_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+0e7b87828ec9e30765bcb9461a3eaf20d88d917eaa31d32c521c9e37ed5520a6  Energy.lean
+'Six.energy_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+954ee5bcd2b882caea9e9cf257bd73c738f70d4aa8dfbb191e9fbc332d3cfe7c  Algebraic.lean
+'Six.algebraic_of_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d856ad323afdd9b9e6da95101b950487a058f5c8a5c888fe73f5806430e295b  Cut.lean
+'Six.Cut.Laws.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+21ef7c5d5b45ee4c702357b0dd8ce8c6f82b373b0a7c5dab7686fdabdc6aac16  Pattern.lean
+'Six.Cut.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+159e552b7a236aa1047bc3bafb2a11ebcc69ebb29c272b1fd8306c7587eab024  Forty.lean
+'Six.Cut.forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+26960234be83b51ced0d5fb9ce55e0244d92cff5be7d0043b27f0f268f0950d2  ApplyForty.lean
+'Six.not_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.sufficient_after_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+0d917de37626d41d45bd92f82bc30083a0816d2a66f16b7bb9690f160c6546f5  Clique.lean
+'Six.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+9b0d7486930a9a3e71e19c7827017e7cb4742b5c99183dddd1fd99c89309230a  Cover.lean
+'Six.covered_delta_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.fixed_product_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+b13a653991ebb342327f54815dee23cab7848926763d6036e9cf68d8ee163103  Balance.lean
+'Six.same_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.split_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+e5101e001ecd091c29d463907f3cef825548f3fcd7e3a05fd68604fd167b91b3  TriangleMass.lean
+'Six.Triangle.residual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+9e319c93b8ba676663a43121a83440dafdb7874f6eabcc6e54952560cc71d073  SevenTriangle.lean
+'Six.Triangle.mass_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Triangle.island_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Triangle.split_with_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+4a0fee3a7b899e94cf7344755195907950678138ad0df4bbeca68b513421fb47  Torque.lean
+'Six.torque_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.cross_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+40ce9621023883e1a7ee513aaaa4a5f047d447d3643f11a25ab8e03c9a949999  CrossResidue.lean
+'Six.cross_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+6adc239fda12eaabc96ed0815fac85ec8802440b5905c2e7b43744df41d2798c  SplitScale.lean
+'Six.Cover.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Cover.row_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+a970b86737c17fad00e83097341ed7c3a7976d4ceebf0ad4e5897b4f15e6da16  Chart.lean
+'Six.residue_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+6ebe68083e30ae1b95d7e4af1583217678a8a02b46c334c7c1b89a6986df25dd  Specialize.lean
+'Six.chart_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.complex_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+0d3a67e0043fc887fd63807de5f30c527aed9ec6a8f8f18a279a99335771fb01  Gap.lean
+'Six.Gap.test_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Gap.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+7f261582e2bc3ac6634c15a93a2be72b981a10ce85e84c9a9b7adacf61edfdbe  ScalarWork.lean
+'Six.Gap.scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f63ff2c41a8d59372b3701a62728e677462a18dfbbc0dbb55b1a26e57feeef42  Core.lean
+'Six.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ccd1b20bbffa8141d375b722820fce8dca7e6c860731a0cc3f3729886be4b747  Pair.lean
+'Six.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+8b7f4de291e9a5f810230855b7b78591eb1aee587f6016fae9cee0ae517b6d40  NoLine.lean
+'Six.no_one_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.noncollinear_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.surviving_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+fea96d5bb75c1dca9188a15dcb7fbf69cb5ba28aedd96f2f0b67c6bbc9720383  Stress.lean
+'Six.Chart.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+cfd0a31c5be70431effe13afb864ae44b9e8928d7a1a6c53e7b7421b73bbdb33  RankOne.lean
+'Six.Chart.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+5aff91353d5408f88ae1631b88abcaa3279118c7470c43ef8982e46ce9c8b712  DistanceStress.lean
+'Six.Chart.core_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.rank_one_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f7990bff69d980c8460ba9c6ecfacd10e9a4e730cf5d2b541b91d289087a149  Threshold.lean
+'Six.chart_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ae478083f282aa5e54ab6da8f4a8414504b8ce41be6beed5071a01a73aa0b6f  Anchor.lean
+'Six.anchor_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+c51de42fd84c5f0ed020f8d45f33fac847d65a6b5a9559a664a7fcdb97cdd4f5  Phases.lean
+'Six.Chart.phase_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Chart.equal_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+8a1cdd5f444807f9914c4f9945b7f65cc181f14766cae4bb9dc6ee83cf64fce6  PlaneGaps.lean
+'Six.Plane.test_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Plane.edge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+8f06d1d3f8f7b1aec2c9fce3857d8b0062a702c41bcca988d880659dd3b706f9  PhysicalUpper.lean
+'Six.Plane.pair_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.physical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed65cc95bfc92467ce93e3990124e75b7a567172f3a6679b9ab9b83351a18b7d  EnergyTransfer.lean
+'Six.physical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ba5562b581f86bb9209e68c6745ad6b31f9980c9a81866c18ad8451a716b61d  CoreCap.lean
+'Six.core_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+bc8f728bcb8914a152ed4ee04bc78391b6539e120b277044e733aaa07380ea72  Branches.lean
+'Six.reduce_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.sufficient_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c0f2be18c18e0935581a2cb1f2208b4ffc96a3503fb1c3fa79f21a836c43df0  RadiusPole.lean
+'Six.radius_no_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+54b12ec20eb2c00c1faf4253898803f7544b8a2b8e6d6d3376f25480f6284dc1  NoBad.lean
+'Six.fixed_of_sum_and_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.no_bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f34365b478b0630aa631e4de91f430d6953e9029205e910f9c55daf19caab86  RadiusTrace.lean
+'Six.radial_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+b2b39d3659c9e36c0e68fa148f7f83f4809e52fa9285989e806faabac0a6d6e7  RadiusSplit.lean
+'Six.radius_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.sufficient_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+93faaa5f9ddfd2bac1cbfe49eacd82c063836d161a05cc6b303d8e2d50e508fb  Levels.lean
+'Six.Angle.Units.cross_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ae4a08a0ce79f4c06b05df700e9d450c6c152062820ee6fbba7a011d9e9c286  LevelCenter.lean
+'Six.Angle.Units.at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+f31061bf03dc9aa7a30c81cd0986b4424d4fa6552bda01f608efa9e49cc2fd0c  NoInternalPole.lean
+'Six.Angle.Units.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+08db0650764ae0e317bb2c2c3183802bf5dfdc7799f8ad53886d0cd52dc5073b  LocalBlock.lean
+'Six.Angle.Units.residue_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+e2db51919d09e2be91e610ed22e79bc02a0ed52cc7b56c068d525eb15aa66036  ThirdRow.lean
+'Six.Angle.close_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Angle.complete_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+3e81127d368e5da846f9d0b7445eb8f396936d89b9fb0cd5ab3f369bc0380deb  SmallRegion.lean
+'Six.Angle.Region.another' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Angle.Region.regular' depends on axioms: [propext, Classical.choice, Quot.sound]

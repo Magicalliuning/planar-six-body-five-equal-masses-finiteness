@@ -4,6 +4,12 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Local tests at a possible one-sided centre
+
+[SmallRegion](SmallRegion.lean) excludes poles of internal inverse distances on a block of at most three labels, even when one label has a zero z-coordinate and its exterior z-force need not be small. The w-equations and the other z-equations remain essential. [ThirdRow](ThirdRow.lean) recovers the missing equation over a field using symmetric pair couplings. This addresses the one-sided centre issue in [Jandhyala, §11](https://zenodo.org/records/25688389).
+
+[NoBad](NoBad.lean) proves a separate equivalence for a tuple of nonzero squared distances over the complex ultrapower. No valuation containing the constants witnesses the seven-product obstruction if and only if every distance entry is constant. No reality condition on this tuple is needed. These are intermediate results. The [48-module check](CHECK-regioncore.txt) includes 74 axiom reports. Replay with `lake env python3 replay.py --check CHECK-regioncore.txt NoBad SmallRegion`. Liuning Peng's project, with OpenAI Codex (GPT-6) assistance.
+
 ## Equal masses and the two quiet layouts
 
 [EqualRepeatedRow](EqualRepeatedRow.lean) excludes the six-corner layout with two three-label z-fibres, a two-label w-fibre meeting each z-fibre once and a four-label w-fibre meeting each twice. The assumptions include a window at μ = 1, the strict energy inequality, the quiet-cell conditions and attainment of both leading scales by every label. After accounting for both choices of the linked label in each column, the three remaining scale regimes all give contradictions. This formalizes the repeated-row obstruction of [Jandhyala, §9](https://zenodo.org/records/25688389).

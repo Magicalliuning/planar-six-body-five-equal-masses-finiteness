@@ -4,6 +4,12 @@
 
 The two current routes are [UnequalCrossing.lean](UnequalCrossing.lean) for squared radii and [EqualClosed.lean](EqualClosed.lean) for the product and diagram approach. [Reduction.lean](Reduction.lean) states the exact equivalence involving physical data.
 
+## Separating the physical energy data
+
+[OuterTriple](OuterTriple.lean) and [NonGlobalFourClosed](NonGlobalFourClosed.lean) now derive the four-label exclusion from a physical unit-force configuration, its energy bounds and the stated sixth-radius alternative. They require no trace of constant angular ratios and no sign condition on inverse distances. In particular, the argument applies before deciding whether a centre label keeps both complex columns zero. The original theorems are retained as corollaries. This refines the proof of the non-global case in the approach of [Jandhyala](https://zenodo.org/records/25688389) with earlier Gemini work and OpenAI Codex (GPT-6) assistance.
+
+[The 198-module replay](CHECK-outer.txt) has 276 axiom queries. [The first heavy subgoal](CHECK-heavy1.txt) now has a complete source replay of 203 modules with 281 axiom queries. To reproduce it run `lake env python3 replay.py --check CHECK-heavy1.txt HeavyStep1`. The second subgoal has a separate single-file verification and [batch PR #409323](https://github.com/lefttosolve2/open-math-agents/pull/409323). The older two-step manifest below is retained as a record of the earlier inputs.
+
 ## Local tests at a possible one-sided centre
 
 [SmallRegion](SmallRegion.lean) excludes poles of internal inverse distances on a block of at most three labels, even when one label has a zero z-coordinate and its exterior z-force need not be small. The w-equations and the other z-equations remain essential. [ThirdRow](ThirdRow.lean) recovers the missing equation over a field using symmetric pair couplings. This addresses the one-sided centre issue in [Jandhyala, §11](https://zenodo.org/records/25688389).

@@ -644,7 +644,18 @@ private lemma outer_complex_bound {M N L : ℝ} {α β γ : ℂ}
         nlinarith only [h1', hheavy, hμ10]
       linarith only [hc_lt, hc_ge, hm]
 
-private lemma outer_triple_lead_absurd (F : FamilyPoint μ q z w u)
+/- The non-global exclusion needs only the physical moment bound
+and the two energy inequalities. In particular, it does not depend
+on the angular ratios or the signs of individual complex distances. -/
+structure EnergySource (μ : ℝ) (q : Config) : Prop where
+  physical : UnitForce μ q
+  positive : 0 < inertia μ q
+  lower : (5*(2+μ))^3 < (5+μ)*inertia μ q^3
+
+lemma EnergySource.of_config (hm : 0 < μ) (h : UnitForce μ q) : EnergySource μ q :=
+  ⟨h,inertia_pos hm h.1,energy_cube hm h⟩
+
+private lemma outer_triple_lead_absurd (F : EnergySource μ q)
     (H : Window μ (inertia μ q) u z w V a b) (G : Global V z a)
     (h5 : z 5 * w 5 ∉ V ∨ z 5 * w 5 = constC ((‖q 5‖ ^ 2 : ℝ) : ℂ))
     {e₁ e₂ l : I} (pair : (box V z w a b)ᶜ = {e₁, e₂}) (ne : e₁ ≠ e₂)
@@ -1266,7 +1277,7 @@ private lemma outer_triple_lead_absurd (F : FamilyPoint μ q z w u)
         exact outer_complex_bound H.hm F.positive F.lower eq_c1 eq_c2 eq_cE eq_cM hβ0
           (.inl ⟨rfl, rfl, rfl⟩)
 
-theorem outer_triple_impossible (F : FamilyPoint μ q z w u)
+theorem outer_triple_from_energy (F : EnergySource μ q)
     (H : Window μ (inertia μ q) u z w V a b) (G : Global V z a)
     (h5 : z 5 * w 5 ∉ V ∨ z 5 * w 5 = constC ((‖q 5‖ ^ 2 : ℝ) : ℂ))
     {e₁ e₂ l : I} (pair : (box V z w a b)ᶜ = {e₁, e₂}) (ne : e₁ ≠ e₂)
@@ -1480,8 +1491,21 @@ theorem outer_triple_impossible (F : FamilyPoint μ q z w u)
   have hcap : c ≤ charge μ p e₁ e₂ := by linarith only [Estimate.bound H.hv htot]
   exact (outer_charge_gap H.hm F.positive F.lower hp p3 e₁ e₂).not_ge hcap
 
+theorem outer_triple_impossible (F : FamilyPoint μ q z w u)
+    (H : Window μ (inertia μ q) u z w V a b) (G : Global V z a)
+    (h5 : z 5 * w 5 ∉ V ∨ z 5 * w 5 = constC ((‖q 5‖ ^ 2 : ℝ) : ℂ))
+    {e₁ e₂ l : I} (pair : (box V z w a b)ᶜ = {e₁, e₂}) (ne : e₁ ≠ e₂)
+    (hl : l ∈ box V z w a b)
+    (full : ∀ s ∈ box V z w a b, s ≠ l → V.valuation (z s) = a)
+    (S_en : V.valuation (sectionEnergy μ u (box V z w a b) (box V z w a b)) < 1)
+    (u12_le : V.valuation (u e₁ e₂) ≤ 1) (u1l_le : V.valuation (u e₁ l) ≤ 1)
+    (u2l_le : V.valuation (u e₂ l) ≤ 1) : False :=
+  outer_triple_from_energy ⟨F.physical,F.positive,F.lower⟩ H G h5 pair ne hl full S_en
+    u12_le u1l_le u2l_le
+
 end
 end Six.Radial
 #print axioms Six.Radial.heavy_inertia_lower
 #print axioms Six.Radial.outer_triple_impossible
 
+#print axioms Six.Radial.outer_triple_from_energy

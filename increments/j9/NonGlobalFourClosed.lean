@@ -62,7 +62,7 @@ private lemma triple_box_split (E : Equations μ c u z w) {S : Finset I} {e₁ e
       sym l e₁, sym l e₂, sectionEnergy]
   linear_combination htot + hT_eq - 2 * hcr
 
-theorem no_non_global_four (F : FamilyPoint μ q z w u)
+theorem no_non_global_four_energy (F : EnergySource μ q)
     (H : Window μ (inertia μ q) u z w V a b) (G : Global V z a)
     (h5 : z 5 * w 5 ∉ V ∨ z 5 * w 5 = constC ((‖q 5‖ ^ 2 : ℝ) : ℂ))
     (n : (box V z w a b).card = 4)
@@ -174,7 +174,7 @@ theorem no_non_global_four (F : FamilyPoint μ q z w u)
           rw [map_mul, mval H.hv H.hm, one_mul]; exact fw_all s hs
         exact ⟨hwsum, fw_all⟩
     have S_en := box_energy_lt_one H G pair ne n hl zl full hS_le hcase
-    exact outer_triple_impossible F H G h5 pair ne hl full S_en u12 u1l u2l
+    exact outer_triple_from_energy F H G h5 pair ne hl full S_en u12 u1l u2l
   · -- Disjunct 2: V(u e₁ l) = V(u e₂ l) = V(u e₁ e₂) = d > 1
     have hsp := triple_box_split H.E pair ne hl
     have hS_eq : sectionEnergy μ u S S - realK (2 * inertia μ q) =
@@ -194,6 +194,17 @@ theorem no_non_global_four (F : FamilyPoint μ q z w u)
     rw [sub_sub_cancel, h2c] at bad
     exact lt_irrefl _ bad
 
+theorem no_non_global_four (F : FamilyPoint μ q z w u)
+    (H : Window μ (inertia μ q) u z w V a b) (G : Global V z a)
+    (h5 : z 5 * w 5 ∉ V ∨ z 5 * w 5 = constC ((‖q 5‖ ^ 2 : ℝ) : ℂ))
+    (n : (box V z w a b).card = 4)
+    (_cw : (Above V w b).card = 2)
+    (hl : l ∈ box V z w a b)
+    (zl : V.valuation (z l) < a)
+    (full : ∀ s ∈ box V z w a b, s ≠ l → V.valuation (z s) = a) : False :=
+  no_non_global_four_energy ⟨F.physical,F.positive,F.lower⟩ H G h5 n _cw hl zl full
+
 end
 end Six.Radial
 #print axioms Six.Radial.no_non_global_four
+#print axioms Six.Radial.no_non_global_four_energy
